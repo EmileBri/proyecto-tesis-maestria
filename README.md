@@ -1,13 +1,16 @@
 # Análisis de sentimiento en reseñas agrícolas con LLMs y mezcla espectral 1D
 
-Proyecto de tesis de la Maestría en Ciencias e Ingeniería de Datos (MCID, Facultad de Ingeniería y Ciencias, Universidad Autónoma de Tamaulipas). El repositorio implementa un pipeline completo de procesamiento de lenguaje natural para clasificar reseñas agrícolas de Amazon en tres clases (`Positivo`, `Neutral` y `Negativo`): pseudoetiquetado masivo mediante un ensamble de modelos de lenguaje grandes (LLMs), anclaje con contexto del producto, destilación hacia arquitecturas compactas con mezcla espectral 1D (`Fourier 1D`, `Wavelet Haar 1D` y `FFT+IFFT Aprendible`), evaluación estricta contra un estándar de oro humano, pruebas fuera de dominio (OOD) y despliegue local por web (Gradio) y CLI.
+Proyecto de tesis de la Maestría en Ciencias e Ingeniería de Datos (MCID, Facultad de Ingeniería y Ciencias, Universidad Autónoma de Tamaulipas). El sistema clasifica reseñas agrícolas de Amazon en `Positivo`, `Neutral` y `Negativo`. Combina pseudoetiquetado masivo con un ensamble de modelos de lenguaje grandes (LLMs), anclaje con metadatos del producto, destilación hacia arquitecturas compactas con mezcla espectral 1D (`Fourier 1D`, `Wavelet Haar 1D` y `FFT+IFFT Aprendible`), validación contra un estándar de oro humano, pruebas fuera de dominio (OOD) y ejecución local mediante Gradio y CLI.
 
-## Resumen de resultados principales
+## Resultados principales
 
-- **Ensamble docente abierto 7B-9B (`Qwen2.5-7B`, `Llama-3.1-8B`, `Gemma-2-9B`):** alcanza `69.70%` de F1 macro en el Estándar de Oro oficial (`n = 927`) y `73.63%` en la muestra balanceada (`n = 492`), superando por `+9.98 pp` a la heurística de estrellas (`59.72%`) y empatando al mejor modelo comercial evaluado (`73.60%` en `Oro 492`).
-- **Anclaje con contexto agronómico del producto:** incorporar título y ficha técnica del producto en el prompt eleva la exactitud del ensamble docente en `Oro 927` de `69.69%` a `72.17%` (`kappa` de `0.525` a `0.554`; unanimidad 3/3 de `74.97%` a `77.35%`) y en la réplica de semillas de vegetales (`n = 5,000`) aumenta la unanimidad de `81.68%` a `84.78%` (`McNemar p = 2.13e-8`).
-- **Destilación hacia modelos espectrales 1D:** `Fourier FNet 1D (Kc=64)` logra `68.18%` de F1 macro en `Oro 927` (`-0.10 pp` frente a `MiniLM-L12` con `68.28%`) corriendo `2.17x` más rápido en CPU (`6.85 ms` vs. `14.85 ms` por reseña). En la extensión espectral, `Wavelet Haar 1D` (`0` parámetros extra en el operador) logra fuga exacta de `0.00000` en posiciones de relleno (`[PAD]`) y `69.45%` en ensamble de 10 folds sobre `Oro 927`.
-- **Transferencia fuera de dominio (`n = 3,000`, fertilizantes, sustratos y plagas):** `Fourier 1D` obtiene `79.15%` de F1 macro (`+8.38 pp` sobre `TF-IDF + LinearSVC` con `70.77%`, `McNemar p < 1e-22`).
+El ensamble docente abierto 7B-9B (`Qwen2.5-7B`, `Llama-3.1-8B` y `Gemma-2-9B`) obtiene `69.70%` de F1 macro en el Estándar de Oro oficial (`n = 927`) y `73.63%` en la muestra balanceada (`n = 492`). Supera por `+9.98 pp` a la heurística directa de estrellas (`59.72%`) y empata al mejor modelo comercial evaluado (`73.60%` en `Oro 492`).
+
+Al añadir el título y la ficha técnica del producto al prompt, la exactitud del ensamble docente en `Oro 927` sube de `69.69%` a `72.17%` (`kappa` de `0.525` a `0.554`; unanimidad 3/3 de `74.97%` a `77.35%`). En la réplica de semillas de vegetales (`n = 5,000`), el mismo contexto eleva la unanimidad de `81.68%` a `84.78%` (`McNemar p = 2.13e-8`).
+
+En destilación, `Fourier FNet 1D (Kc=64)` alcanza `68.18%` de F1 macro en `Oro 927` (`-0.10 pp` respecto a `MiniLM-L12`, con `68.28%`), pero infiere `2.17x` más rápido en CPU (`6.85 ms` frente a `14.85 ms` por reseña). En la extensión de operadores espectrales, `Wavelet Haar 1D` (`0` parámetros adicionales en el operador) logra fuga exacta de `0.00000` en posiciones de relleno (`[PAD]`) y `69.45%` en ensamble de 10 folds sobre `Oro 927`.
+
+En transferencia fuera de dominio (`n = 3,000`, sobre fertilizantes, sustratos y plagas), `Fourier 1D` alcanza `79.15%` de F1 macro, `+8.38 pp` arriba de `TF-IDF + LinearSVC` (`70.77%`, `McNemar p < 1e-22`).
 
 ## Arquitectura del pipeline
 
@@ -16,7 +19,7 @@ Proyecto de tesis de la Maestría en Ciencias e Ingeniería de Datos (MCID, Facu
 ```mermaid
 flowchart LR
     A["Amazon Reviews 2023\n(Pasto 58k + Vegetales 125k + OOD 4k)"] --> B["Limpieza HTML y\nmetadatos de producto"]
-    B --> C["Aislamiento estricto\nEstándar de Oro humano\n(927 oficial / 492 bal.)"]
+    B --> C["Aislamiento\nEstándar de Oro humano\n(927 oficial / 492 bal.)"]
     B --> D["Ensamble docente 7B-9B\nQwen2.5 + Llama 3.1 + Gemma 2\n(logits restringidos + contexto)"]
     D --> E["Pseudoetiquetas\n57k (v1) / 52k (v2) / 108k (veg)"]
     E --> F["Destilación 10-CV\nClásicos, MiniLM, DistilBERT\ny Espectrales 1D"]
@@ -25,14 +28,23 @@ flowchart LR
     F --> H["Inferencia local\nGradio v5.0 + CLI"]
 ```
 
-## Ingeniería de pipelines con LLMs y control operativo
+## Control operativo de LLMs y operadores espectrales
 
-El proyecto implementa controles concretos para operar LLMs abiertos a escala sin perder trazabilidad ni agotar memoria GPU:
+### Decodificación restringida por logits del primer token
 
-1. **Decodificación restringida por logits del primer token:** en lugar de parsear texto libre propenso a desviaciones de formato, los scripts de inferencia (`codigo/pasto_v2/02_piloto_ab_oro927_colab.py`, `codigo/pasto_v2/03_pseudoetiquetar_52k_con_contexto_colab.py` y `codigo/experimentos/etiquetar_ood_ensamble_7b9b_colab.py`) extraen directamente los logits de los tokens correspondientes a `Positivo`, `Neutral` y `Negativo`, normalizan con `softmax` y registran entropía de Shannon y unanimidad de voto 3/3.
-2. **Anclaje contextual (grounding agronómico) para reducir ambigüedad:** en reseñas agrícolas muchas quejas dependen de expectativas del producto (por ejemplo, tolerancia a sombra, mezcla de especies o días de germinación). Los pipelines de `codigo/pasto_v2/` y `codigo/vegetales/` recuperan título y descripción del catálogo (`meta_productos_pasto.csv` y metadatos de `Patio, Lawn and Garden`) y los inyectan como contexto estructurado antes de clasificar.
-3. **Mitigación de errores de memoria (OOM) en GPU y ejecución reanudable:** los scripts de etiquetado y ajuste fino (`codigo/pasto_v2/03_pseudoetiquetar_52k_con_contexto_colab.py`, `05_entrenar_transformers_y_espectrales_v2a_v2b_colab.py`, `11b_entrenar_ablation_contexto_colab.py` y `codigo/vegetales/03_pseudoetiquetar_108k_con_contexto_colab.py`) detectan automáticamente la GPU disponible (`A100`, `L4` o `T4`), ajustan el tamaño de lote (`batch size`) y la precisión mixta (`BF16`, `FP16` o cuantización `NF4` de 4 bits con `bitsandbytes`), liberan caché CUDA entre modelos y guardan checkpoints atómicos por bloques para reanudar ante desconexiones.
-4. **Enmascaramiento espectral previo a la transformada:** en secuencias cortas rellenadas a `max_len = 128`, los tokens `[PAD]` sin máscara concentran `74.24%` de la energía espectral. Multiplicar las representaciones ocultas por la máscara de atención antes de aplicar `FFT 1D` o `Wavelet Haar 1D` evita contaminación del espectro y estabiliza la convergencia.
+Los scripts de inferencia (`codigo/pasto_v2/02_piloto_ab_oro927_colab.py`, `codigo/pasto_v2/03_pseudoetiquetar_52k_con_contexto_colab.py` y `codigo/experimentos/etiquetar_ood_ensamble_7b9b_colab.py`) leen directamente los logits del primer token correspondientes a `Positivo`, `Neutral` y `Negativo`, normalizan con `softmax` y guardan la entropía de Shannon junto con la unanimidad de voto 3/3. Así se evitan respuestas fuera de formato y cada etiqueta conserva una medida explícita de incertidumbre.
+
+### Anclaje con metadatos del producto
+
+Muchas quejas en reseñas agrícolas dependen de las especificaciones del producto, como tolerancia a sombra, mezcla de especies o días de germinación. Los pipelines de `codigo/pasto_v2/` y `codigo/vegetales/` consultan el título y la descripción del catálogo (`meta_productos_pasto.csv` y metadatos de `Patio, Lawn and Garden`) y los inyectan como contexto estructurado antes de clasificar la reseña.
+
+### Prevención de errores de memoria GPU (OOM) y ejecución reanudable
+
+Los scripts de pseudoetiquetado y ajuste fino (`codigo/pasto_v2/03_pseudoetiquetar_52k_con_contexto_colab.py`, `05_entrenar_transformers_y_espectrales_v2a_v2b_colab.py`, `11b_entrenar_ablation_contexto_colab.py` y `codigo/vegetales/03_pseudoetiquetar_108k_con_contexto_colab.py`) detectan la GPU asignada (`A100`, `L4` o `T4`), ajustan el tamaño de lote (`batch size`) y el tipo numérico (`BF16`, `FP16` o cuantización `NF4` de 4 bits con `bitsandbytes`), liberan caché CUDA entre modelos y guardan checkpoints atómicos por bloques para retomar corridas tras desconexiones.
+
+### Enmascaramiento previo a la transformada espectral
+
+En secuencias cortas rellenadas a `max_len = 128`, los tokens `[PAD]` sin máscara concentran `74.24%` de la energía espectral. Multiplicar las representaciones ocultas por la máscara de atención antes de calcular `FFT 1D` o `Wavelet Haar 1D` elimina ese ruido y estabiliza el entrenamiento.
 
 ![Arquitectura del bloque espectral Fourier 1D](resultados/figuras/arquitectura_fourier_1d.png)
 
@@ -77,17 +89,21 @@ El proyecto implementa controles concretos para operar LLMs abiertos a escala si
 
 ### 4. Réplicas controladas (`Pasto v2` y `Semillas de Vegetales 125k`)
 
-- **Pasto v2 (`52,683` reseñas limpias tras depuración y contexto):** se compararon el régimen natural desbalanceado (`v2a`, `37,931` train/fold) y el régimen balanceado 1:1:1 (`v2b`, `8,656` train/fold). El balanceo `v2b` recupera la clase `Neutral` y la transferencia OOD: `MiniLM-L12` (`78.48%` OOD 3k), `Wavelet Haar 1D` (`72.87%` Oro 492 ensamble) y `FFT+IFFT Aprendible` (`73.06%` Oro 492 ensamble).
-- **Semillas de vegetales (`125,907` brutas -> `113,867` limpias, `14,986` productos):** se reservaron `5,000` reseñas estratificadas traducidas al español con `facebook/nllb-200-distilled-1.3B` para validación humana en 100 formularios ciegos automatizados (`codigo/vegetales/crear_formularios_google_apps_script.gs`), y se pseudoetiquetaron `108,867` reseñas con el ensamble 7B-9B (`93.40%` acuerdo directo Qwen/Llama y `100%` de los `7,181` desacuerdos resueltos por Gemma-2-9B).
+En `Pasto v2` (`52,683` reseñas depuradas con metadatos de producto) se contrastaron el régimen natural desbalanceado (`v2a`, `37,931` train/fold) y el régimen balanceado 1:1:1 (`v2b`, `8,656` train/fold). El balanceo `v2b` recupera la clase `Neutral` y la transferencia OOD: `MiniLM-L12` llega a `78.48%` en OOD 3k, `Wavelet Haar 1D` a `72.87%` en `Oro 492` (ensamble) y `FFT+IFFT Aprendible` a `73.06%`.
+
+En semillas de vegetales (`125,907` reseñas brutas depuradas a `113,867`, con `14,986` productos) se apartaron `5,000` reseñas estratificadas, traducidas al español con `facebook/nllb-200-distilled-1.3B` y distribuidas en 100 formularios ciegos automatizados (`codigo/vegetales/crear_formularios_google_apps_script.gs`). Las `108,867` reseñas restantes fueron pseudoetiquetadas por el ensamble 7B-9B, con `93.40%` de acuerdo directo entre Qwen y Llama y `100%` de los `7,181` desacuerdos resueltos por Gemma-2-9B.
 
 ![Comparativa Pasto v1 frente a Pasto v2a y v2b](resultados/figuras/comparativa_pasto_v1_vs_v2.png)
 
 ## Decisiones técnicas y limitaciones conocidas
 
-- **Por qué un ensamble abierto 7B-9B con logits restringidos:** frente a APIs propietarias o modelos de 32B cuantizados, combinar tres arquitecturas distintas (`Qwen2.5`, `Llama 3.1`, `Gemma 2`) mediante votación mayoritaria sobre logits exactos redujo la varianza, eliminó errores de formato y permitió auditar la incertidumbre de cada predicción a costo marginal cero en Colab GPU.
-- **El contexto ayuda al docente LLM, pero degrada al estudiante léxico:** en la ablación de entrada (`codigo/pasto_v2/11a_preparar_bundle_contexto_y_svc.py`), concatenar la ficha del producto al texto de `TF-IDF + LinearSVC` bajó el F1 en `Oro 927` de `61.75%` a `58.27%` (`v2a`) porque el vocabulario técnico del producto diluye los términos de polaridad.
-- **Techo de acuerdo humano en `Neutral`:** el acuerdo medio entre anotadores humanos en el estándar de oro es `76.09%`, concentrándose los desacuerdos en reseñas mixtas o breves; la predicción selectiva por margen de confianza eleva la exactitud de `Fourier 1D` de `69.47%` a `77.66%` al retener el `70%` de casos con mayor certeza.
-- **Alcance y pesos binarios:** los modelos están calibrados para reseñas agrícolas en inglés. Los checkpoints `.pt` de PyTorch (`44 MB` y `64 MB`) no se almacenan en Git; la demo y la CLI funcionan de inmediato con el modelo `TF-IDF + LinearSVC` incluido y habilitan automáticamente `Fourier FNet 1D` y `MiniLM-L12` cuando los pesos `.pt` están presentes en `codigo/demo_sentimientos_agricolas/modelo_v5/`.
+Combinar tres modelos abiertos de 7B a 9B (`Qwen2.5`, `Llama 3.1` y `Gemma 2`) mediante votación mayoritaria sobre logits redujo la varianza respecto a modelos individuales de 27B-32B cuantizados (`64.69%`) y permitió correr las corridas completas en Colab GPU sin costo por token.
+
+Inyectar la ficha del producto mejora al docente LLM, pero perjudica al estudiante léxico. En la ablación `codigo/pasto_v2/11a_preparar_bundle_contexto_y_svc.py`, concatenar metadatos a la entrada de `TF-IDF + LinearSVC` bajó el F1 en `Oro 927` de `61.75%` a `58.27%` (`v2a`), ya que el vocabulario técnico del producto diluye los términos de polaridad.
+
+El acuerdo promedio entre anotadores humanos en el estándar de oro es `76.09%`, con la mayoría de los desacuerdos en reseñas mixtas o breves de la clase `Neutral`. Al aplicar predicción selectiva por margen de confianza sobre el `70%` de casos con mayor certeza, la exactitud de `Fourier 1D` sube de `69.47%` a `77.66%`.
+
+Los modelos están entrenados para reseñas agrícolas en inglés. Los pesos binarios `.pt` de PyTorch (`44 MB` y `64 MB`) quedan fuera de Git; la demo y la CLI operan de inmediato con el clasificador `TF-IDF + LinearSVC` incluido y activan `Fourier FNet 1D` y `MiniLM-L12` en cuanto los archivos `.pt` están en `codigo/demo_sentimientos_agricolas/modelo_v5/`.
 
 ## Inicio rápido
 
@@ -134,9 +150,9 @@ python codigo/demo_sentimientos_agricolas/prueba_demo.py
 | Carpeta | Contenido |
 |---|---|
 | `codigo/` | Pipelines multi-LLM, experimentos (`Sweet Spot`, OOD, bloques 1-6, `pasto_v2`, `vegetales`), análisis estadístico y demo web/CLI |
-| `notebooks/` | Cuadernos reproducibles (`01_etiquetado` a `09_comparativa_pasto_v2`), incluyendo notebooks paso a paso de operadores espectrales 1D |
+| `notebooks/` | Cuadernos reproducibles (`01_etiquetado` a `09_comparativa_pasto_v2`), incluidos los notebooks paso a paso de operadores espectrales 1D |
 | `datos/` | Fuentes curadas del estándar de oro, metadatos de productos y particiones de `pasto_v2` |
-| `resultados/` | Métricas consolidadas en CSV/JSON, pruebas estadísticas (McNemar, Wilcoxon, Tukey HSD, Friedman) y figuras principales |
+| `resultados/` | Métricas consolidadas en CSV/JSON, pruebas estadísticas (McNemar, Wilcoxon, Tukey HSD, Friedman) y figuras |
 | `documentos/` | Manuscrito académico LaTeX (`articulo_springer/`), protocolo de anotación humana y notas metodológicas |
 | `tests/` | Pruebas unitarias y de integridad offline (motor de inferencia, CLI, estándar de oro 927/492 e invariantes espectrales) |
 
