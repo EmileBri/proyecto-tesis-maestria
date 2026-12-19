@@ -18,14 +18,14 @@ En transferencia fuera de dominio (`n = 3,000`, sobre fertilizantes, sustratos y
 
 ```mermaid
 flowchart LR
-    A["Amazon Reviews 2023\n(Pasto 58k + Vegetales 125k + OOD 4k)"] --> B["Limpieza HTML y\nmetadatos de producto"]
-    B --> C["Aislamiento\nEstándar de Oro humano\n(927 oficial / 492 bal.)"]
-    B --> D["Ensamble docente 7B-9B\nQwen2.5 + Llama 3.1 + Gemma 2\n(logits restringidos + contexto)"]
-    D --> E["Pseudoetiquetas\n57k (v1) / 52k (v2) / 108k (veg)"]
-    E --> F["Destilación 10-CV\nClásicos, MiniLM, DistilBERT\ny Espectrales 1D"]
-    F --> G["Evaluación externa\nOro 927/492 + OOD 4 familias\n+ McNemar / Tukey / Friedman"]
-    C -. "Solo prueba externa\n(cero fuga de datos)" .-> G
-    F --> H["Inferencia local\nGradio v5.0 + CLI"]
+    A["Amazon Reviews 2023<br/>(Pasto 58k + Vegetales 125k + OOD 4k)"] --> B["Limpieza HTML y<br/>metadatos de producto"]
+    B --> C["Aislamiento<br/>Estándar de Oro humano<br/>(927 oficial / 492 bal.)"]
+    B --> D["Ensamble docente 7B-9B<br/>Qwen2.5 + Llama 3.1 + Gemma 2<br/>(logits restringidos + contexto)"]
+    D --> E["Pseudoetiquetas<br/>57k (v1) / 52k (v2) / 108k (veg)"]
+    E --> F["Destilación 10-CV<br/>Clásicos, MiniLM, DistilBERT<br/>y Espectrales 1D"]
+    F --> G["Evaluación externa<br/>Oro 927/492 + OOD 4 familias<br/>+ McNemar / Tukey / Friedman"]
+    C -. "Solo prueba externa<br/>(cero fuga de datos)" .-> G
+    F --> H["Inferencia local<br/>Gradio v5.0 + CLI"]
 ```
 
 ## Control operativo de LLMs y operadores espectrales
