@@ -45,7 +45,7 @@ def crear_cuaderno():
     # =========================================================================
     # Celda 0: Markdown - Introduccion y Contrato Experimental
     # =========================================================================
-    celdas.append(nbf.v4.new_markdown_cell("""# Proyecto de Tesis — Maestria en Ciencia e Ingenieria de Datos (FIC-UAT)
+    celdas.append(nbf.v4.new_markdown_cell("""# Proyecto de Tesis - Maestria en Ciencia e Ingenieria de Datos (FIC-UAT)
 ## Pipeline Experimental: Evaluacion de Modelos Compactos, Validacion Cruzada Estratificada (10 Folds) y Ablacion Espectral
 
 * **Tesista:** Hugo Emiliano Vargas Briones

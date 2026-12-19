@@ -2,7 +2,7 @@
 Constructor del cuaderno de Google Colab y local para la reunion del 14 de octubre de 2026:
 notebooks/05_ajuste_e_hibridos/experimento_colab_reunion_2026_10_14.ipynb
 
-Implementa el protocolo acordado en el plan (plan_colab_reunion_2026-10-14.md):
+Implementa el protocolo experimental de regularización y mezcla espectral:
 - Bloque A: Modelos clasicos (TF-IDF + RL, SVM, NB), busqueda de hiperparametros,
   regla 1-EE contra sobreajuste, curvas de aprendizaje.
 - Bloque B: Transformers (all-MiniLM-L6-v2), medicion de tokens, busqueda en dos etapas,
@@ -43,7 +43,7 @@ def crear_cuaderno():
     # =========================================================================
     # Celda 0: Markdown - Introduccion y Contrato Experimental
     # =========================================================================
-    celdas.append(nbf.v4.new_markdown_cell("""# Proyecto de Tesis — Maestria en Ciencia e Ingenieria de Datos (FIC-UAT)
+    celdas.append(nbf.v4.new_markdown_cell("""# Proyecto de Tesis - Maestria en Ciencia e Ingenieria de Datos (FIC-UAT)
 ## Experimento Integral: Ajuste Fino, Control de Sobreajuste en Modelos Clasicos y Modelos Hibridos Transformer-Espectrales
 
 * **Tesista:** Hugo Emiliano Vargas Briones

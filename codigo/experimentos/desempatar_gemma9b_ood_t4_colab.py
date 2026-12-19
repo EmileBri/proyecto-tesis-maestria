@@ -110,7 +110,7 @@ def main():
 
         if b_num % 5 == 0 or b_num == n_lotes:
             el = time.perf_counter() - t_inf
-            print(f"  [gemma_desempate] Lote {b_num}/{n_lotes} ({len(preds_gemma)}/{len(idx_disc)}) — {el:.1f}s ({len(preds_gemma)/max(el,1e-3):.2f} res/s)")
+            print(f"  [gemma_desempate] Lote {b_num}/{n_lotes} ({len(preds_gemma)}/{len(idx_disc)}) - {el:.1f}s ({len(preds_gemma)/max(el,1e-3):.2f} res/s)")
 
     df["gemma_9b_etiqueta"] = "No_requerido_mayoria_2de3"
     df.loc[idx_disc, "gemma_9b_etiqueta"] = preds_gemma

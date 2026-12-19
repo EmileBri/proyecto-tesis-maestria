@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Fase 4B (Pasto v2 — Colab GPU A100/L4): Ablación controlada de contexto en entrada.
+"""Fase 4B (Pasto v2 - Colab GPU A100/L4): Ablación controlada de contexto en entrada.
 
 Entrena en los mismos 10 pliegues canónicos de pasto_v2 los 3 modelos insignia x 2 regímenes:
   - MiniLM-L12 (p=0.25): v2a_ctx, v2b_ctx

@@ -7,7 +7,7 @@ Uso:
   --parte N  : número de parte (1-10). Si no se da, lo infiere del nombre del archivo.
                Parte 1 → filas 0-99, Parte 2 → filas 100-199, etc.
 
-El export de Google Forms no incluye el idx en las columnas — solo pares posicionales:
+El export de Google Forms no incluye el idx en las columnas - solo pares posicionales:
   col 0: Marca temporal
   col 1+2N: Polaridad reseña N+1
   col 2+2N: Justificación reseña N+1  (N = 0-indexed)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Fase 4 (Pasto v2 — Evaluación externa comparativa v1 vs. v2a vs. v2b):
+Fase 4 (Pasto v2 - Evaluación externa comparativa v1 vs. v2a vs. v2b):
 Consolida TODOS los resultados de Pasto v1 (previa), Pasto v2a (limpieza + contexto
 desbalanceada) y Pasto v2b (limpieza + contexto balanceada 1:1:1 al mínimo por clase)
 sobre el MISMO Estándar de Oro humano (927 y 492) y el mismo conjunto OOD (4,000).
@@ -398,8 +398,8 @@ def main():
         ("TF-IDF RL (25k, C=0.5)", "Reg. Logística"),
     ]
     for ax, col_m, col_v1, titulo in [
-        (ax1, "oro927_f1_medio_pct", "v1_oro927_medio_ref", "A) Estándar de Oro Oficial (n = 927) — F1-Macro media 10F"),
-        (ax2, "oro492_f1_medio_pct", "v1_oro492_medio_ref", "B) Estándar de Oro Balanceado (n = 492) — F1-Macro media 10F"),
+        (ax1, "oro927_f1_medio_pct", "v1_oro927_medio_ref", "A) Estándar de Oro Oficial (n = 927) - F1-Macro media 10F"),
+        (ax2, "oro492_f1_medio_pct", "v1_oro492_medio_ref", "B) Estándar de Oro Balanceado (n = 492) - F1-Macro media 10F"),
     ]:
         y_pos = np.arange(len(modelos_plot))
         h = 0.26

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Fase 3B (Pasto v2 — Colab GPU A100 / L4 / T4):
+Fase 3B (Pasto v2 - Colab GPU A100 / L4 / T4):
 Entrena en 10 pliegues estratificados los 6 modelos neurales y espectrales sobre la
 partición canónica de Pasto v2 en DOS regímenes:
   - v2a_desbalanceada: muestra natural (~37,931 train/fold, bs=128, 2 épocas)

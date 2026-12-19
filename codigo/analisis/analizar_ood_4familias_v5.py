@@ -136,7 +136,7 @@ def graficar_transferencia_vs_7b9b(df_vs_7b, ruta_salida):
     ax1.spines["right"].set_visible(False)
     ax1.legend(loc="lower left", ncol=2, frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=7.9)
 
-    # Panel B: Retención relativa de F1 respecto a In-Domain (Semillas) — caída en puntos porcentuales en OOD
+    # Panel B: Retención relativa de F1 respecto a In-Domain (Semillas) - caída en puntos porcentuales en OOD
     f_df = df_vs_7b[df_vs_7b["modelo"] == "Fourier FNet 1D (Kc=64, p=0.15)"].set_index("familia").loc[FAMILIAS_ORDEN]
     m_df = df_vs_7b[df_vs_7b["modelo"] == "MiniLM-L12 (p=0.25)"].set_index("familia").loc[FAMILIAS_ORDEN]
     s_df = df_vs_7b[df_vs_7b["modelo"] == "TF-IDF + LinearSVC (10k, C=0.1)"].set_index("familia").loc[FAMILIAS_ORDEN]

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Fase 1 (Pasto v2 — Metodología Mejorada):
+Fase 1 (Pasto v2 - Metodología Mejorada):
 Replica sobre 'Seeds - Grasses' (58,108 reseñas) el preprocesamiento estricto y la
 extracción de metadatos de producto (title, features, description) diseñados para
 Vegetales, manteniendo 100% intacto el Estándar de Oro humano oficial (n=927 y n=492)

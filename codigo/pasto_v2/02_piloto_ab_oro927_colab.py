@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Fase 2A (Pasto v2 — Gate rápido sobre el Estándar de Oro humano n=927 en Colab GPU):
+Fase 2A (Pasto v2 - Gate rápido sobre el Estándar de Oro humano n=927 en Colab GPU):
 Evalúa el ensamble docente 7B-9B (Qwen2.5-7B + Llama-3.1-8B + Gemma-2-9B) sobre las
 927 reseñas humanas oficiales de Seeds - Grasses en dos condiciones limpias:
   1) v2_sin_ctx: solo reseña limpia (HTML saneado, sin ficha de producto)
@@ -192,7 +192,7 @@ def clasificar_single_forward(model, tokenizer, prompts, batch_size=32, max_leng
         if b_idx % 10 == 0 or b_idx == n_lotes:
             el = time.perf_counter() - t0
             hechos = min(start + batch_size, n)
-            print(f"  [{etiqueta}] Lote {b_idx}/{n_lotes} ({hechos}/{n}) — {el:.1f}s ({hechos/max(el,1e-3):.1f} res/s)", flush=True)
+            print(f"  [{etiqueta}] Lote {b_idx}/{n_lotes} ({hechos}/{n}) - {el:.1f}s ({hechos/max(el,1e-3):.1f} res/s)", flush=True)
 
     return preds, np.round(p_pos, 5), np.round(p_neu, 5), np.round(p_neg, 5)
 

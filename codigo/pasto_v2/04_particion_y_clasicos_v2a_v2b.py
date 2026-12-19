@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Fase 3A (Pasto v2 — Local Mac CPU):
+Fase 3A (Pasto v2 - Local Mac CPU):
   1) Consolida las 52,683 pseudoetiquetas CON contexto de Fase 2B y audita cambios v1 -> v2.
   2) Construye la partición estratificada canónica de Pasto v2:
      80/20 (42,146 desarrollo / 10,537 prueba interna, semilla 42) + 10-fold StratifiedKFold

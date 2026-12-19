@@ -129,7 +129,7 @@ def main():
         if b_num % 15 == 0 or b_num == n_lotes:
             elapsed = time.perf_counter() - t_inf
             rate = len(predicciones) / max(elapsed, 1e-3)
-            print(f"  [gemma_9b] Lote {b_num}/{n_lotes} ({len(predicciones)}/4000) — {elapsed:.1f}s ({rate:.1f} res/s)")
+            print(f"  [gemma_9b] Lote {b_num}/{n_lotes} ({len(predicciones)}/4000) - {elapsed:.1f}s ({rate:.1f} res/s)")
 
     df["gemma_9b_etiqueta"] = predicciones
     df["gemma_9b_prob_positivo"] = prob_pos

@@ -24,7 +24,7 @@ def crear_notebook():
     # -------------------------------------------------------------------------
     c1_md = """# Certificación de Hardware y Entorno de Cómputo de Alto Rendimiento
 ## Proyecto de Tesis de Maestría en Ciencias e Ingeniería de Datos (MCID)
-**Facultad de Ingeniería y Ciencias (FIC) — Universidad Autónoma de Tamaulipas (UAT)**
+**Facultad de Ingeniería y Ciencias (FIC) - Universidad Autónoma de Tamaulipas (UAT)**
 
 - **Alumno:** Hugo Emiliano Vargas Briones
 - **Director:** Dr. José Lázaro Martínez Rodríguez

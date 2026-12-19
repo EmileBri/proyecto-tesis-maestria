@@ -544,9 +544,9 @@ for sec in doc.sections:
     sec.right_margin = Inches(1.0)
 
 # Título Principal
-h_title = doc.add_heading("INFORME EJECUTIVO — BLOQUE 5: VALIDACIÓN DE DATOS DE FINE-TUNING Y PERTINENCIA DE PSEUDOETIQUETAS", level=0)
+h_title = doc.add_heading("INFORME EJECUTIVO - BLOQUE 5: VALIDACIÓN DE DATOS DE FINE-TUNING Y PERTINENCIA DE PSEUDOETIQUETAS", level=0)
 h_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-p_sub = doc.add_paragraph("Proyecto de Tesis MCID — Clasificación de Sentimiento en Reseñas Agrícolas de Amazon\n"
+p_sub = doc.add_paragraph("Proyecto de Tesis MCID - Clasificación de Sentimiento en Reseñas Agrícolas de Amazon\n"
                           "Alumno: Hugo Emiliano Vargas Briones | Directores: Dr. José Lázaro Martínez Rodríguez, Dr. Melesio Crespo Sánchez\n"
                           "Fecha de emisión: 3 de noviembre de 2026 | Entorno: CPU Local (Python 3.11, data_mining)")
 p_sub.alignment = WD_ALIGN_PARAGRAPH.CENTER

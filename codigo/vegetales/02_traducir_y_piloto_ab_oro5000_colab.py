@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Fase 2A (Colab GPU — adaptable A100 / L4 / T4):
+Fase 2A (Colab GPU - adaptable A100 / L4 / T4):
   1) Traducción al español natural de los 2,738 productos únicos (título + descripción breve)
      y las 5,000 reseñas del Estándar de Oro mediante facebook/nllb-200-distilled-1.3B
      (Seq2Seq NMT dedicado en FP16/BF16, lotes ordenados por longitud, ~2-3 min en T4).
@@ -107,7 +107,7 @@ def traducir_nllb(model, tokenizer, bos_id, textos, batch_size=64, max_new_token
             rate = hechos / max(el, 1e-3)
             eta = (n - hechos) / max(rate, 1e-3)
             print(
-                f"  [{etiqueta}] Lote {b_idx}/{n_lotes} ({hechos}/{n}) — "
+                f"  [{etiqueta}] Lote {b_idx}/{n_lotes} ({hechos}/{n}) - "
                 f"{el:.1f}s ({rate:.1f} txt/s | ETA {eta/60:.1f} min)",
                 flush=True,
             )
@@ -300,7 +300,7 @@ def clasificar_single_forward(model, tokenizer, prompts, batch_size=32, max_leng
             rate = hechos / max(el, 1e-3)
             eta = (n - hechos) / max(rate, 1e-3)
             print(
-                f"  [{etiqueta}] Lote {b_idx}/{n_lotes} ({hechos}/{n}) — "
+                f"  [{etiqueta}] Lote {b_idx}/{n_lotes} ({hechos}/{n}) - "
                 f"{el:.1f}s ({rate:.1f} res/s | ETA {eta/60:.1f} min)",
                 flush=True,
             )

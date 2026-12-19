@@ -358,7 +358,7 @@ def main():
         res_f1 = json.load(f)
 
     prec_ab = str(df_ab["precision_inferencia"].iloc[0]) if "precision_inferencia" in df_ab.columns else "BF16"
-    reporte = f"""# Reporte de Preparación, Piloto A/B de Contexto y Pseudoetiquetado — Semillas de Vegetales (`Seeds - Vegetables`)
+    reporte = f"""# Reporte de Preparación, Piloto A/B de Contexto y Pseudoetiquetado - Semillas de Vegetales (`Seeds - Vegetables`)
 
 **Fecha:** 7 de diciembre de 2026  
 **Directorio aislado de datos:** `datos/vegetales/` (sin modificar el corpus canónico `Seeds - Grasses`)  

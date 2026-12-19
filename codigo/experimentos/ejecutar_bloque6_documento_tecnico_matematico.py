@@ -160,7 +160,7 @@ ax1.axis('off')
 
 # Diagrama en árbol jerárquico
 boxes_f1 = [
-    ("PARADIGMAS DE APRENDIZAJE AUTOMÁTICO EN CLASIFICACIÓN DE TEXTO", "Benchmark Integral de 20 Modelos — Reseñas Agrícolas de Amazon", 0.15, 0.82, 0.70, 0.14, "#1E3A8A", "#FFFFFF", True),
+    ("PARADIGMAS DE APRENDIZAJE AUTOMÁTICO EN CLASIFICACIÓN DE TEXTO", "Benchmark Integral de 20 Modelos - Reseñas Agrícolas de Amazon", 0.15, 0.82, 0.70, 0.14, "#1E3A8A", "#FFFFFF", True),
     
     ("1. MODELOS LÉXICOS CLÁSICOS (BOLSA DE PALABRAS)", "Espacio Vectorial Disperso TF-IDF (V=40,936)\n• Regresión Logística L2 (C=4.0, L-BFGS)\n• SVM Lineal Squared Hinge (C=0.5)\n• Complement Naive Bayes (alpha=0.01)", 0.04, 0.45, 0.21, 0.28, "#DBEAFE", "#1E40AF", False),
     ("2. EMBEDDINGS DENSOS ESTÁTICOS", "Semántica Distribucional Continua (D=300)\n• Word2Vec Skip-Gram (Negative Sampling)\n• Word2Vec CBOW (Context Window=5)\n• Agregación por Mean Pooling L2", 0.27, 0.45, 0.21, 0.28, "#D1FAE5", "#065F46", False),
@@ -210,7 +210,7 @@ att_matrix = att_matrix / att_matrix.sum(axis=-1, keepdims=True)
 
 sns.heatmap(att_matrix, ax=ax2_1, cmap="Blues", annot=True, fmt=".2f", cbar=True,
             xticklabels=tokens_sample, yticklabels=tokens_sample)
-ax2_1.set_title("A) Mecanismo Softmax de Auto-Atención Multi-Cabeza\\nComplejidad: O(L² * D) — Matrices Cuadráticas L x L",
+ax2_1.set_title("A) Mecanismo Softmax de Auto-Atención Multi-Cabeza\\nComplejidad: O(L² * D) - Matrices Cuadráticas L x L",
                 fontsize=10.0, fontweight='bold', color='#1E293B')
 
 # 2B: Transformada Discreta de Fourier 1D (Bases Sinusoidales)
@@ -220,7 +220,7 @@ ax2_2.plot(x_f, np.cos(2 * np.pi * 2 * x_f), label="Modo k=2 (Frecuencia media /
 ax2_2.plot(x_f, np.cos(2 * np.pi * 4 * x_f), label="Modo k=4 (Frecuencia intermedia / Co-ocurrencias)", color='#D97706', linewidth=1.6)
 ax2_2.plot(x_f, np.cos(2 * np.pi * 8 * x_f), label="Modo k=8 (Alta frecuencia / Puntuación y ruido)", color='#EF4444', linestyle='--', linewidth=1.2)
 
-ax2_2.set_title("B) Mezcla Espectral de Fourier 1D (FNet)\\nComplejidad: O(L log L * D) — Proyección sobre Bases Ortogonales Fijas",
+ax2_2.set_title("B) Mezcla Espectral de Fourier 1D (FNet)\\nComplejidad: O(L log L * D) - Proyección sobre Bases Ortogonales Fijas",
                 fontsize=10.0, fontweight='bold', color='#1E293B')
 ax2_2.set_xlabel("Posición Secuencial Normalizada n/L", fontsize=9.0, fontweight='bold')
 ax2_2.set_ylabel("Amplitud de la Base de Fourier", fontsize=9.0, fontweight='bold')
@@ -379,9 +379,9 @@ for sec in doc.sections:
     sec.right_margin = Inches(1.0)
 
 # Título Principal
-h_title = doc.add_heading("INFORME EJECUTIVO — BLOQUE 6: FUNDAMENTACIÓN TÉCNICO-MATEMÁTICA DE LOS ALGORITMOS EMPLEADOS", level=0)
+h_title = doc.add_heading("INFORME EJECUTIVO - BLOQUE 6: FUNDAMENTACIÓN TÉCNICO-MATEMÁTICA DE LOS ALGORITMOS EMPLEADOS", level=0)
 h_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-p_sub = doc.add_paragraph("Proyecto de Tesis MCID — Clasificación de Sentimiento en Reseñas Agrícolas de Amazon\n"
+p_sub = doc.add_paragraph("Proyecto de Tesis MCID - Clasificación de Sentimiento en Reseñas Agrícolas de Amazon\n"
                           "Alumno: Hugo Emiliano Vargas Briones | Directores: Dr. José Lázaro Martínez Rodríguez, Dr. Melesio Crespo Sánchez\n"
                           "Fecha de emisión: 3 de noviembre de 2026 | Entorno: CPU Local (Python 3.11, data_mining)")
 p_sub.alignment = WD_ALIGN_PARAGRAPH.CENTER

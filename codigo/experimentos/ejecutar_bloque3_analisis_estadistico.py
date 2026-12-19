@@ -485,7 +485,7 @@ for idx_m, (cid, tit, col) in enumerate(modelos_diagnostico):
     sns.histplot(vals_m, kde=True, ax=ax_kde, color=col, bins=6, stat="density", alpha=0.35, edgecolor=col)
     ax_kde.axvline(np.mean(vals_m), color=col, linestyle='--', linewidth=1.8, label=f"Media: {np.mean(vals_m):.2f}%")
     ax_kde.axvline(np.median(vals_m), color='#DC2626', linestyle=':', linewidth=1.8, label=f"Mediana: {np.median(vals_m):.2f}%")
-    ax_kde.set_title(f"{tit} — Densidad KDE e Histograma", fontsize=9.5, fontweight='bold', color='#1E293B')
+    ax_kde.set_title(f"{tit} - Densidad KDE e Histograma", fontsize=9.5, fontweight='bold', color='#1E293B')
     ax_kde.set_xlabel("F1-Macro de Validación (%)", fontsize=8.5, fontweight='bold')
     ax_kde.set_ylabel("Densidad", fontsize=8.5, fontweight='bold')
     ax_kde.legend(loc='upper right', fontsize=8.0, framealpha=0.9)
@@ -504,7 +504,7 @@ for idx_m, (cid, tit, col) in enumerate(modelos_diagnostico):
     ax_qq.get_lines()[1].set_color('#DC2626')
     ax_qq.get_lines()[1].set_linewidth(1.8)
     
-    ax_qq.set_title(f"{tit} — Gráfico Q-Q Normal", fontsize=9.5, fontweight='bold', color='#1E293B')
+    ax_qq.set_title(f"{tit} - Gráfico Q-Q Normal", fontsize=9.5, fontweight='bold', color='#1E293B')
     ax_qq.set_xlabel("Cuantiles Teóricos Normales", fontsize=8.5, fontweight='bold')
     ax_qq.set_ylabel("Valores Observados F1-Macro (%)", fontsize=8.5, fontweight='bold')
 
@@ -738,9 +738,9 @@ for sec in doc.sections:
     sec.right_margin = Inches(1.0)
 
 # Título Principal
-h_title = doc.add_heading("INFORME EJECUTIVO — BLOQUE 3: ANÁLISIS ESTADÍSTICO RIGUROSO Y SIGNIFICANCIA DE MODELOS", level=0)
+h_title = doc.add_heading("INFORME EJECUTIVO - BLOQUE 3: ANÁLISIS ESTADÍSTICO RIGUROSO Y SIGNIFICANCIA DE MODELOS", level=0)
 h_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-p_sub = doc.add_paragraph("Proyecto de Tesis MCID — Clasificación de Sentimiento en Reseñas Agrícolas de Amazon\n"
+p_sub = doc.add_paragraph("Proyecto de Tesis MCID - Clasificación de Sentimiento en Reseñas Agrícolas de Amazon\n"
                           "Alumno: Hugo Emiliano Vargas Briones | Directores: Dr. José Lázaro Martínez Rodríguez, Dr. Melesio Crespo Sánchez\n"
                           "Fecha de emisión: 3 de noviembre de 2026 | Entorno: CPU Local (Python 3.11, data_mining)")
 p_sub.alignment = WD_ALIGN_PARAGRAPH.CENTER

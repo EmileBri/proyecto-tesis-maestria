@@ -186,7 +186,7 @@ def fig01_preprocesamiento(d):
     ax2.set_title("B) Enriquecimiento contextual para el Ensamble Maestro 7B-9B", fontweight="bold", pad=10)
     ax2.legend(frameon=False, loc="lower right", fontsize=8.5)
 
-    fig.suptitle("Etapa 1 — Preprocesamiento, control de ruido y contexto de producto (Pasto v1 vs. v2)", fontsize=12.5, fontweight="bold", y=1.02)
+    fig.suptitle("Etapa 1 - Preprocesamiento, control de ruido y contexto de producto (Pasto v1 vs. v2)", fontsize=12.5, fontweight="bold", y=1.02)
     plt.tight_layout()
     guardar_fig(fig, "fig01_preprocesamiento_y_metadatos_v1_vs_v2.png")
 
@@ -262,7 +262,7 @@ def fig02_gate_oro927(d):
     ax2.set_title("B) Desglose de mejoras: efecto HTML, consenso 3-0 e individuales 7B-9B", fontweight="bold", pad=10)
     ax2.legend(frameon=False, loc="lower right", fontsize=8.3)
 
-    fig.suptitle("Etapa 2 — Validación humana del Gate A/B sobre el Estándar de Oro (n = 927)", fontsize=12.5, fontweight="bold", y=1.02)
+    fig.suptitle("Etapa 2 - Validación humana del Gate A/B sobre el Estándar de Oro (n = 927)", fontsize=12.5, fontweight="bold", y=1.02)
     plt.tight_layout()
     guardar_fig(fig, "fig02_gate_docente_oro927_v1_vs_v2.png")
 
@@ -330,7 +330,7 @@ def fig03_pseudoetiquetado(d):
     ax2.set_title("B) Corrección de la sobrepredicción de Neutral (Oro 927 y 52,683)", fontweight="bold", pad=10)
     ax2.legend(frameon=False, loc="upper center", ncol=3, fontsize=8.5)
 
-    fig.suptitle("Etapa 3 — Pseudoetiquetado masivo CON contexto de producto (52,683 reseñas limpias)", fontsize=12.5, fontweight="bold", y=1.02)
+    fig.suptitle("Etapa 3 - Pseudoetiquetado masivo CON contexto de producto (52,683 reseñas limpias)", fontsize=12.5, fontweight="bold", y=1.02)
     plt.tight_layout()
     guardar_fig(fig, "fig03_pseudoetiquetado_52k_consenso_y_distribucion.png")
 
@@ -403,7 +403,7 @@ def fig04_particion_y_eficiencia(d):
     ax2.set_title(f"B) Cómputo 10-CV (total v2a={sum(t_a):.1f} vs v2b={sum(t_b):.1f} min)\nV6 aprende filtro espectral |W_c| std={v6_std_a:.4f} (v2a) y {v6_std_b:.4f} (v2b)", fontweight="bold", pad=8)
     ax2.legend(frameon=False, loc="lower right", fontsize=8.2)
 
-    fig.suptitle("Etapa 4 — Partición, submuestreo balanceado dinámico 1:1:1 y eficiencia en GPU", fontsize=12.5, fontweight="bold", y=1.02)
+    fig.suptitle("Etapa 4 - Partición, submuestreo balanceado dinámico 1:1:1 y eficiencia en GPU", fontsize=12.5, fontweight="bold", y=1.02)
     plt.tight_layout()
     guardar_fig(fig, "fig04_particion_balanceo_y_eficiencia_entrenamiento.png")
 
@@ -417,8 +417,8 @@ def fig05_validacion_tukey_sobreajuste(d):
     fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(16.8, 5.6))
 
     for ax, reg, tit, col in [
-        (ax1, "v2a_desbalanceada", "A) Tukey HSD (α=0.05) — Pasto v2a\n", C_V2A),
-        (ax2, "v2b_balanceada", "B) Tukey HSD (α=0.05) — Pasto v2b (1:1:1)\n", C_V2B),
+        (ax1, "v2a_desbalanceada", "A) Tukey HSD (α=0.05) - Pasto v2a\n", C_V2A),
+        (ax2, "v2b_balanceada", "B) Tukey HSD (α=0.05) - Pasto v2b (1:1:1)\n", C_V2B),
     ]:
         sub = tk[tk["regimen"] == reg].reset_index(drop=True)
         hsd = float(sub["hsd_bloqueado_pp"].iloc[0])
@@ -474,7 +474,7 @@ def fig05_validacion_tukey_sobreajuste(d):
     ax3.set_title("C) Sobreajuste (Brecha Train − Val)\nv2a mantiene brechas bajas (3.7–5.6 pp)", fontweight="bold", pad=8)
     ax3.legend(frameon=False, loc="upper right", fontsize=8.0)
 
-    fig.suptitle("Etapa 5 — Validación cruzada 10-CV: jerarquía Tukey HSD y diagnóstico de sobreajuste", fontsize=12.5, fontweight="bold", y=1.02)
+    fig.suptitle("Etapa 5 - Validación cruzada 10-CV: jerarquía Tukey HSD y diagnóstico de sobreajuste", fontsize=12.5, fontweight="bold", y=1.02)
     plt.tight_layout()
     guardar_fig(fig, "fig05_validacion_10cv_sobreajuste_y_tukey.png")
 
@@ -587,7 +587,7 @@ def fig06_oro927(d):
     ax2.set_title("B) Exactitud Global y Kappa (v2a lidera en exactitud: 71.09% y 72.17%)", fontweight="bold", pad=10)
     ax2.legend(frameon=False, loc="lower right", fontsize=7.6)
 
-    fig.suptitle("Etapa 6 — Evaluación externa en Estándar de Oro Oficial (n = 927 reseñas humanas)", fontsize=12.5, fontweight="bold", y=1.02)
+    fig.suptitle("Etapa 6 - Evaluación externa en Estándar de Oro Oficial (n = 927 reseñas humanas)", fontsize=12.5, fontweight="bold", y=1.02)
     plt.tight_layout()
     guardar_fig(fig, "fig06_evaluacion_externa_oro927_macrof1_acc_kappa.png")
 
@@ -670,14 +670,14 @@ def fig07_oro492_y_clases(d):
 
     # Trazar Neutral (abajo) y Positivo (arriba) como líneas/barras claras? Más legible: barras para F1 Neutral y marcadores/líneas o subgráfica?
     # Usemos barras para Neutral F1 (donde v2b brilla) y líneas conectadas arriba para Positivo F1 (donde v2a brilla) en un gráfico combinado super limpio!
-    b_n1 = ax2.bar(x_cls - w2, neu_1, w2, label="Neutral F1 — v1", color="#94A3B8")
-    b_na = ax2.bar(x_cls, neu_a, w2, label="Neutral F1 — v2a", color="#60A5FA")
-    b_nb = ax2.bar(x_cls + w2, neu_b, w2, label="Neutral F1 — v2b (rescate)", color=C_V2B)
+    b_n1 = ax2.bar(x_cls - w2, neu_1, w2, label="Neutral F1 - v1", color="#94A3B8")
+    b_na = ax2.bar(x_cls, neu_a, w2, label="Neutral F1 - v2a", color="#60A5FA")
+    b_nb = ax2.bar(x_cls + w2, neu_b, w2, label="Neutral F1 - v2b (rescate)", color=C_V2B)
     for bars in (b_n1, b_na, b_nb):
         ax2.bar_label(bars, fmt="%.1f", fontsize=7.3, padding=2)
-    ax2.plot(x_cls - w2, pos_1, "o--", color="#475569", lw=1.6, ms=6, label="Positivo F1 — v1")
-    ax2.plot(x_cls, pos_a, "s-", color=C_V2A, lw=2.0, ms=6, label="Positivo F1 — v2a (pico)")
-    ax2.plot(x_cls + w2, pos_b, "^:", color=C_HUM, lw=1.8, ms=6, label="Positivo F1 — v2b")
+    ax2.plot(x_cls - w2, pos_1, "o--", color="#475569", lw=1.6, ms=6, label="Positivo F1 - v1")
+    ax2.plot(x_cls, pos_a, "s-", color=C_V2A, lw=2.0, ms=6, label="Positivo F1 - v2a (pico)")
+    ax2.plot(x_cls + w2, pos_b, "^:", color=C_HUM, lw=1.8, ms=6, label="Positivo F1 - v2b")
     for i in range(len(cls_items)):
         ax2.text(i, pos_a[i] + 1.0, f"{pos_a[i]:.1f}%", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=C_V2A)
         ax2.text(i + w2, pos_b[i] - 2.3, f"{pos_b[i]:.1f}%", ha="center", va="top", fontsize=7.2, color="#92400E", fontweight="bold")
@@ -688,7 +688,7 @@ def fig07_oro492_y_clases(d):
     ax2.set_title("B) F1 por clase: v2b rescata Neutral (+7.8 pp) y v2a impulsa Positivo (80.4%)", fontweight="bold", pad=10)
     ax2.legend(frameon=False, loc="upper center", ncol=3, fontsize=7.5)
 
-    fig.suptitle("Etapa 7 — Oro Balanceado (n = 492, IC 95%) y especialización por clase en Oro 927", fontsize=12.5, fontweight="bold", y=1.02)
+    fig.suptitle("Etapa 7 - Oro Balanceado (n = 492, IC 95%) y especialización por clase en Oro 927", fontsize=12.5, fontweight="bold", y=1.02)
     plt.tight_layout()
     guardar_fig(fig, "fig07_evaluacion_externa_oro492_y_f1_por_clase.png")
 
@@ -712,9 +712,9 @@ def fig08_matrices_y_estratos(d):
 
     cortos = ["Neg", "Neu", "Pos"]
     for j, (tit, yp, cmap) in enumerate([
-        ("A) MiniLM-L12 — v1 Previa", y_v1, "Greys"),
-        ("B) MiniLM-L12 — v2a Desbalanceada", y_2a, "Blues"),
-        ("C) MiniLM-L12 — v2b Balanceada 1:1:1", y_2b, "Greens"),
+        ("A) MiniLM-L12 - v1 Previa", y_v1, "Greys"),
+        ("B) MiniLM-L12 - v2a Desbalanceada", y_2a, "Blues"),
+        ("C) MiniLM-L12 - v2b Balanceada 1:1:1", y_2b, "Greens"),
     ]):
         ax = fig.add_subplot(gs[0, j])
         cm = confusion_matrix(yt, yp, labels=CLASES)
@@ -758,15 +758,15 @@ def fig08_matrices_y_estratos(d):
         acc_a.append(accuracy_score(yt[mask], y_2a[mask]) * 100)
         acc_b.append(accuracy_score(yt[mask], y_2b[mask]) * 100)
 
-    b1 = ax_b.bar(x - w, f1_1, w, label="F1-Macro — v1 Previa", color=C_V1)
-    b2 = ax_b.bar(x, f1_a, w, label="F1-Macro — v2a Desbal.", color=C_V2A)
-    b3 = ax_b.bar(x + w, f1_b, w, label="F1-Macro — v2b Bal. 1:1:1", color=C_V2B)
+    b1 = ax_b.bar(x - w, f1_1, w, label="F1-Macro - v1 Previa", color=C_V1)
+    b2 = ax_b.bar(x, f1_a, w, label="F1-Macro - v2a Desbal.", color=C_V2A)
+    b3 = ax_b.bar(x + w, f1_b, w, label="F1-Macro - v2b Bal. 1:1:1", color=C_V2B)
     for bars in (b1, b2, b3):
         for b in bars:
             val = b.get_height()
             ax_b.text(b.get_x() + b.get_width() / 2, val - 2.2, f"{val:.1f}", ha="center", va="top", fontsize=7.3, fontweight="bold", color="white")
-    ax_b.plot(x, acc_a, "s-", color="#1E3A8A", lw=1.6, ms=5, label="Exactitud — v2a (línea)")
-    ax_b.plot(x - w, acc_1, "o--", color="#334155", lw=1.4, ms=4.5, label="Exactitud — v1 (línea)")
+    ax_b.plot(x, acc_a, "s-", color="#1E3A8A", lw=1.6, ms=5, label="Exactitud - v2a (línea)")
+    ax_b.plot(x - w, acc_1, "o--", color="#334155", lw=1.4, ms=4.5, label="Exactitud - v1 (línea)")
     ax_b.set_xticks(x)
     ax_b.set_xticklabels([e[0] for e in estratos], fontsize=9, fontweight="bold")
     ax_b.set_ylim(25, 95)
@@ -774,7 +774,7 @@ def fig08_matrices_y_estratos(d):
     ax_b.set_title("D) Rendimiento por estrato humano, HTML y longitud (MiniLM-L12 en Oro 927)", fontweight="bold", pad=10)
     ax_b.legend(frameon=False, loc="upper right", ncol=2, fontsize=8.2)
 
-    fig.suptitle("Etapa 8 — Matrices de confusión y desglose por estratos en Oro 927 (MiniLM-L12)", fontsize=12.8, fontweight="bold", y=0.98)
+    fig.suptitle("Etapa 8 - Matrices de confusión y desglose por estratos en Oro 927 (MiniLM-L12)", fontsize=12.8, fontweight="bold", y=0.98)
     guardar_fig(fig, "fig08_matrices_confusion_y_estratos_humanos_oro927.png")
 
 
@@ -828,7 +828,7 @@ def fig09_selectiva(d):
         ax.set_title(tit, fontweight="bold", pad=10)
         ax.legend(frameon=False, loc="upper left", fontsize=7.6)
 
-    fig.suptitle("Etapa 9 — Clasificación selectiva por umbral de confianza en Oro 927 (abstención automática)", fontsize=12.5, fontweight="bold", y=1.02)
+    fig.suptitle("Etapa 9 - Clasificación selectiva por umbral de confianza en Oro 927 (abstención automática)", fontsize=12.5, fontweight="bold", y=1.02)
     plt.tight_layout()
     guardar_fig(fig, "fig09_clasificacion_selectiva_riesgo_cobertura_oro927.png")
 
@@ -925,7 +925,7 @@ def fig10_ood_y_tablero(d):
     ax2.set_xlabel("Ganancia medida en puntos porcentuales (+pp)")
     ax2.set_title("B) Síntesis cuantificada de mejoras por etapa (v1 vs v2a vs v2b)", fontweight="bold", pad=10)
 
-    fig.suptitle("Etapa 10 — Transferencia fuera de dominio (OOD 4,000) y resumen ejecutivo de mejoras", fontsize=12.5, fontweight="bold", y=1.02)
+    fig.suptitle("Etapa 10 - Transferencia fuera de dominio (OOD 4,000) y resumen ejecutivo de mejoras", fontsize=12.5, fontweight="bold", y=1.02)
     plt.tight_layout()
     guardar_fig(fig, "fig10_ood_4000_y_tablero_integral_mejoras.png")
 

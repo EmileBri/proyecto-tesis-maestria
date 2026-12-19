@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Punto 4B — Análisis de errores por clase y matrices de confusión 3x3 en el
+Punto 4B - Análisis de errores por clase y matrices de confusión 3x3 en el
 Estándar de Oro Oficial (n=927) y Muestra Balanceada (n=492).
 
 Evalúa de forma estrictamente ciega los tres motores vigentes v5.0 (reajustados

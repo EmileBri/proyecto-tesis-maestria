@@ -1107,7 +1107,7 @@ def fig_07_impacto_balanceo_y_tiempo(d: dict) -> None:
 
 
 # ==============================================================================
-# FIGURA 08: DESGLOSE POR CLASE (NEGATIVO, NEUTRAL, POSITIVO) — SLOPE CHARTS
+# FIGURA 08: DESGLOSE POR CLASE (NEGATIVO, NEUTRAL, POSITIVO) - SLOPE CHARTS
 # ==============================================================================
 def fig_08_desglose_por_clase(d: dict) -> None:
     ma = d["maestra"]
@@ -1367,7 +1367,7 @@ def fig_10_prediccion_selectiva(d: dict) -> None:
 
 
 # ==============================================================================
-# FIGURA 11: TUKEY HSD (α = 0.05) — INTERVALOS BLOQUEADOS EN 10-FOLD CV
+# FIGURA 11: TUKEY HSD (α = 0.05) - INTERVALOS BLOQUEADOS EN 10-FOLD CV
 # ==============================================================================
 def fig_11_tukey_hsd(d: dict) -> None:
     tk = d["tukey"]
@@ -1794,26 +1794,26 @@ def escribir_guia_reunion(d: dict) -> None:
     """Genera la guía de lectura y presentación para las 14 figuras maestras."""
     texto = textwrap.dedent(
         """\
-        # Guía de Lectura — Suite Editorial Maestra (Pasto v1 vs. v2a vs. v2b)
+        # Guía de Lectura - Suite Editorial Maestra (Pasto v1 vs. v2a vs. v2b)
 
         Conjunto curado de **14 figuras a 300 DPI** diseñadas bajo principios editoriales (*Nature* / *The Economist* / Claus Wilke): títulos de acción con el hallazgo principal, jerarquía tipográfica uniforme, cero ejes duales engañosos, cero barras truncadas y etiquetas directas sobre datos reales en `resultados/pasto_v2/`.
 
         ## Mapa de diapositivas y argumento narrativo
 
-        1. `01_preprocesamiento_y_contexto_amazon.png` — **Cascada de limpieza + cobertura de contexto:** explica el paso de `57,181` a `52,683` reseñas limpias (`-4,498` descartadas, `5,518` HTML saneados) y la incorporación real de título, viñetas y descripción en `2,136` productos frente a `0%` en `v1`.
-        2. `02_ab_gate_oro_docente_contexto.png` — **A/B Gate del docente 7B–9B:** muestra que dar contexto de producto mejora al ensamble en Oro 927 (`69.69% a 72.17%`, `+2.48 pp`, `McNemar p = 0.0469`, saldo `+23` netos) y beneficia a `Qwen2.5-7B`, `Llama3.1-8B` y `Gemma2-9B`.
-        3. `03_distribucion_pseudoetiquetas_y_balanceo.png` — **Unanimidad y balanceo 1:1:1:** destaca la subida de consenso unánime `3/3` (`88.17% a 91.74%`), la corrección de sobre-etiquetado Neutral en docente (`11.23% a 7.61%`) y la comparación física de pliegues `v2a (37,931)` vs. `v2b (8,655; min_c = 2,885/clase)`.
-        4. `04_panorama_multiparticion_9_modelos.png` — **Trayectoria multipartición (Train a Val a Test a Oro):** sustituye las barras saturadas por segmentos de rango conectado para comparar de un vistazo cuánto cae cada modelo desde entrenamiento hasta Oro 927 y Oro 492.
-        5. `05_estabilidad_10folds_train_val_brecha.png` — **Varianza en 10 pliegues y brecha Train–Val:** combina boxplots + puntos individuales de CV con las brechas de sobreajuste (`3.7–5.6 pp` en neurales `v2a` frente a `11.6–14.8 pp` en `v2b`).
-        6. `06_comparativa_oro927_y_oro492_ic95.png` — **Forest plots con IC 95% (Oro 927 vs. Oro 492):** prueba visualmente dónde cambia el liderazgo: en Oro 492 balanceado los 6 neurales mejoran con `v2b` y lideran `FFT+IFFT V6` (`73.06%`) y `Wavelet Haar V9` (`72.87%`).
-        7. `07_impacto_balanceo_v2b_vs_v2a_y_tiempo.png` — **Efecto neto del balanceo y velocidad:** revela la compensación exacta (`+Macro-F1` vs. `-Exactitud cruda`) en paralelo con el ahorro `2.7x` en tiempo GPU L4 (`8.5–21.8 min a 3.2–8.1 min` por modelo en 10 folds).
-        8. `08_desglose_por_clase_pos_neu_neg.png` — **Slope charts por polaridad:** explica por qué mejora el Macro-F1 en `v2b`: la clase `Neutral` sube `+7.8` a `+14 pp` respecto a `v2a` y supera incluso a `v1`.
-        9. `09_anatomia_brecha_v1_vs_v2_oro927.png` — **Diagnóstico honesto de `v1` vs. `v2` en Oro 927:** muestra estratos clave (`Consenso 3/3`, `2/3`, `Adjudicados`, `Ultracortos n=104`, `HTML n=103`) y los valores `p` de McNemar (`p > 0.08` en neurales, empate estadístico).
-        10. `10_calibracion_y_prediccion_selectiva_oro927.png` — **Abstención por confianza (`100% a 80% a 70%`):** evidencia cómo `v2a MiniLM-L12` escala hasta `80.28%` de exactitud al retener el `70%` más seguro.
-        11. `11_tukey_hsd_y_grupos_estadisticos.png` — **Tukey HSD (`α = 0.05`) en 10-CV:** grafica las medias con intervalos `±HSD/2` y la zona de equivalencia del grupo `[a]`.
-        12. `12_friedman_nemenyi_y_wilcoxon_holm.png` — **Inferencia no paramétrica en 18 enfoques:** diagrama limpio de rangos Nemenyi (`CD = 8.33`) junto con matriz triangular única `Cliff's δ + Wilcoxon pareado` (resaltando Holm planeado frente al líder).
-        13. `13_equivalencia_nadeau_bengio_y_espectrales.png` — **ROPE Nadeau–Bengio (`±0.5 pp`) y foco espectral:** confirma solapamiento cercano en desarrollo y que `FFT+IFFT V6` (`mag_std = 0.132 v2a, 0.115 v2b`) supera sistemáticamente a su backbone `MiniLM-L6` en Oro 492 y OOD.
-        14. `14_generalizacion_ood_4000_y_sintesis_mejoras.png` — **Generalización fuera de dominio (`n = 4,000`) y balance ejecutivo:** heatmap OOD con columna `Δ OOD3` (`+4.27 pp` en `MiniLM-L12`, `+3.25 pp` en `MiniLM-L6`, `+2.80 pp` en `Fourier V2`, `+2.61 pp` en `Haar V9`, `+2.66 pp` en `V6`) y hasta `+5.26 pp` en Sustratos, acompañado del balance cuantitativo final.
+        1. `01_preprocesamiento_y_contexto_amazon.png` - **Cascada de limpieza + cobertura de contexto:** explica el paso de `57,181` a `52,683` reseñas limpias (`-4,498` descartadas, `5,518` HTML saneados) y la incorporación real de título, viñetas y descripción en `2,136` productos frente a `0%` en `v1`.
+        2. `02_ab_gate_oro_docente_contexto.png` - **A/B Gate del docente 7B–9B:** muestra que dar contexto de producto mejora al ensamble en Oro 927 (`69.69% a 72.17%`, `+2.48 pp`, `McNemar p = 0.0469`, saldo `+23` netos) y beneficia a `Qwen2.5-7B`, `Llama3.1-8B` y `Gemma2-9B`.
+        3. `03_distribucion_pseudoetiquetas_y_balanceo.png` - **Unanimidad y balanceo 1:1:1:** destaca la subida de consenso unánime `3/3` (`88.17% a 91.74%`), la corrección de sobre-etiquetado Neutral en docente (`11.23% a 7.61%`) y la comparación física de pliegues `v2a (37,931)` vs. `v2b (8,655; min_c = 2,885/clase)`.
+        4. `04_panorama_multiparticion_9_modelos.png` - **Trayectoria multipartición (Train a Val a Test a Oro):** sustituye las barras saturadas por segmentos de rango conectado para comparar de un vistazo cuánto cae cada modelo desde entrenamiento hasta Oro 927 y Oro 492.
+        5. `05_estabilidad_10folds_train_val_brecha.png` - **Varianza en 10 pliegues y brecha Train–Val:** combina boxplots + puntos individuales de CV con las brechas de sobreajuste (`3.7–5.6 pp` en neurales `v2a` frente a `11.6–14.8 pp` en `v2b`).
+        6. `06_comparativa_oro927_y_oro492_ic95.png` - **Forest plots con IC 95% (Oro 927 vs. Oro 492):** prueba visualmente dónde cambia el liderazgo: en Oro 492 balanceado los 6 neurales mejoran con `v2b` y lideran `FFT+IFFT V6` (`73.06%`) y `Wavelet Haar V9` (`72.87%`).
+        7. `07_impacto_balanceo_v2b_vs_v2a_y_tiempo.png` - **Efecto neto del balanceo y velocidad:** revela la compensación exacta (`+Macro-F1` vs. `-Exactitud cruda`) en paralelo con el ahorro `2.7x` en tiempo GPU L4 (`8.5–21.8 min a 3.2–8.1 min` por modelo en 10 folds).
+        8. `08_desglose_por_clase_pos_neu_neg.png` - **Slope charts por polaridad:** explica por qué mejora el Macro-F1 en `v2b`: la clase `Neutral` sube `+7.8` a `+14 pp` respecto a `v2a` y supera incluso a `v1`.
+        9. `09_anatomia_brecha_v1_vs_v2_oro927.png` - **Diagnóstico honesto de `v1` vs. `v2` en Oro 927:** muestra estratos clave (`Consenso 3/3`, `2/3`, `Adjudicados`, `Ultracortos n=104`, `HTML n=103`) y los valores `p` de McNemar (`p > 0.08` en neurales, empate estadístico).
+        10. `10_calibracion_y_prediccion_selectiva_oro927.png` - **Abstención por confianza (`100% a 80% a 70%`):** evidencia cómo `v2a MiniLM-L12` escala hasta `80.28%` de exactitud al retener el `70%` más seguro.
+        11. `11_tukey_hsd_y_grupos_estadisticos.png` - **Tukey HSD (`α = 0.05`) en 10-CV:** grafica las medias con intervalos `±HSD/2` y la zona de equivalencia del grupo `[a]`.
+        12. `12_friedman_nemenyi_y_wilcoxon_holm.png` - **Inferencia no paramétrica en 18 enfoques:** diagrama limpio de rangos Nemenyi (`CD = 8.33`) junto con matriz triangular única `Cliff's δ + Wilcoxon pareado` (resaltando Holm planeado frente al líder).
+        13. `13_equivalencia_nadeau_bengio_y_espectrales.png` - **ROPE Nadeau–Bengio (`±0.5 pp`) y foco espectral:** confirma solapamiento cercano en desarrollo y que `FFT+IFFT V6` (`mag_std = 0.132 v2a, 0.115 v2b`) supera sistemáticamente a su backbone `MiniLM-L6` en Oro 492 y OOD.
+        14. `14_generalizacion_ood_4000_y_sintesis_mejoras.png` - **Generalización fuera de dominio (`n = 4,000`) y balance ejecutivo:** heatmap OOD con columna `Δ OOD3` (`+4.27 pp` en `MiniLM-L12`, `+3.25 pp` en `MiniLM-L6`, `+2.80 pp` en `Fourier V2`, `+2.61 pp` en `Haar V9`, `+2.66 pp` en `V6`) y hasta `+5.26 pp` en Sustratos, acompañado del balance cuantitativo final.
         """
     )
     (DIR_OUT_REU / "00_guia_graficas_v1_vs_v2.md").write_text(texto, encoding="utf-8")

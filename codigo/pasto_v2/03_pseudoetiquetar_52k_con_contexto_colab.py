@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Fase 2B (Pasto v2 — Colab GPU adaptable A100 / L4 / T4 con reanudación por bloques):
+Fase 2B (Pasto v2 - Colab GPU adaptable A100 / L4 / T4 con reanudación por bloques):
 Pseudoetiquetado masivo CON CONTEXTO DE PRODUCTO (Product Title + Product Description +
 Review limpia) sobre las 52,683 reseñas limpias de Seeds - Grasses (excluyendo el Oro 927)
 con el Ensamble Maestro 7B-9B (Qwen2.5-7B + Llama-3.1-8B + Gemma-2-9B), usando exactamente
@@ -264,7 +264,7 @@ def inferir_bloque_modelo(df_src, df_out, repo_bf16, repo_4bit, pref, attn_impl,
             rate = hechos / max(el, 1e-3)
             eta = (n_b - hechos) / max(rate, 1e-3)
             print(
-                f"  [{pref}] Lote {b_idx}/{n_lotes} ({hechos:,}/{n_b:,}) — "
+                f"  [{pref}] Lote {b_idx}/{n_lotes} ({hechos:,}/{n_b:,}) - "
                 f"{el:.1f}s ({rate:.1f} res/s | ETA {eta/60:.1f} min){leer_telemetria_gpu()}",
                 flush=True,
             )

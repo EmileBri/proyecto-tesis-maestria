@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 Suite complementaria de 10 gráficas comparativas (fig11 a fig20, 300 DPI)
-siguiendo el estándar completo de reunion_2026-11-04 para Pasto v2a, v2b y v1:
+para el análisis multipartición completo de Pasto v2a, v2b y v1:
   11. Multipartición interna (Train / Validación 10-CV / Test Interno) en v2a y v2b
   12. Multipartición completa con Estándar de Oro (Train / Val / Test / Oro 927 / Oro 492)
   13. Comparativa multipartición por familias (Transformers / Espectrales / Clásicos: v1 vs v2a vs v2b)
@@ -144,7 +144,7 @@ def fig11_multiparticion_interna(d):
         ax.set_title(tit, fontweight="bold", pad=10)
         ax.legend(frameon=False, loc="upper left", ncol=3, fontsize=8.8)
 
-    fig.suptitle("Comparativa Multipartición Interna (Entrenamiento, Validación 10-CV y Prueba Interna) — Pasto v2a vs. v2b",
+    fig.suptitle("Comparativa Multipartición Interna (Entrenamiento, Validación 10-CV y Prueba Interna) - Pasto v2a vs. v2b",
                  fontsize=12.6, fontweight="bold", y=0.995)
     plt.tight_layout()
     guardar_fig(fig, "fig11_multiparticion_interna_train_val_test_v2a_v2b.png")
@@ -155,8 +155,8 @@ def fig12_multiparticion_con_oro(d):
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(16.0, 10.6))
 
     for ax, reg, tit in [
-        (ax1, "v2a_desbalanceada", "A) Pasto v2a Desbalanceada — De Entrenamiento Interno hasta Estándar de Oro Humano (N=927 y N=492)"),
-        (ax2, "v2b_balanceada", "B) Pasto v2b Balanceada (1:1:1) — De Entrenamiento Interno hasta Estándar de Oro Humano (N=927 y N=492)"),
+        (ax1, "v2a_desbalanceada", "A) Pasto v2a Desbalanceada - De Entrenamiento Interno hasta Estándar de Oro Humano (N=927 y N=492)"),
+        (ax2, "v2b_balanceada", "B) Pasto v2b Balanceada (1:1:1) - De Entrenamiento Interno hasta Estándar de Oro Humano (N=927 y N=492)"),
     ]:
         sub = res[res["regimen"] == reg].set_index("modelo")
         x = np.arange(len(ORDEN_MODELOS))
@@ -192,7 +192,7 @@ def fig12_multiparticion_con_oro(d):
         ax.set_title(tit, fontweight="bold", pad=10)
         ax.legend(frameon=False, loc="upper left", ncol=5, fontsize=8.0)
 
-    fig.suptitle("Comparativa Multipartición Completa (Interno + Estándar de Oro Humano) — Estilo reunion_2026-11-04",
+    fig.suptitle("Comparativa Multipartición Completa (Interno + Estándar de Oro Humano)",
                  fontsize=12.6, fontweight="bold", y=0.995)
     plt.tight_layout()
     guardar_fig(fig, "fig12_multiparticion_completa_con_oro_v2a_v2b.png")
@@ -489,7 +489,7 @@ def fig17_auditoria_folds(d):
     ax4.set_title("D) Relación entre Desacuerdo 2/3 y Desempeño de Validación", fontweight="bold", pad=8)
     ax4.legend(frameon=False, loc="best", fontsize=8.4)
 
-    fig.suptitle("Auditoría Integral de los 10 Pliegues Estratificados — Pasto v2 (42,146 reseñas de desarrollo)", fontsize=12.6, fontweight="bold", y=0.995)
+    fig.suptitle("Auditoría Integral de los 10 Pliegues Estratificados - Pasto v2 (42,146 reseñas de desarrollo)", fontsize=12.6, fontweight="bold", y=0.995)
     plt.tight_layout()
     guardar_fig(fig, "fig17_auditoria_10folds_pasto_v2.png")
 
@@ -611,7 +611,7 @@ def fig19_nemenyi_y_wilcoxon(d):
     ax1.set_xlabel("Rango Promedio en los 10 Pliegues (1 = Mejor Desempeño)")
     ax1.set_title(f"A) Friedman + Nemenyi en Pasto v2a (k={k}, N={N}, χ²={stat_f:.1f}, p={p_f:.1e})", fontweight="bold", pad=10)
 
-    # Panel B: Matriz pareada 9x9 — sup: Delta de Cliff, inf: -log10(p_Holm) de Wilcoxon
+    # Panel B: Matriz pareada 9x9 - sup: Delta de Cliff, inf: -log10(p_Holm) de Wilcoxon
     mat_sup = np.full((k, k), np.nan)
     mat_inf = np.full((k, k), np.nan)
     mat_sig = np.zeros((k, k), dtype=bool)
@@ -654,7 +654,7 @@ def fig19_nemenyi_y_wilcoxon(d):
     for i in range(k):
         for j in range(k):
             if i == j:
-                ax2.text(j, i, "—", ha="center", va="center", fontsize=8.5, color="#475569")
+                ax2.text(j, i, " - ", ha="center", va="center", fontsize=8.5, color="#475569")
             elif i < j:
                 v = mat_sup[i, j]
                 ax2.text(j, i, f"{v:+.2f}", ha="center", va="center", fontsize=7.3, fontweight="bold",
@@ -679,7 +679,7 @@ def fig19_nemenyi_y_wilcoxon(d):
     cbar2 = fig.colorbar(im_inf, cax=cax2)
     cbar2.set_label("Inf: -log10(p_Holm)", fontsize=7.8)
 
-    fig.suptitle("Pruebas No Paramétricas de Comparación Múltiple — Pasto v2a (10 Pliegues Estratificados)", fontsize=12.6, fontweight="bold", y=1.01)
+    fig.suptitle("Pruebas No Paramétricas de Comparación Múltiple - Pasto v2a (10 Pliegues Estratificados)", fontsize=12.6, fontweight="bold", y=1.01)
     plt.tight_layout()
     guardar_fig(fig, "fig19_nemenyi_y_wilcoxon_cliff_pasto_v2.png")
 

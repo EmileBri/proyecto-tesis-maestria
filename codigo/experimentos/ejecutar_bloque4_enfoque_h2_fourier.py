@@ -628,9 +628,9 @@ for sec in doc.sections:
     sec.right_margin = Inches(1.0)
 
 # Título Principal
-h_title = doc.add_heading("INFORME EJECUTIVO — BLOQUE 4: ENFOQUE EXCLUSIVO EN EL MODELO ESPECTRAL H2: FOURIER FNET 1D", level=0)
+h_title = doc.add_heading("INFORME EJECUTIVO - BLOQUE 4: ENFOQUE EXCLUSIVO EN EL MODELO ESPECTRAL H2: FOURIER FNET 1D", level=0)
 h_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-p_sub = doc.add_paragraph("Proyecto de Tesis MCID — Clasificación de Sentimiento en Reseñas Agrícolas de Amazon\n"
+p_sub = doc.add_paragraph("Proyecto de Tesis MCID - Clasificación de Sentimiento en Reseñas Agrícolas de Amazon\n"
                           "Alumno: Hugo Emiliano Vargas Briones | Directores: Dr. José Lázaro Martínez Rodríguez, Dr. Melesio Crespo Sánchez\n"
                           "Fecha de emisión: 3 de noviembre de 2026 | Entorno: CPU Local (Python 3.11, data_mining)")
 p_sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -788,7 +788,7 @@ bg_box.line.fill.background()
 tf1 = bg_box.text_frame
 tf1.word_wrap = True
 p = tf1.paragraphs[0]
-p.text = "PROYECTO DE TESIS — MAESTRÍA EN CIENCIAS E INGENIERÍA DE DATOS (MCID, UAT)"
+p.text = "PROYECTO DE TESIS - MAESTRÍA EN CIENCIAS E INGENIERÍA DE DATOS (MCID, UAT)"
 p.font.name = "Calibri"
 p.font.size = Pt(14)
 p.font.bold = True

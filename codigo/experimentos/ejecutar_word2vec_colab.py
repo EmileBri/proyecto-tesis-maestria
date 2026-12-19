@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 Experimento Formal de Embeddings Estáticos: Word2Vec + Modelos Lineales (RL y SVM)
-Reunión de Asesoría de Tesis — Octubre 2026
+Reunión de Asesoría de Tesis - Octubre 2026
 Hugo Emiliano Vargas Briones (MCID, FIC-UAT)
 Directores: Dr. José Lázaro Martínez Rodríguez, Dr. Melesio Crespo Sánchez
 

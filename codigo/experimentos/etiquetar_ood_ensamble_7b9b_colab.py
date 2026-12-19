@@ -134,7 +134,7 @@ def inferir_modelo(df, model_id, prefix_col, batch_size):
 
         if b_num % 8 == 0 or b_num == n_lotes:
             elapsed = time.perf_counter() - t_inf
-            print(f"  [{prefix_col}] Lote {b_num}/{n_lotes} ({len(predicciones)}/4000) — {elapsed:.1f}s")
+            print(f"  [{prefix_col}] Lote {b_num}/{n_lotes} ({len(predicciones)}/4000) - {elapsed:.1f}s")
 
     df[col_et] = predicciones
     df[f"{prefix_col}_prob_positivo"] = prob_pos
