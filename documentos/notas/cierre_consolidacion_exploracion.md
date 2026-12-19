@@ -90,7 +90,5 @@ del ingles y limita el alcance de las conclusiones.
 - `resultados/exploracion/solapamiento_errores.csv`
 - `resultados/exploracion/auditoria_seleccion_999.csv`
 - `resultados/exploracion/resumen_exploracion.json`
-- `resultados/figuras/exploracion/acuerdo_modelos_estandar_oro_kappa_ic95.png`
 
-Pendientes externos: recuperar, si existe, el digest exacto de los modelos locales y
-crear un respaldo Git verificable. Ninguno altera las metricas ya recalculadas.
+Nota: la conservación del digest exacto de los modelos locales queda documentada como trazabilidad complementaria y no altera las métricas recalculadas.

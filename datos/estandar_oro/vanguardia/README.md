@@ -1,8 +1,8 @@
 # Etiquetas de LLMs de vanguardia
 
-Esta carpeta conserva las predicciones de LLMs comerciales de frontera para las 999 reseñas seleccionadas. La ejecución usa `datos/estandar_oro/entradas_formularios/resenas_en_999.csv` y el prompt de `codigo/etiquetado/prompt_etiquetado_vanguardia.md`.
+Esta carpeta guarda las predicciones de LLMs comerciales de frontera sobre las 999 reseñas de la muestra estratificada, ejecutadas con el prompt de `codigo/etiquetado/prompt_etiquetado_vanguardia.md`.
 
-Sirven como **techo de referencia**: qué tan lejos está el ensamble local (Qwen2.5-1.5b + Gemma2-2b + Phi4-mini, corriendo en Ollama) de un modelo de frontera en la misma tarea, medido contra el mismo gold standard humano.
+Sirven como referencia superior para medir qué tan lejos está el ensamble local (`Qwen2.5-1.5b`, `Gemma2-2b` y `Phi4-mini` en Ollama) de un modelo comercial en la misma tarea y bajo el mismo estándar de oro humano.
 
 Los archivos comerciales cubren las 999 reseñas. La comparación oficial usa los 927 casos con voto humano final, voto local y texto utilizable. El análisis balanceado usa 492 reseñas, 164 por clase, con semilla 42.
 

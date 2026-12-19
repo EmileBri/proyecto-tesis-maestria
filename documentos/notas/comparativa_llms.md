@@ -1,63 +1,44 @@
-# Comparativa de LLMs: los usados y posibles reemplazos (julio 2026)
+# Comparativa de LLMs: modelos evaluados y reemplazos (julio 2026)
 
-Nota rápida sobre las cifras: el desempeño contra el humano sale de la base consolidada
-humano–LLM con texto utilizable (**n = 927**). La muestra inicial fue de 999 reseñas y
-998 recibieron anotación humana, pero las métricas principales usan únicamente los 927
-casos que cumplen todos los criterios de inclusión.
-Las cifras de los modelos nuevos son de benchmarks generales
-(MMLU, HumanEval), que no predicen directamente qué tan bien clasifican sentimiento
-en reseñas agrícolas en inglés. Cualquier cambio hay que volver a medirlo con nuestro
-gold standard antes de darlo por bueno.
+El desempeño frente al humano proviene de la base consolidada humano-LLM con texto utilizable (`n = 927`). La muestra inicial fue de 999 reseñas y 998 recibieron anotación humana, pero las métricas principales usan los 927 casos que cumplen los criterios de inclusión. Las cifras de modelos nuevos corresponden a benchmarks generales (MMLU, HumanEval), que no predicen el rendimiento en reseñas agrícolas en inglés; cualquier reemplazo requiere validación directa contra el estándar de oro.
 
-## Los tres modelos que usamos
+## Modelos iniciales evaluados en local
 
-Todos corren en local con Ollama. Formaron el ensamble por votación mayoritaria.
+Los tres modelos corrieron en local con Ollama y formaron un ensamble por votación mayoritaria:
 
 | Modelo | Tamaño | Acuerdo vs. humano | F1-macro | Rol |
-|---|---|---|---|---|
+|---|---:|---:|---:|---|
 | Gemma2-2b | 2B | 65.8 % | 0.661 | Mejor acuerdo en la base oficial |
 | Phi4-mini | 3.8B | 61.8 % | 0.615 | Intermedio |
-| Qwen2.5-1.5b | 1.5B | 46.1 % | 0.443 | El más débil |
-| Ensamble (los 3) |: | 62.9 % | 0.623 | No supera a Gemma2 en la base oficial |
+| Qwen2.5-1.5b | 1.5B | 46.1 % | 0.443 | Más débil |
+| Ensamble (los 3) | - | 62.9 % | 0.623 | Por debajo de Gemma2 en la base oficial |
 
-El punto de fondo: el ensamble no supera al mejor modelo individual, y Qwen2.5-1.5b
-es el que más lo hunde. Esto define hacia dónde conviene reemplazar.
+El ensamble inicial no superó al mejor modelo individual porque `Qwen2.5-1.5b` arrastró el promedio hacia abajo.
 
-## Reemplazos directos (sucesores de cada modelo)
+## Sucesores directos disponibles (julio 2026)
 
-Cada modelo que usamos ya tiene una versión más nueva a julio de 2026.
-
-| Actual | Reemplazo 2026 | Tamaños | Por qué |
+| Modelo inicial | Sucesor 2026 | Tamaños | Notas |
 |---|---|---|---|
-| Qwen2.5-1.5b | **Qwen3** | 0.6B, 1.7B, 4B | Salto grande de generación. El 4B rinde muy por encima del 1.5B viejo, con soporte multilingüe de 100+ idiomas |
-| Gemma2-2b | **Gemma 4** (abr 2026) | E2B, E4B, 12B, 26B MoE, 31B | El sucesor más reciente, ya no Gemma 3. Para local sirven E2B (efectivo 2B) y E4B (efectivo 4B). Apache 2.0 |
-| Phi4-mini | **Phi-4-mini** (ya es el actual) | 3.8B | Sigue siendo competitivo. Buen rendimiento en CPU (~12-20 tok/s en Apple Silicon), 68 % MMLU |
+| Qwen2.5-1.5b | Qwen3 | 0.6B, 1.7B, 4B | Cambio de generación; la variante 4B supera ampliamente al 1.5B inicial con soporte multilingüe |
+| Gemma2-2b | Gemma 4 (abr 2026) | E2B, E4B, 12B, 26B MoE, 31B | Sucesor directo de la familia Gemma; E2B y E4B son viables en hardware local bajo Apache 2.0 |
+| Phi4-mini | Phi-4-mini | 3.8B | Sigue vigente (~12-20 tok/s en CPU Apple Silicon, 68 % MMLU) |
 
-Gemma 3 (1B, 4B, 12B, 27B) sigue disponible y es válida, pero Gemma 4 ya la reemplaza
-como versión actual.
+Gemma 3 (1B, 4B, 12B, 27B) permanece disponible, aunque Gemma 4 ya ocupa la generación actual. El cambio con mayor impacto esperado es sustituir `Qwen2.5-1.5b`.
 
-El reemplazo con más impacto es cambiar Qwen2.5-1.5b, que es el eslabón débil. Subir a
-Qwen3-4B o quitarlo del ensamble es lo más rentable.
-
-## Otros candidatos pequeños (2026)
+## Otros candidatos compactos (2026)
 
 | Modelo | Tamaños | Nota |
 |---|---|---|
-| Llama 3.2 | 1B, 3B | Ligeros, buena base; sin variante intermedia entre 3B y 70B |
-| Ministral / Mistral small | ~3B-8B | Opción sólida, licencia flexible |
-| SmolLM | <2B | Muy chico, para hardware muy limitado |
+| Llama 3.2 | 1B, 3B | Ligeros; sin variante intermedia entre 3B y 70B |
+| Ministral / Mistral small | 3B-8B | Buena alternativa con licencia flexible |
+| SmolLM | <2B | Pensado para hardware muy limitado |
 
-## Qué recomiendo para la tesis
+## Decisiones para la siguiente etapa
 
-1. **Dejar de asumir que el ensamble es mejor.** Los datos dicen que un solo modelo
-   fuerte (Gemma2) ya lo supera, y un TF-IDF clásico queda prácticamente empatado
-   con el ensamble (F1 0.614 frente a 0.623; n = 927).
-2. **Probar un solo modelo actualizado** en vez de tres: Gemma 4 E4B o Qwen3 4B, medidos
-   contra el mismo gold standard. Es la comparación que cierra el argumento.
-3. **Si se mantiene el ensamble**, cambiar Qwen2.5-1.5b por Qwen3, que es el que baja el
-   promedio.
-4. **Re-evaluar siempre con el gold standard.** Un modelo con mejor MMLU no garantiza
-   menos errores de Neutral en nuestras reseñas cortas. Eso solo lo dice nuestra prueba.
+1. No asumir que un ensamble pequeño supera automáticamente a un modelo individual: en `n = 927`, `Gemma2-2b` (`0.661`) quedó arriba del ensamble (`0.623`), y una línea base TF-IDF quedó cerca (`0.614`).
+2. Evaluar modelos de mayor capacidad (7B-9B en GPU) y sucesores recientes contra el mismo estándar de oro `n = 927` antes de fijar el docente definitivo.
+3. Sustituir `Qwen2.5-1.5b` si se conserva un esquema de votación mayoritaria.
+4. Medir cualquier cambio directamente en el estándar de oro, ya que un mejor MMLU no garantiza menos errores en reseñas agrícolas breves de clase `Neutral`.
 
 ## Fuentes
 
