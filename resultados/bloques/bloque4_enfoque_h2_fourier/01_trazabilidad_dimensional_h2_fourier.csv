@@ -1,0 +1,12 @@
+paso,fase,operacion,notacion_matematica,forma_tensor,tipo_dato,descripcion
+1,Entrada Cruda,Texto de Reseña Agrícola,x in V*,(Longitud variable),Cadena de texto UTF-8,"Reseña de usuario en inglés (semillas, sustratos, fertilizantes, control de plagas)"
+2,Tokenización,WordPiece Tokenizer (all-MiniLM-L6-v2),"x_ids in N^{B x 128}, M in {0,1}^{B x 128}","[B, 128]",int64,Secuencia truncada/rellenada a L=128 tokens con máscara de atención binaria M
+3,Extracción Contextual,Backbone Transformer (6 capas Transformer),H = Encoder(x_ids) in R^{B x 128 x 384},"[B, 128, 384]",float32,Representaciones contextuales densas pre-FFT (D=384 dimensiones latentes)
+4,Enmascaramiento,Anulación de Tokens de Relleno (Padding),H_masked = H odot M in R^{B x 128 x 384},"[B, 128, 384]",float32,Multiplicación broadcast por la máscara binaria para evitar dispersión de padding en frecuencia
+5,Transformada Espectral,Transformada Rápida de Fourier 1D (dim=1),"H_hat_{k,d} = sum_{n=0}^{L-1} H_{n,d} e^{-i 2pi k n / L}","[B, 128, 384]",complex64,Mezcla global de tokens en O(L log L) sin parámetros entrenables adicionales
+6,Filtro Pasa-Bajas Espectral,Selección de Coeficientes Espectrales (Kc),"H_hat_Kc = H_hat[:, 1:Kc, :] in C^{B x Kc x 384}","[B, Kc, 384]",complex64,"Retención de los primeros Kc modos de baja frecuencia (Kc in {32, 64, 128})"
+7,Extracción de Componente,Proyección a Parte Real y Conexión Residual,"Z_spec = LayerNorm(H[:, 1:Kc, :] + Re(H_hat_Kc))","[B, Kc, 384]",float32,Inyección de la componente real de frecuencia mezclada con la entrada contextual
+8,Transformación No Lineal,Bloque FFN (Feed-Forward Network) + Dropout,Z_ffn = LayerNorm(Z_spec + W2 GELU(W1 Z_spec + b1) + b2),"[B, Kc, 384]",float32,"Expansión intermedia a 1536D (h_dim * 4), activación GELU y dropout de regularización"
+9,Agrupamiento (Pooling),Masked Mean Pooling sobre Secuencia,h_pooled = (sum Z_ffn odot M) / sum M,"[B, 384]",float32,Condensación del tensor bidimensional de tokens filtrados en un vector fijo por documento
+10,Selección de Rasgos Latentes,Reducción / Selección de Dimensiones (d_sel),h_sel = h_pooled P_sel in R^{B x d_sel},"[B, d_sel]",float32,"Selección opcional de canales informativos (d_sel in {128, 256, 384})"
+11,Clasificación Final,Cabezal Lineal y Activación Softmax,"y_hat = Softmax(W_c Dropout(h_sel, p) + b_c)","[B, 3]",float32,"Distribución de probabilidad sobre las 3 clases: {Negativo, Neutral, Positivo}"

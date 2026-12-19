@@ -1,0 +1,20 @@
+{
+  "n_total_limpio": 52683,
+  "n_dev": 42146,
+  "n_test_interno": 10537,
+  "n_oro_927": 927,
+  "n_oro_492": 492,
+  "semilla": 42,
+  "folds": 10,
+  "sha256_10folds_pasto_v2": "c01e865d37cf1a2b424a75e53a24fc189ede24574afa86de12d6865ac4d20001",
+  "v2_distribucion_dev": {
+    "Positivo": 20762,
+    "Negativo": 18178,
+    "Neutral": 3206
+  },
+  "v2_unanimidad_3de3_pct": 91.74,
+  "v1_unanimidad_3de3_pct": 88.17,
+  "v2b_min_c_por_clase_en_dev": 3206,
+  "v2b_min_c_por_clase_en_fold_train": 2885,
+  "v2b_total_train_por_fold": 8655
+}

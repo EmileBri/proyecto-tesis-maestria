@@ -1,0 +1,18 @@
+# Dependencias principales (análisis, validación clásica, pruebas estadísticas y demo)
+numpy>=1.26.0
+pandas>=2.2.0
+scipy>=1.13.0
+scikit-learn>=1.5.0
+joblib>=1.4.0
+matplotlib>=3.9.0
+gradio>=5.0.0
+
+# Modelado neuronal, Transformers, operadores espectrales 1D e inferencia con LLMs
+torch>=2.2.0
+transformers>=4.44.0
+accelerate>=0.34.0
+datasets>=2.20.0
+safetensors>=0.4.0
+
+# Cuantización 4-bit en GPU CUDA (opcional; usada en Colab L4/T4 para modelos 7B-9B)
+# bitsandbytes>=0.44.0

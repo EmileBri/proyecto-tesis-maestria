@@ -1,0 +1,35 @@
+﻿subconjunto,modelo,comparacion,f1_A,f1_B,acc_A,acc_B,B_corrige,B_rompe,mcnemar_p,sig_005
+Oro_927,"TF-IDF LinearSVC (10k, C=0.1)",v2b_balanceada vs v2a_desbalanceada,61.75,61.96,65.05,62.68,57,79,0.07135,False
+Oro_492,"TF-IDF LinearSVC (10k, C=0.1)",v2b_balanceada vs v2a_desbalanceada,64.94,66.43,65.85,66.26,38,36,0.90756,False
+Oro_927,"TF-IDF RL (25k, C=0.5)",v2b_balanceada vs v2a_desbalanceada,61.49,60.92,63.11,61.7,29,42,0.15391,False
+Oro_492,"TF-IDF RL (25k, C=0.5)",v2b_balanceada vs v2a_desbalanceada,64.82,65.71,64.84,65.45,22,19,0.75523,False
+Oro_927,"TF-IDF ComplementNB (10k, a=0.5)",v2b_balanceada vs v2a_desbalanceada,54.81,60.1,62.57,61.27,104,116,0.4584,False
+Oro_492,"TF-IDF ComplementNB (10k, a=0.5)",v2b_balanceada vs v2a_desbalanceada,55.45,63.46,59.55,63.21,68,50,0.11721,False
+Oro_927,MiniLM-L12 (p=0.25),v2b_balanceada vs v2a_desbalanceada,66.96,67.84,71.09,68.72,69,91,0.09657,False
+Oro_492,MiniLM-L12 (p=0.25),v2b_balanceada vs v2a_desbalanceada,71.61,71.94,72.76,71.54,40,46,0.59004,False
+Oro_927,DistilBERT (p=0.30),v2b_balanceada vs v2a_desbalanceada,65.77,66.69,69.8,67.21,63,87,0.06003,False
+Oro_492,DistilBERT (p=0.30),v2b_balanceada vs v2a_desbalanceada,69.81,71.06,70.93,70.73,42,43,1.0,False
+Oro_927,MiniLM-L6 (p=0.20),v2b_balanceada vs v2a_desbalanceada,66.67,67.35,71.09,68.07,74,102,0.04152,True
+Oro_492,MiniLM-L6 (p=0.20),v2b_balanceada vs v2a_desbalanceada,69.2,72.28,70.73,71.95,50,44,0.6063,False
+Oro_927,"Fourier FNet 1D (V2, Kc=64, p=0.15)",v2b_balanceada vs v2a_desbalanceada,65.96,66.36,70.12,67.1,69,97,0.0358,True
+Oro_492,"Fourier FNet 1D (V2, Kc=64, p=0.15)",v2b_balanceada vs v2a_desbalanceada,69.44,71.25,70.93,70.93,47,47,1.0,False
+Oro_927,"Wavelet Haar 1D (V9, p=0.15)",v2b_balanceada vs v2a_desbalanceada,66.56,67.24,70.55,67.53,70,98,0.03693,True
+Oro_492,"Wavelet Haar 1D (V9, p=0.15)",v2b_balanceada vs v2a_desbalanceada,70.03,72.87,71.34,72.56,50,44,0.6063,False
+Oro_927,"FFT+IFFT Aprendible (V6, lr_spec=1e-2)",v2b_balanceada vs v2a_desbalanceada,66.28,67.54,70.44,67.85,75,99,0.08093,False
+Oro_492,"FFT+IFFT Aprendible (V6, lr_spec=1e-2)",v2b_balanceada vs v2a_desbalanceada,69.54,73.06,70.93,72.76,53,44,0.41677,False
+Oro_927,MiniLM-L12 (p=0.25),v2a_vs_v1,68.78,66.96,70.44,71.09,55,49,0.62414,False
+Oro_492,MiniLM-L12 (p=0.25),v2a_vs_v1,72.67,71.61,72.56,72.76,30,29,1.0,False
+Oro_927,MiniLM-L12 (p=0.25),v2b_vs_v1,68.78,67.84,70.44,68.72,51,67,0.16705,False
+Oro_492,MiniLM-L12 (p=0.25),v2b_vs_v1,72.67,71.94,72.56,71.54,28,33,0.60892,False
+Oro_927,"Fourier FNet 1D (V2, Kc=64, p=0.15)",v2a_vs_v1,68.18,65.96,69.47,70.12,60,54,0.63977,False
+Oro_492,"Fourier FNet 1D (V2, Kc=64, p=0.15)",v2a_vs_v1,71.82,69.44,71.95,70.93,32,37,0.63046,False
+Oro_927,"Fourier FNet 1D (V2, Kc=64, p=0.15)",v2b_vs_v1,68.18,66.36,69.47,67.1,62,84,0.08186,False
+Oro_492,"Fourier FNet 1D (V2, Kc=64, p=0.15)",v2b_vs_v1,71.82,71.25,71.95,70.93,32,37,0.63046,False
+Oro_927,"Wavelet Haar 1D (V9, p=0.15)",v2a_vs_v1,68.18,66.56,69.47,70.55,60,50,0.39093,False
+Oro_492,"Wavelet Haar 1D (V9, p=0.15)",v2a_vs_v1,71.82,70.03,71.95,71.34,32,35,0.80719,False
+Oro_927,"Wavelet Haar 1D (V9, p=0.15)",v2b_vs_v1,68.18,67.24,69.47,67.53,64,82,0.15922,False
+Oro_492,"Wavelet Haar 1D (V9, p=0.15)",v2b_vs_v1,71.82,72.87,71.95,72.56,37,34,0.81259,False
+Oro_927,"TF-IDF LinearSVC (10k, C=0.1)",v2a_vs_v1,64.21,61.75,65.8,65.05,48,55,0.5546,False
+Oro_492,"TF-IDF LinearSVC (10k, C=0.1)",v2a_vs_v1,66.57,64.94,66.67,65.85,25,29,0.68349,False
+Oro_927,"TF-IDF LinearSVC (10k, C=0.1)",v2b_vs_v1,64.21,61.96,65.8,62.68,51,80,0.01412,True
+Oro_492,"TF-IDF LinearSVC (10k, C=0.1)",v2b_vs_v1,66.57,66.43,66.67,66.26,31,33,0.90065,False

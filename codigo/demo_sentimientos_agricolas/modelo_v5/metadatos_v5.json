@@ -1,0 +1,76 @@
+{
+  "version": "5.0",
+  "semilla": 42,
+  "entrenamiento_n": 57181,
+  "ensamble_docente": "Qwen2.5-7B + Llama-3.1-8B + Gemma-2-9B (57,181 pseudoetiquetas)",
+  "oro_927_n": 927,
+  "oro_492_n": 492,
+  "modelos": {
+    "tfidf_linearsvc": {
+      "nombre": "TF-IDF + LinearSVC (10k, C=0.1)",
+      "archivo": "tfidf_linearsvc_10k_c01.joblib",
+      "tipo": "sklearn_linearsvc",
+      "oro_927_reajuste": {
+        "exactitud": 0.658,
+        "f1_macro": 0.6421,
+        "kappa": 0.4577
+      },
+      "oro_492_reajuste": {
+        "exactitud": 0.6667,
+        "f1_macro": 0.6657,
+        "kappa": 0.5
+      },
+      "cv10_sweetspot": {
+        "val_f1": 0.7873,
+        "test_f1": 0.7895,
+        "oro927_f1": 0.636,
+        "brecha_tr_te": 0.0696
+      },
+      "tiempo_seg": 7.2
+    },
+    "h2_fourier_kc64": {
+      "nombre": "Fourier FNet 1D (Kc=64, p=0.15)",
+      "archivo": "h2_fourier_kc64_p015.pt",
+      "tipo": "h2_fourier",
+      "oro_927_reajuste": {
+        "exactitud": 0.6947,
+        "f1_macro": 0.6818,
+        "kappa": 0.512
+      },
+      "oro_492_reajuste": {
+        "exactitud": 0.7195,
+        "f1_macro": 0.7182,
+        "kappa": 0.5793
+      },
+      "cv10_sweetspot": {
+        "val_f1": 0.8378,
+        "test_f1": 0.842,
+        "oro927_f1": 0.6818,
+        "brecha_tr_te": 0.0441
+      },
+      "tiempo_seg": 68.3
+    },
+    "minilm_l12": {
+      "nombre": "Transformer MiniLM-L12 (p=0.25)",
+      "archivo": "minilm_l12_p025.pt",
+      "tipo": "transformer",
+      "oro_927_reajuste": {
+        "exactitud": 0.7033,
+        "f1_macro": 0.6867,
+        "kappa": 0.522
+      },
+      "oro_492_reajuste": {
+        "exactitud": 0.7256,
+        "f1_macro": 0.7267,
+        "kappa": 0.5884
+      },
+      "cv10_sweetspot": {
+        "val_f1": 0.8503,
+        "test_f1": 0.8516,
+        "oro927_f1": 0.6828,
+        "brecha_tr_te": 0.035
+      },
+      "tiempo_seg": 117.8
+    }
+  }
+}

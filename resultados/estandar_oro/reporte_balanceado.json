@@ -1,0 +1,75 @@
+{
+  "fecha": "2026-08-27 01:40",
+  "criterio_consolidacion": "2026-08-10",
+  "muestra_inicial": 999,
+  "anotadas_humanos": 998,
+  "filas_llm_intermedio": 931,
+  "semilla": 42,
+  "base_metricas": 927,
+  "empates_totales": 62,
+  "empates_estancados": 62,
+  "empates_temporales": 0,
+  "empates_adjudicados": 62,
+  "reseñas_confiables": 927,
+  "clase_minima": "Negativo",
+  "n_por_clase": 164,
+  "muestra_balanceada": 492,
+  "acuerdo": 0.6972,
+  "kappa": 0.5457,
+  "comparacion_muestras": [
+    {
+      "Muestra": "Base oficial",
+      "n": 927,
+      "Acuerdo": 0.629,
+      "Kappa": 0.445
+    },
+    {
+      "Muestra": "Balanceada (164/clase)",
+      "n": 492,
+      "Acuerdo": 0.697,
+      "Kappa": 0.546
+    }
+  ],
+  "por_modelo": [
+    {
+      "Modelo": "Phi4-mini",
+      "n": 492,
+      "Acuerdo": 0.697,
+      "Kappa": 0.546,
+      "F1 macro": 0.69,
+      "F1 Negativo": 0.787,
+      "F1 Neutral": 0.637,
+      "F1 Positivo": 0.644
+    },
+    {
+      "Modelo": "Ensamble",
+      "n": 492,
+      "Acuerdo": 0.697,
+      "Kappa": 0.546,
+      "F1 macro": 0.689,
+      "F1 Negativo": 0.789,
+      "F1 Neutral": 0.623,
+      "F1 Positivo": 0.656
+    },
+    {
+      "Modelo": "Gemma2-2b",
+      "n": 492,
+      "Acuerdo": 0.685,
+      "Kappa": 0.527,
+      "F1 macro": 0.689,
+      "F1 Negativo": 0.758,
+      "F1 Neutral": 0.656,
+      "F1 Positivo": 0.654
+    },
+    {
+      "Modelo": "Qwen2.5-1.5b",
+      "n": 492,
+      "Acuerdo": 0.539,
+      "Kappa": 0.308,
+      "F1 macro": 0.503,
+      "F1 Negativo": 0.639,
+      "F1 Neutral": 0.362,
+      "F1 Positivo": 0.508
+    }
+  ]
+}

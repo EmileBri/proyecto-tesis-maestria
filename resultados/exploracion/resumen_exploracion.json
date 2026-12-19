@@ -1,0 +1,56 @@
+{
+  "generado": "2026-08-27T01:57:39-06:00",
+  "metodo": {
+    "bootstrap_iteraciones": 5000,
+    "semilla": 42,
+    "cruda": "bootstrap no parametrico",
+    "balanceada": "bootstrap estratificado por clase humana",
+    "comparacion_acierto": "McNemar exacto bilateral",
+    "comparacion_kappa": "delta pareada con IC 95% bootstrap"
+  },
+  "conteos_condicion_anotacion_base_927": {
+    "sin_ingles_visible_a_humanos": 0,
+    "sin_espanol_visible_a_humanos": 0,
+    "adjudicadas": 62,
+    "acuerdo_humano_no_unanime": 541
+  },
+  "auditoria_seleccion_999": {
+    "sin_ingles_visible_en_formulario": 70,
+    "sin_voto_llm_local": 68,
+    "sin_voto_llm_local_y_sin_ingles_en_formulario": 68,
+    "sin_ingles_en_formulario_incluidas_base_927": 0,
+    "motivos": {
+      "incluida_base_927": 927,
+      "excluida_sin_voto_llm_local_con_voto_humano_final": 63,
+      "excluida_sin_voto_llm_local_sin_voto_humano_final": 5,
+      "excluida_sin_texto_utilizable": 3,
+      "excluida_sin_voto_humano_final": 1
+    }
+  },
+  "comparaciones_clave": {
+    "claude_menos_gemma_delta_kappa": 0.08841463414634143,
+    "claude_menos_gemma_ic95": [
+      0.024390243902439046,
+      0.15243902439024393
+    ],
+    "claude_vs_gemma_p_mcnemar": 0.023280116964126706,
+    "gemma_menos_ensamble_delta_kappa": -0.018292682926829174,
+    "gemma_menos_ensamble_ic95": [
+      -0.07012195121951226,
+      0.03658536585365857
+    ],
+    "gemma_vs_ensamble_p_mcnemar": 0.6172994135892526,
+    "claude_menos_gpt_5_6_delta_kappa": 0.09756097560975607,
+    "claude_menos_gpt_5_6_ic95": [
+      0.03963414634146345,
+      0.1554878048780487
+    ],
+    "claude_vs_gpt_5_6_p_mcnemar": 0.001110927323374987
+  },
+  "advertencias": [
+    "Las comparaciones adicionales son exploratorias y no cambian las metricas oficiales.",
+    "Los subgrupos no fueron preespecificados y no deben interpretarse como pruebas confirmatorias.",
+    "Las 68 filas sin voto LLM local coinciden con formularios sin ingles visible; la exclusion no es aleatoria respecto a esa condicion.",
+    "Faltan los digests originales de los modelos locales."
+  ]
+}

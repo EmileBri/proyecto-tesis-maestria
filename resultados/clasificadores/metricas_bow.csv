@@ -1,0 +1,2 @@
+﻿Modelo,n,Exactitud,Precisión macro,Recall macro,F1 macro,Kappa
+BoW + regresión logística,927,0.5889967637540453,0.5787335770625864,0.6282377786659167,0.5773993030394619,0.3708772417331082

@@ -1,0 +1,4 @@
+clase_sentimiento,n_muestras_desarrollo,pct_consenso_3_3,pct_desacuerdo_2_3,interpretacion
+Positivo (Clase 2),22108,91.6455581689886,8.354441831011398,Alta estabilidad semántica. Polaridad léxica muy clara.
+Neutral (Clase 1),5258,54.906808672499054,43.60973754279194,Máxima ambigüedad. Concentra el 82% de las discrepancias docentes.
+Negativo (Clase 0),18378,93.67178147785395,6.328218522146043,Alta estabilidad semántica. Términos de queja y falla muy nítidos.

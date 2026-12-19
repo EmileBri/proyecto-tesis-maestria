@@ -1,0 +1,7 @@
+﻿subconjunto,comparacion,cambios_totales,nuevo_corrige,nuevo_rompe,saldo_neto,mcnemar_p
+Oro_Oficial_927,v2_con_ctx vs v1_original,144,73,50,23,0.0468500791864558
+Oro_Oficial_927,v2_con_ctx vs v2_sin_ctx,150,75,59,16,0.19485665950707512
+Oro_Oficial_927,v2_sin_ctx vs v1_original,62,29,22,7,0.4010619910279374
+Oro_Balanceado_492,v2_con_ctx vs v1_original,80,38,37,1,1.0
+Oro_Balanceado_492,v2_con_ctx vs v2_sin_ctx,81,37,41,-4,0.7343420330298466
+Oro_Balanceado_492,v2_sin_ctx vs v1_original,33,17,12,5,0.45825831964612007

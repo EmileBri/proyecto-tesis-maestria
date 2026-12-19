@@ -1,0 +1,21 @@
+rango_original,configuracion_id,modelo,familia,rango_promedio,rango_std,diff_rango_vs_lider,nemenyi_cd_05,significativo_vs_lider_05,significativo_vs_lider_01
+1,tf_cand_07_minilm_l12,all-MiniLM-L12-v2 (tf_cand_07),Transformer,1.1,0.31622776601683794,0.0,9.376011198362729,False,False
+2,tf_cand_07_distilbert,distilbert-base-uncased (tf_cand_07),Transformer,3.25,1.9039432764659772,2.15,9.376011198362729,False,False
+4,hibrido_h3_gfnet,H3: GFNet Aprendible 2D (Filtro FFT 2D),Híbrido,3.95,1.2122064363978786,2.85,9.376011198362729,False,False
+8,hibrido_h2_fourier,H2: Fourier FNet 1D (Mezcla FFT 1D),Híbrido,4.7,1.9465068427541912,3.6,9.376011198362729,False,False
+6,tf_cand_07_minilm_l6,all-MiniLM-L6-v2 (tf_cand_07),Transformer,5.05,2.431848862262803,3.9499999999999997,9.376011198362729,False,False
+3,tf_minilm_l6_defecto,all-MiniLM-L6-v2 (Defecto),Transformer,5.65,1.4539218991709593,4.550000000000001,9.376011198362729,False,False
+5,hibrido_h4_grafo_svd,H4: Fusión Grafo SVD-64 (Laplaciano),Híbrido,6.15,2.285825890132492,5.050000000000001,9.376011198362729,False,False
+7,hibrido_h1_svd,H1: Fusión SVD-64 (MiniLM-L6 + SVD),Híbrido,6.15,1.203005495507906,5.050000000000001,9.376011198362729,False,False
+10,lr_v4_base,"TF-IDF + RL (v4.0 Canónico, C=4.0, balanced)",TF-IDF,9.3,0.4830458915396479,8.200000000000001,9.376011198362729,False,False
+9,svm_cand_05,"TF-IDF + SVM Lineal (1-EE, C=0.5, balanced)",TF-IDF,9.7,0.4830458915396479,8.6,9.376011198362729,False,False
+11,lr_c4_mf_None_Full,"TF-IDF + RL (C=4.0, sin pesos)",TF-IDF,11.0,0.0,9.9,9.376011198362729,True,False
+12,svm_c05_mf_None_Full,"TF-IDF + SVM (C=0.5, sin pesos)",TF-IDF,12.0,0.0,10.9,9.376011198362729,True,True
+13,lr_c1_mf_None_Full,"TF-IDF + RL (C=1.0, sin pesos)",TF-IDF,13.0,0.0,11.9,9.376011198362729,True,True
+14,w2v_sg_rl_c4,Word2Vec Skip-Gram + RL (C=4.0),Word2Vec,14.1,0.31622776601683794,13.0,9.376011198362729,True,True
+15,nb_cand_04,"TF-IDF + Complement NB (1-EE, alpha=0.01)",TF-IDF,15.0,0.4714045207910317,13.9,9.376011198362729,True,True
+16,w2v_cbow_rl_c4,Word2Vec CBOW + RL (C=4.0),Word2Vec,16.0,0.4714045207910317,14.9,9.376011198362729,True,True
+18,w2v_sg_svm_c05,Word2Vec Skip-Gram + SVM (C=0.5),Word2Vec,17.4,0.6992058987801011,16.299999999999997,9.376011198362729,True,True
+17,w2v_cbow_rl_c1,Word2Vec CBOW + RL (C=1.0),Word2Vec,17.5,0.5270462766947299,16.4,9.376011198362729,True,True
+19,w2v_cbow_svm_c05,Word2Vec CBOW + SVM (C=0.5),Word2Vec,19.0,0.0,17.9,9.376011198362729,True,True
+20,nb_comp_alpha1_mf_None,TF-IDF + Complement NB (alpha=1.0),TF-IDF,20.0,0.0,18.9,9.376011198362729,True,True

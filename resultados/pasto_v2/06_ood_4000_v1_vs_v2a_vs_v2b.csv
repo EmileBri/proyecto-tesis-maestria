@@ -1,0 +1,106 @@
+﻿familia,n,modelo,f1_macro_pct
+Semillas (In-Domain),1000,v1: MiniLM-L12,89.63
+Semillas (In-Domain),1000,v1: Fourier FNet 1D,89.4
+Semillas (In-Domain),1000,v1: LinearSVC,84.46
+Semillas (In-Domain),1000,"v2a: TF-IDF LinearSVC (10k, C=0.1)",80.8
+Semillas (In-Domain),1000,"v2a: TF-IDF RL (25k, C=0.5)",82.85
+Semillas (In-Domain),1000,"v2a: TF-IDF ComplementNB (10k, a=0.5)",69.04
+Semillas (In-Domain),1000,"v2b: TF-IDF LinearSVC (10k, C=0.1)",76.57
+Semillas (In-Domain),1000,"v2b: TF-IDF RL (25k, C=0.5)",76.57
+Semillas (In-Domain),1000,"v2b: TF-IDF ComplementNB (10k, a=0.5)",75.86
+Semillas (In-Domain),1000,v2a: MiniLM-L12 (p=0.25),81.15
+Semillas (In-Domain),1000,v2a: DistilBERT (p=0.30),79.97
+Semillas (In-Domain),1000,v2a: MiniLM-L6 (p=0.20),79.95
+Semillas (In-Domain),1000,"v2a: Fourier FNet 1D (V2, Kc=64, p=0.15)",81.96
+Semillas (In-Domain),1000,"v2a: Wavelet Haar 1D (V9, p=0.15)",80.78
+Semillas (In-Domain),1000,"v2a: FFT+IFFT Aprendible (V6, lr_spec=1e-2)",81.46
+Semillas (In-Domain),1000,v2b: MiniLM-L12 (p=0.25),86.88
+Semillas (In-Domain),1000,v2b: DistilBERT (p=0.30),85.58
+Semillas (In-Domain),1000,v2b: MiniLM-L6 (p=0.20),83.62
+Semillas (In-Domain),1000,"v2b: Fourier FNet 1D (V2, Kc=64, p=0.15)",83.25
+Semillas (In-Domain),1000,"v2b: Wavelet Haar 1D (V9, p=0.15)",84.56
+Semillas (In-Domain),1000,"v2b: FFT+IFFT Aprendible (V6, lr_spec=1e-2)",84.96
+Fertilizantes,1000,v1: MiniLM-L12,82.97
+Fertilizantes,1000,v1: Fourier FNet 1D,82.97
+Fertilizantes,1000,v1: LinearSVC,76.0
+Fertilizantes,1000,"v2a: TF-IDF LinearSVC (10k, C=0.1)",71.93
+Fertilizantes,1000,"v2a: TF-IDF RL (25k, C=0.5)",71.73
+Fertilizantes,1000,"v2a: TF-IDF ComplementNB (10k, a=0.5)",64.87
+Fertilizantes,1000,"v2b: TF-IDF LinearSVC (10k, C=0.1)",68.72
+Fertilizantes,1000,"v2b: TF-IDF RL (25k, C=0.5)",69.18
+Fertilizantes,1000,"v2b: TF-IDF ComplementNB (10k, a=0.5)",69.35
+Fertilizantes,1000,v2a: MiniLM-L12 (p=0.25),76.61
+Fertilizantes,1000,v2a: DistilBERT (p=0.30),76.73
+Fertilizantes,1000,v2a: MiniLM-L6 (p=0.20),76.3
+Fertilizantes,1000,"v2a: Fourier FNet 1D (V2, Kc=64, p=0.15)",77.47
+Fertilizantes,1000,"v2a: Wavelet Haar 1D (V9, p=0.15)",77.82
+Fertilizantes,1000,"v2a: FFT+IFFT Aprendible (V6, lr_spec=1e-2)",77.12
+Fertilizantes,1000,v2b: MiniLM-L12 (p=0.25),79.62
+Fertilizantes,1000,v2b: DistilBERT (p=0.30),78.23
+Fertilizantes,1000,v2b: MiniLM-L6 (p=0.20),78.32
+Fertilizantes,1000,"v2b: Fourier FNet 1D (V2, Kc=64, p=0.15)",77.75
+Fertilizantes,1000,"v2b: Wavelet Haar 1D (V9, p=0.15)",77.99
+Fertilizantes,1000,"v2b: FFT+IFFT Aprendible (V6, lr_spec=1e-2)",78.06
+Sustratos,1000,v1: MiniLM-L12,84.55
+Sustratos,1000,v1: Fourier FNet 1D,82.98
+Sustratos,1000,v1: LinearSVC,72.69
+Sustratos,1000,"v2a: TF-IDF LinearSVC (10k, C=0.1)",68.51
+Sustratos,1000,"v2a: TF-IDF RL (25k, C=0.5)",69.24
+Sustratos,1000,"v2a: TF-IDF ComplementNB (10k, a=0.5)",59.98
+Sustratos,1000,"v2b: TF-IDF LinearSVC (10k, C=0.1)",64.61
+Sustratos,1000,"v2b: TF-IDF RL (25k, C=0.5)",64.59
+Sustratos,1000,"v2b: TF-IDF ComplementNB (10k, a=0.5)",66.97
+Sustratos,1000,v2a: MiniLM-L12 (p=0.25),77.58
+Sustratos,1000,v2a: DistilBERT (p=0.30),75.96
+Sustratos,1000,v2a: MiniLM-L6 (p=0.20),75.56
+Sustratos,1000,"v2a: Fourier FNet 1D (V2, Kc=64, p=0.15)",76.02
+Sustratos,1000,"v2a: Wavelet Haar 1D (V9, p=0.15)",76.69
+Sustratos,1000,"v2a: FFT+IFFT Aprendible (V6, lr_spec=1e-2)",76.73
+Sustratos,1000,v2b: MiniLM-L12 (p=0.25),82.84
+Sustratos,1000,v2b: DistilBERT (p=0.30),79.7
+Sustratos,1000,v2b: MiniLM-L6 (p=0.20),79.67
+Sustratos,1000,"v2b: Fourier FNet 1D (V2, Kc=64, p=0.15)",81.23
+Sustratos,1000,"v2b: Wavelet Haar 1D (V9, p=0.15)",81.15
+Sustratos,1000,"v2b: FFT+IFFT Aprendible (V6, lr_spec=1e-2)",80.8
+Plagas,1000,v1: MiniLM-L12,75.37
+Plagas,1000,v1: Fourier FNet 1D,72.62
+Plagas,1000,v1: LinearSVC,64.56
+Plagas,1000,"v2a: TF-IDF LinearSVC (10k, C=0.1)",62.58
+Plagas,1000,"v2a: TF-IDF RL (25k, C=0.5)",64.15
+Plagas,1000,"v2a: TF-IDF ComplementNB (10k, a=0.5)",54.81
+Plagas,1000,"v2b: TF-IDF LinearSVC (10k, C=0.1)",62.39
+Plagas,1000,"v2b: TF-IDF RL (25k, C=0.5)",61.17
+Plagas,1000,"v2b: TF-IDF ComplementNB (10k, a=0.5)",61.29
+Plagas,1000,v2a: MiniLM-L12 (p=0.25),68.92
+Plagas,1000,v2a: DistilBERT (p=0.30),69.53
+Plagas,1000,v2a: MiniLM-L6 (p=0.20),67.67
+Plagas,1000,"v2a: Fourier FNet 1D (V2, Kc=64, p=0.15)",67.58
+Plagas,1000,"v2a: Wavelet Haar 1D (V9, p=0.15)",67.81
+Plagas,1000,"v2a: FFT+IFFT Aprendible (V6, lr_spec=1e-2)",68.0
+Plagas,1000,v2b: MiniLM-L12 (p=0.25),73.41
+Plagas,1000,v2b: DistilBERT (p=0.30),68.2
+Plagas,1000,v2b: MiniLM-L6 (p=0.20),70.83
+Plagas,1000,"v2b: Fourier FNet 1D (V2, Kc=64, p=0.15)",69.91
+Plagas,1000,"v2b: Wavelet Haar 1D (V9, p=0.15)",70.38
+Plagas,1000,"v2b: FFT+IFFT Aprendible (V6, lr_spec=1e-2)",70.44
+OOD_3Familias,3000,v1: MiniLM-L12,80.74
+OOD_3Familias,3000,v1: Fourier FNet 1D,79.15
+OOD_3Familias,3000,v1: LinearSVC,70.77
+OOD_3Familias,3000,"v2a: TF-IDF LinearSVC (10k, C=0.1)",67.45
+OOD_3Familias,3000,"v2a: TF-IDF RL (25k, C=0.5)",68.33
+OOD_3Familias,3000,"v2a: TF-IDF ComplementNB (10k, a=0.5)",59.67
+OOD_3Familias,3000,"v2b: TF-IDF LinearSVC (10k, C=0.1)",65.32
+OOD_3Familias,3000,"v2b: TF-IDF RL (25k, C=0.5)",65.0
+OOD_3Familias,3000,"v2b: TF-IDF ComplementNB (10k, a=0.5)",65.83
+OOD_3Familias,3000,v2a: MiniLM-L12 (p=0.25),74.21
+OOD_3Familias,3000,v2a: DistilBERT (p=0.30),73.85
+OOD_3Familias,3000,v2a: MiniLM-L6 (p=0.20),72.93
+OOD_3Familias,3000,"v2a: Fourier FNet 1D (V2, Kc=64, p=0.15)",73.38
+OOD_3Familias,3000,"v2a: Wavelet Haar 1D (V9, p=0.15)",73.8
+OOD_3Familias,3000,"v2a: FFT+IFFT Aprendible (V6, lr_spec=1e-2)",73.67
+OOD_3Familias,3000,v2b: MiniLM-L12 (p=0.25),78.48
+OOD_3Familias,3000,v2b: DistilBERT (p=0.30),75.15
+OOD_3Familias,3000,v2b: MiniLM-L6 (p=0.20),76.18
+OOD_3Familias,3000,"v2b: Fourier FNet 1D (V2, Kc=64, p=0.15)",76.18
+OOD_3Familias,3000,"v2b: Wavelet Haar 1D (V9, p=0.15)",76.41
+OOD_3Familias,3000,"v2b: FFT+IFFT Aprendible (V6, lr_spec=1e-2)",76.33

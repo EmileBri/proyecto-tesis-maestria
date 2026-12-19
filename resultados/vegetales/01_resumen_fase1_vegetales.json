@@ -1,0 +1,30 @@
+{
+  "n_bruto": 125907,
+  "n_con_html_saneado": 10594,
+  "n_limpio_total": 113867,
+  "pct_retenido": 90.44,
+  "n_oro_5000": 5000,
+  "n_formularios_50": 100,
+  "n_productos_unicos_oro": 2738,
+  "n_para_pseudoetiquetar": 108867,
+  "n_productos_unicos_pseudo": 14094,
+  "cobertura_features_pct": 83.46,
+  "cobertura_description_pct": 59.75,
+  "cobertura_alguna_desc_pct": 87.73,
+  "distribucion_limpia_estratos": {
+    "Positivo_proxy_4_5": 70147,
+    "Negativo_proxy_1_2": 36645,
+    "Neutral_proxy_3": 7075
+  },
+  "distribucion_oro_estratos": {
+    "Neutral_proxy_3": 2000,
+    "Negativo_proxy_1_2": 1500,
+    "Positivo_proxy_4_5": 1500
+  },
+  "distribucion_pseudo_estratos": {
+    "Positivo_proxy_4_5": 68647,
+    "Negativo_proxy_1_2": 35145,
+    "Neutral_proxy_3": 5075
+  },
+  "tiempo_seg": 28.04
+}

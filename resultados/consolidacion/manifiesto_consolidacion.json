@@ -1,0 +1,153 @@
+{
+  "generado": "2026-08-27T01:57:39-06:00",
+  "criterio": "n=927: voto humano final, voto local y texto utilizable",
+  "conteos_validados": {
+    "muestra_trazabilidad": 999,
+    "anotadas_humanos": 998,
+    "csv_llm_intermedio": 931,
+    "base_oficial": 927,
+    "balanceada": 492,
+    "n_por_clase_balanceada": 164,
+    "adjudicadas_base_oficial": 62
+  },
+  "entorno": {
+    "python": "3.11.14",
+    "plataforma": "macOS-27.0-arm64-arm-64bit",
+    "pandas": "3.0.2",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.8.0"
+  },
+  "modelos": {
+    "locales_experimento": [
+      "qwen2.5:1.5b",
+      "gemma2:2b",
+      "phi4-mini"
+    ],
+    "digest_local_experimento": "no registrado en los artefactos originales",
+    "claude_version": "Claude Sonnet 5; esfuerzo Medium; pensamiento para tareas complejas activo; corrida 2026-07-15",
+    "chatgpt_version": "GPT-5.6 Sol; razonamiento Medium; corrida 2026-08-03"
+  },
+  "git": {
+    "commit": "4ea4c0dad2d85904b1d21e0b5908e536920bc1d7",
+    "arbol_limpio": false,
+    "nota": "La reorganizacion y los resultados deben respaldarse en Git por separado."
+  },
+  "archivos": [
+    {
+      "ruta": "datos/estandar_oro/fuentes/muestra_humana_999.csv",
+      "bytes": 194537,
+      "sha256": "f3557ede17ddddcbeac7d80fee6baa49f3868defe9a4aede6657353f903e6b6d"
+    },
+    {
+      "ruta": "datos/estandar_oro/fuentes/muestra_llm_local_931.csv",
+      "bytes": 763523,
+      "sha256": "605ae3f97259911e8dd7e8e91cda1f9af2975c4f6efe1f4cc79301c9ec233e08"
+    },
+    {
+      "ruta": "datos/estandar_oro/fuentes/adjudicacion.csv",
+      "bytes": 1634,
+      "sha256": "a9977b00dc7bdc17aa49a00ca773a9c995e2df85f5165584ba65e9a224bf6365"
+    },
+    {
+      "ruta": "datos/estandar_oro/fuentes/adjudicacion_complementaria_3_anotadores.csv",
+      "bytes": 394,
+      "sha256": "af3807faaad656546d78da54865ae86795b9a2dc9a51bbcc186cade3f9b1910f"
+    },
+    {
+      "ruta": "datos/estandar_oro/vanguardia/claude_999.csv",
+      "bytes": 202299,
+      "sha256": "ea93232cc1e033b21465d8713742663a38529c021e66521801a8bdd0325e9aaf"
+    },
+    {
+      "ruta": "datos/estandar_oro/vanguardia/chatgpt_999.csv",
+      "bytes": 203300,
+      "sha256": "ed2b82263979bedc415bd4581763c5c708be39f70cde71b3d6463bdcae2bd8f6"
+    },
+    {
+      "ruta": "resultados/estandar_oro/comparacion_estandar_oro.csv",
+      "bytes": 303764,
+      "sha256": "881a578362f5077ae5d62d51246841546e83cf90fa5faf444b1728151a0e8ac8"
+    },
+    {
+      "ruta": "resultados/estandar_oro/estandar_oro_927.csv",
+      "bytes": 281183,
+      "sha256": "9cdb0f5861c24365311d1206e4e2b5363b5f40f22f4c7ea29f6b8ac8a2702d80"
+    },
+    {
+      "ruta": "resultados/estandar_oro/muestra_balanceada.csv",
+      "bytes": 132813,
+      "sha256": "f610fcb3d45361cfb1b64630ca3051afc786a750a8602914a27a11bc2148a92e"
+    },
+    {
+      "ruta": "resultados/estandar_oro/auditoria_seleccion_anotadores.csv",
+      "bytes": 4093,
+      "sha256": "173d1cb9238225d61c9f9b75cc967da2842964f2e7218af4388708d92ca9819f"
+    },
+    {
+      "ruta": "resultados/estandar_oro/manifiesto_seleccion_anotadores.json",
+      "bytes": 3753,
+      "sha256": "ae7e5360e6c547f2e664fbdcc356db062a3928bda2e23ac5939c7cb3e4c3c184"
+    },
+    {
+      "ruta": "resultados/estandar_oro/reporte_estandar_oro.json",
+      "bytes": 2662,
+      "sha256": "a2aee0b81ce1fcd20b43ce585da947baf67ef11ef96d19d16ef4a42888ab8e6d"
+    },
+    {
+      "ruta": "resultados/estandar_oro/reporte_balanceado.json",
+      "bytes": 1583,
+      "sha256": "1984aa8cc128718628a8b36e53aa8b202650177b6fe89ca206e2ec56dcfc1908"
+    },
+    {
+      "ruta": "resultados/estandar_oro/reporte_vanguardia.json",
+      "bytes": 2507,
+      "sha256": "7c25a36d4c5d2dcd39fed155c2d3f51487ac1a7a3a91bd97479f14e2355ba327"
+    },
+    {
+      "ruta": "notebooks/02_evaluacion/evaluar_llms_locales.ipynb",
+      "bytes": 122654,
+      "sha256": "ea1ec1605db3c8e9d55e50b0790deaff7d5bfa4b37c862e5153ac43f635ec837"
+    },
+    {
+      "ruta": "notebooks/02_evaluacion/evaluar_balanceado.ipynb",
+      "bytes": 135369,
+      "sha256": "308cef5fab36c1add2864eb4ef352b055dbb35b2bd78107f5b7fe2ff9ef5a02d"
+    },
+    {
+      "ruta": "notebooks/02_evaluacion/comparar_llms_vanguardia.ipynb",
+      "bytes": 150730,
+      "sha256": "602cb27b07608376bbb5d48e52d4d6c38b5bb60cc69ce2836ce567242439631d"
+    },
+    {
+      "ruta": "notebooks/02_evaluacion/linea_base_tfidf.ipynb",
+      "bytes": 39439,
+      "sha256": "4384291446a29b2706a9c619ea7e349e078b23145ba183e43f4b80d828ee1970"
+    },
+    {
+      "ruta": "notebooks/02_evaluacion/linea_base_bow_embeddings.ipynb",
+      "bytes": 26136,
+      "sha256": "a4aff2fe892114c260ca2c683857a850dcf283d5af692f819885acb3684bf155"
+    },
+    {
+      "ruta": "resultados/clasificadores/comparacion_clasificadores_representaciones.csv",
+      "bytes": 1972,
+      "sha256": "e3f58ce6e1a93e1523f4a8dee57ed4423bbc13d7ded5133219182454d456f9b5"
+    },
+    {
+      "ruta": "resultados/clasificadores/predicciones_clasificadores_927.csv",
+      "bytes": 317010,
+      "sha256": "544f9a4dadfe06ba9b6c6444d73449739633d6b7c28021db9e544a79cad02bfd"
+    },
+    {
+      "ruta": "resultados/clasificadores/reporte_clasificadores_representaciones.json",
+      "bytes": 8829,
+      "sha256": "533355a582dab0e55ee650f677a5fb73ebbf7c81bebace5fa72d90bb7bbf4934"
+    },
+    {
+      "ruta": "codigo/analisis/cerrar_consolidacion.py",
+      "bytes": 24101,
+      "sha256": "43714002773a07879ed675e642f583e389b007c92b8828ad0cec0c4a224ea4b0"
+    }
+  ]
+}

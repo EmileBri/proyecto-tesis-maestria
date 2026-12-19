@@ -1,0 +1,218 @@
+﻿bloque,modelo_A,modelo_B,dif_pp,p_tukey_1via,sig_1via,ic_blk_inf,ic_blk_sup,p_tukey_bloques,sig_bloques
+SweetSpot_6_Val10CV,MiniLM-L12 (p=0.25),DistilBERT (p=0.30),0.407,0.8739,False,-0.335,1.149,0.58129,False
+SweetSpot_6_Val10CV,MiniLM-L12 (p=0.25),"Fourier FNet 1D (Kc=64, p=0.15)",1.256,0.0139,True,0.514,1.998,0.00011,True
+SweetSpot_6_Val10CV,MiniLM-L12 (p=0.25),MiniLM-L6 (p=0.20),1.645,0.0005,True,0.903,2.387,0.0,True
+SweetSpot_6_Val10CV,MiniLM-L12 (p=0.25),"TF-IDF LinearSVC (10k, C=0.1)",6.306,0.0,True,5.564,7.048,0.0,True
+SweetSpot_6_Val10CV,MiniLM-L12 (p=0.25),"TF-IDF RL (25k, C=0.5)",6.923,0.0,True,6.181,7.665,0.0,True
+SweetSpot_6_Val10CV,DistilBERT (p=0.30),"Fourier FNet 1D (Kc=64, p=0.15)",0.849,0.2042,False,0.107,1.591,0.01655,True
+SweetSpot_6_Val10CV,DistilBERT (p=0.30),MiniLM-L6 (p=0.20),1.237,0.016,True,0.495,1.979,0.00014,True
+SweetSpot_6_Val10CV,DistilBERT (p=0.30),"TF-IDF LinearSVC (10k, C=0.1)",5.899,0.0,True,5.157,6.641,0.0,True
+SweetSpot_6_Val10CV,DistilBERT (p=0.30),"TF-IDF RL (25k, C=0.5)",6.515,0.0,True,5.773,7.257,0.0,True
+SweetSpot_6_Val10CV,"Fourier FNet 1D (Kc=64, p=0.15)",MiniLM-L6 (p=0.20),0.389,0.8937,False,-0.353,1.131,0.62804,False
+SweetSpot_6_Val10CV,"Fourier FNet 1D (Kc=64, p=0.15)","TF-IDF LinearSVC (10k, C=0.1)",5.05,0.0,True,4.308,5.792,0.0,True
+SweetSpot_6_Val10CV,"Fourier FNet 1D (Kc=64, p=0.15)","TF-IDF RL (25k, C=0.5)",5.667,0.0,True,4.925,6.409,0.0,True
+SweetSpot_6_Val10CV,MiniLM-L6 (p=0.20),"TF-IDF LinearSVC (10k, C=0.1)",4.661,0.0,True,3.919,5.403,0.0,True
+SweetSpot_6_Val10CV,MiniLM-L6 (p=0.20),"TF-IDF RL (25k, C=0.5)",5.278,0.0,True,4.536,6.02,0.0,True
+SweetSpot_6_Val10CV,"TF-IDF LinearSVC (10k, C=0.1)","TF-IDF RL (25k, C=0.5)",0.617,0.5466,False,-0.125,1.359,0.15339,False
+Bloque20_Val10CV,all-MiniLM-L12-v2 (cand_07),distilbert-base-uncased (cand_07),0.911,0.5422,False,-0.016,1.838,0.06049,False
+Bloque20_Val10CV,all-MiniLM-L12-v2 (cand_07),GFNet Aprendible 2D (Filtro FFT 2D),1.083,0.223,False,0.156,2.01,0.00635,True
+Bloque20_Val10CV,all-MiniLM-L12-v2 (cand_07),Fourier FNet 1D (Mezcla FFT 1D),1.203,0.0955,False,0.276,2.13,0.00101,True
+Bloque20_Val10CV,all-MiniLM-L12-v2 (cand_07),all-MiniLM-L6-v2 (cand_07),1.244,0.0688,False,0.317,2.171,0.00051,True
+Bloque20_Val10CV,all-MiniLM-L12-v2 (cand_07),all-MiniLM-L6-v2 (Defecto),1.393,0.0181,True,0.466,2.32,4e-05,True
+Bloque20_Val10CV,all-MiniLM-L12-v2 (cand_07),Fusión Grafo SVD-64 (Laplaciano),1.589,0.0023,True,0.662,2.516,0.0,True
+Bloque20_Val10CV,all-MiniLM-L12-v2 (cand_07),Fusión SVD-64 (L6+SVD),1.619,0.0017,True,0.692,2.546,0.0,True
+Bloque20_Val10CV,all-MiniLM-L12-v2 (cand_07),"TF-IDF + RL (v4.0, bal.)",7.606,0.0,True,6.679,8.533,0.0,True
+Bloque20_Val10CV,all-MiniLM-L12-v2 (cand_07),"TF-IDF + SVM Lineal (C=0.5, bal.)",7.688,0.0,True,6.761,8.615,0.0,True
+Bloque20_Val10CV,all-MiniLM-L12-v2 (cand_07),"TF-IDF + RL (C=4.0, sin pesos)",9.018,0.0,True,8.091,9.945,0.0,True
+Bloque20_Val10CV,all-MiniLM-L12-v2 (cand_07),"TF-IDF + SVM (C=0.5, sin pesos)",9.992,0.0,True,9.065,10.919,0.0,True
+Bloque20_Val10CV,all-MiniLM-L12-v2 (cand_07),"TF-IDF + RL (C=1.0, sin pesos)",11.384,0.0,True,10.457,12.311,0.0,True
+Bloque20_Val10CV,all-MiniLM-L12-v2 (cand_07),Word2Vec Skip-Gram + RL (C=4.0),14.137,0.0,True,13.21,15.064,0.0,True
+Bloque20_Val10CV,all-MiniLM-L12-v2 (cand_07),TF-IDF + Complement NB (a=0.01),14.997,0.0,True,14.07,15.924,0.0,True
+Bloque20_Val10CV,all-MiniLM-L12-v2 (cand_07),Word2Vec CBOW + RL (C=4.0),15.949,0.0,True,15.022,16.876,0.0,True
+Bloque20_Val10CV,all-MiniLM-L12-v2 (cand_07),Word2Vec CBOW + RL (C=1.0),16.538,0.0,True,15.611,17.465,0.0,True
+Bloque20_Val10CV,all-MiniLM-L12-v2 (cand_07),Word2Vec Skip-Gram + SVM (C=0.5),16.586,0.0,True,15.659,17.513,0.0,True
+Bloque20_Val10CV,all-MiniLM-L12-v2 (cand_07),Word2Vec CBOW + SVM (C=0.5),19.043,0.0,True,18.116,19.97,0.0,True
+Bloque20_Val10CV,all-MiniLM-L12-v2 (cand_07),TF-IDF + Complement NB (alpha=1.0),21.642,0.0,True,20.715,22.569,0.0,True
+Bloque20_Val10CV,distilbert-base-uncased (cand_07),GFNet Aprendible 2D (Filtro FFT 2D),0.172,1.0,False,-0.755,1.099,1.0,False
+Bloque20_Val10CV,distilbert-base-uncased (cand_07),Fourier FNet 1D (Mezcla FFT 1D),0.292,1.0,False,-0.635,1.219,0.99986,False
+Bloque20_Val10CV,distilbert-base-uncased (cand_07),all-MiniLM-L6-v2 (cand_07),0.333,1.0,False,-0.594,1.26,0.99913,False
+Bloque20_Val10CV,distilbert-base-uncased (cand_07),all-MiniLM-L6-v2 (Defecto),0.482,0.9984,False,-0.445,1.409,0.942,False
+Bloque20_Val10CV,distilbert-base-uncased (cand_07),Fusión Grafo SVD-64 (Laplaciano),0.678,0.933,False,-0.249,1.605,0.4851,False
+Bloque20_Val10CV,distilbert-base-uncased (cand_07),Fusión SVD-64 (L6+SVD),0.708,0.9036,False,-0.219,1.635,0.4004,False
+Bloque20_Val10CV,distilbert-base-uncased (cand_07),"TF-IDF + RL (v4.0, bal.)",6.695,0.0,True,5.768,7.622,0.0,True
+Bloque20_Val10CV,distilbert-base-uncased (cand_07),"TF-IDF + SVM Lineal (C=0.5, bal.)",6.777,0.0,True,5.85,7.704,0.0,True
+Bloque20_Val10CV,distilbert-base-uncased (cand_07),"TF-IDF + RL (C=4.0, sin pesos)",8.107,0.0,True,7.18,9.034,0.0,True
+Bloque20_Val10CV,distilbert-base-uncased (cand_07),"TF-IDF + SVM (C=0.5, sin pesos)",9.081,0.0,True,8.154,10.008,0.0,True
+Bloque20_Val10CV,distilbert-base-uncased (cand_07),"TF-IDF + RL (C=1.0, sin pesos)",10.473,0.0,True,9.546,11.4,0.0,True
+Bloque20_Val10CV,distilbert-base-uncased (cand_07),Word2Vec Skip-Gram + RL (C=4.0),13.226,0.0,True,12.299,14.153,0.0,True
+Bloque20_Val10CV,distilbert-base-uncased (cand_07),TF-IDF + Complement NB (a=0.01),14.086,0.0,True,13.159,15.013,0.0,True
+Bloque20_Val10CV,distilbert-base-uncased (cand_07),Word2Vec CBOW + RL (C=4.0),15.038,0.0,True,14.111,15.965,0.0,True
+Bloque20_Val10CV,distilbert-base-uncased (cand_07),Word2Vec CBOW + RL (C=1.0),15.627,0.0,True,14.7,16.554,0.0,True
+Bloque20_Val10CV,distilbert-base-uncased (cand_07),Word2Vec Skip-Gram + SVM (C=0.5),15.675,0.0,True,14.748,16.602,0.0,True
+Bloque20_Val10CV,distilbert-base-uncased (cand_07),Word2Vec CBOW + SVM (C=0.5),18.132,0.0,True,17.205,19.059,0.0,True
+Bloque20_Val10CV,distilbert-base-uncased (cand_07),TF-IDF + Complement NB (alpha=1.0),20.731,0.0,True,19.804,21.658,0.0,True
+Bloque20_Val10CV,GFNet Aprendible 2D (Filtro FFT 2D),Fourier FNet 1D (Mezcla FFT 1D),0.12,1.0,False,-0.807,1.047,1.0,False
+Bloque20_Val10CV,GFNet Aprendible 2D (Filtro FFT 2D),all-MiniLM-L6-v2 (cand_07),0.161,1.0,False,-0.766,1.088,1.0,False
+Bloque20_Val10CV,GFNet Aprendible 2D (Filtro FFT 2D),all-MiniLM-L6-v2 (Defecto),0.31,1.0,False,-0.617,1.237,0.99967,False
+Bloque20_Val10CV,GFNet Aprendible 2D (Filtro FFT 2D),Fusión Grafo SVD-64 (Laplaciano),0.506,0.9971,False,-0.421,1.433,0.91185,False
+Bloque20_Val10CV,GFNet Aprendible 2D (Filtro FFT 2D),Fusión SVD-64 (L6+SVD),0.536,0.9941,False,-0.391,1.463,0.86164,False
+Bloque20_Val10CV,GFNet Aprendible 2D (Filtro FFT 2D),"TF-IDF + RL (v4.0, bal.)",6.523,0.0,True,5.596,7.45,0.0,True
+Bloque20_Val10CV,GFNet Aprendible 2D (Filtro FFT 2D),"TF-IDF + SVM Lineal (C=0.5, bal.)",6.605,0.0,True,5.678,7.532,0.0,True
+Bloque20_Val10CV,GFNet Aprendible 2D (Filtro FFT 2D),"TF-IDF + RL (C=4.0, sin pesos)",7.935,0.0,True,7.008,8.862,0.0,True
+Bloque20_Val10CV,GFNet Aprendible 2D (Filtro FFT 2D),"TF-IDF + SVM (C=0.5, sin pesos)",8.909,0.0,True,7.982,9.836,0.0,True
+Bloque20_Val10CV,GFNet Aprendible 2D (Filtro FFT 2D),"TF-IDF + RL (C=1.0, sin pesos)",10.301,0.0,True,9.374,11.228,0.0,True
+Bloque20_Val10CV,GFNet Aprendible 2D (Filtro FFT 2D),Word2Vec Skip-Gram + RL (C=4.0),13.054,0.0,True,12.127,13.981,0.0,True
+Bloque20_Val10CV,GFNet Aprendible 2D (Filtro FFT 2D),TF-IDF + Complement NB (a=0.01),13.914,0.0,True,12.987,14.841,0.0,True
+Bloque20_Val10CV,GFNet Aprendible 2D (Filtro FFT 2D),Word2Vec CBOW + RL (C=4.0),14.866,0.0,True,13.939,15.793,0.0,True
+Bloque20_Val10CV,GFNet Aprendible 2D (Filtro FFT 2D),Word2Vec CBOW + RL (C=1.0),15.455,0.0,True,14.528,16.382,0.0,True
+Bloque20_Val10CV,GFNet Aprendible 2D (Filtro FFT 2D),Word2Vec Skip-Gram + SVM (C=0.5),15.503,0.0,True,14.576,16.43,0.0,True
+Bloque20_Val10CV,GFNet Aprendible 2D (Filtro FFT 2D),Word2Vec CBOW + SVM (C=0.5),17.96,0.0,True,17.033,18.887,0.0,True
+Bloque20_Val10CV,GFNet Aprendible 2D (Filtro FFT 2D),TF-IDF + Complement NB (alpha=1.0),20.559,0.0,True,19.632,21.486,0.0,True
+Bloque20_Val10CV,Fourier FNet 1D (Mezcla FFT 1D),all-MiniLM-L6-v2 (cand_07),0.041,1.0,False,-0.886,0.968,1.0,False
+Bloque20_Val10CV,Fourier FNet 1D (Mezcla FFT 1D),all-MiniLM-L6-v2 (Defecto),0.19,1.0,False,-0.737,1.117,1.0,False
+Bloque20_Val10CV,Fourier FNet 1D (Mezcla FFT 1D),Fusión Grafo SVD-64 (Laplaciano),0.386,0.9999,False,-0.541,1.313,0.99433,False
+Bloque20_Val10CV,Fourier FNet 1D (Mezcla FFT 1D),Fusión SVD-64 (L6+SVD),0.416,0.9998,False,-0.511,1.343,0.98666,False
+Bloque20_Val10CV,Fourier FNet 1D (Mezcla FFT 1D),"TF-IDF + RL (v4.0, bal.)",6.403,0.0,True,5.476,7.33,0.0,True
+Bloque20_Val10CV,Fourier FNet 1D (Mezcla FFT 1D),"TF-IDF + SVM Lineal (C=0.5, bal.)",6.485,0.0,True,5.558,7.412,0.0,True
+Bloque20_Val10CV,Fourier FNet 1D (Mezcla FFT 1D),"TF-IDF + RL (C=4.0, sin pesos)",7.815,0.0,True,6.888,8.742,0.0,True
+Bloque20_Val10CV,Fourier FNet 1D (Mezcla FFT 1D),"TF-IDF + SVM (C=0.5, sin pesos)",8.789,0.0,True,7.862,9.716,0.0,True
+Bloque20_Val10CV,Fourier FNet 1D (Mezcla FFT 1D),"TF-IDF + RL (C=1.0, sin pesos)",10.181,0.0,True,9.254,11.108,0.0,True
+Bloque20_Val10CV,Fourier FNet 1D (Mezcla FFT 1D),Word2Vec Skip-Gram + RL (C=4.0),12.934,0.0,True,12.007,13.861,0.0,True
+Bloque20_Val10CV,Fourier FNet 1D (Mezcla FFT 1D),TF-IDF + Complement NB (a=0.01),13.794,0.0,True,12.867,14.721,0.0,True
+Bloque20_Val10CV,Fourier FNet 1D (Mezcla FFT 1D),Word2Vec CBOW + RL (C=4.0),14.746,0.0,True,13.819,15.673,0.0,True
+Bloque20_Val10CV,Fourier FNet 1D (Mezcla FFT 1D),Word2Vec CBOW + RL (C=1.0),15.335,0.0,True,14.408,16.262,0.0,True
+Bloque20_Val10CV,Fourier FNet 1D (Mezcla FFT 1D),Word2Vec Skip-Gram + SVM (C=0.5),15.383,0.0,True,14.456,16.31,0.0,True
+Bloque20_Val10CV,Fourier FNet 1D (Mezcla FFT 1D),Word2Vec CBOW + SVM (C=0.5),17.84,0.0,True,16.913,18.767,0.0,True
+Bloque20_Val10CV,Fourier FNet 1D (Mezcla FFT 1D),TF-IDF + Complement NB (alpha=1.0),20.439,0.0,True,19.512,21.366,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (cand_07),all-MiniLM-L6-v2 (Defecto),0.149,1.0,False,-0.778,1.076,1.0,False
+Bloque20_Val10CV,all-MiniLM-L6-v2 (cand_07),Fusión Grafo SVD-64 (Laplaciano),0.345,1.0,False,-0.582,1.272,0.9986,False
+Bloque20_Val10CV,all-MiniLM-L6-v2 (cand_07),Fusión SVD-64 (L6+SVD),0.375,1.0,False,-0.552,1.302,0.99599,False
+Bloque20_Val10CV,all-MiniLM-L6-v2 (cand_07),"TF-IDF + RL (v4.0, bal.)",6.362,0.0,True,5.435,7.289,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (cand_07),"TF-IDF + SVM Lineal (C=0.5, bal.)",6.444,0.0,True,5.517,7.371,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (cand_07),"TF-IDF + RL (C=4.0, sin pesos)",7.774,0.0,True,6.847,8.701,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (cand_07),"TF-IDF + SVM (C=0.5, sin pesos)",8.748,0.0,True,7.821,9.675,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (cand_07),"TF-IDF + RL (C=1.0, sin pesos)",10.14,0.0,True,9.213,11.067,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (cand_07),Word2Vec Skip-Gram + RL (C=4.0),12.893,0.0,True,11.966,13.82,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (cand_07),TF-IDF + Complement NB (a=0.01),13.753,0.0,True,12.826,14.68,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (cand_07),Word2Vec CBOW + RL (C=4.0),14.705,0.0,True,13.778,15.632,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (cand_07),Word2Vec CBOW + RL (C=1.0),15.294,0.0,True,14.367,16.221,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (cand_07),Word2Vec Skip-Gram + SVM (C=0.5),15.342,0.0,True,14.415,16.269,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (cand_07),Word2Vec CBOW + SVM (C=0.5),17.799,0.0,True,16.872,18.726,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (cand_07),TF-IDF + Complement NB (alpha=1.0),20.398,0.0,True,19.471,21.325,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (Defecto),Fusión Grafo SVD-64 (Laplaciano),0.196,1.0,False,-0.731,1.123,1.0,False
+Bloque20_Val10CV,all-MiniLM-L6-v2 (Defecto),Fusión SVD-64 (L6+SVD),0.226,1.0,False,-0.701,1.153,1.0,False
+Bloque20_Val10CV,all-MiniLM-L6-v2 (Defecto),"TF-IDF + RL (v4.0, bal.)",6.213,0.0,True,5.286,7.14,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (Defecto),"TF-IDF + SVM Lineal (C=0.5, bal.)",6.295,0.0,True,5.368,7.222,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (Defecto),"TF-IDF + RL (C=4.0, sin pesos)",7.625,0.0,True,6.698,8.552,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (Defecto),"TF-IDF + SVM (C=0.5, sin pesos)",8.599,0.0,True,7.672,9.526,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (Defecto),"TF-IDF + RL (C=1.0, sin pesos)",9.991,0.0,True,9.064,10.918,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (Defecto),Word2Vec Skip-Gram + RL (C=4.0),12.744,0.0,True,11.817,13.671,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (Defecto),TF-IDF + Complement NB (a=0.01),13.604,0.0,True,12.677,14.531,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (Defecto),Word2Vec CBOW + RL (C=4.0),14.556,0.0,True,13.629,15.483,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (Defecto),Word2Vec CBOW + RL (C=1.0),15.145,0.0,True,14.218,16.072,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (Defecto),Word2Vec Skip-Gram + SVM (C=0.5),15.193,0.0,True,14.266,16.12,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (Defecto),Word2Vec CBOW + SVM (C=0.5),17.65,0.0,True,16.723,18.577,0.0,True
+Bloque20_Val10CV,all-MiniLM-L6-v2 (Defecto),TF-IDF + Complement NB (alpha=1.0),20.249,0.0,True,19.322,21.176,0.0,True
+Bloque20_Val10CV,Fusión Grafo SVD-64 (Laplaciano),Fusión SVD-64 (L6+SVD),0.03,1.0,False,-0.897,0.957,1.0,False
+Bloque20_Val10CV,Fusión Grafo SVD-64 (Laplaciano),"TF-IDF + RL (v4.0, bal.)",6.017,0.0,True,5.09,6.944,0.0,True
+Bloque20_Val10CV,Fusión Grafo SVD-64 (Laplaciano),"TF-IDF + SVM Lineal (C=0.5, bal.)",6.099,0.0,True,5.172,7.026,0.0,True
+Bloque20_Val10CV,Fusión Grafo SVD-64 (Laplaciano),"TF-IDF + RL (C=4.0, sin pesos)",7.429,0.0,True,6.502,8.356,0.0,True
+Bloque20_Val10CV,Fusión Grafo SVD-64 (Laplaciano),"TF-IDF + SVM (C=0.5, sin pesos)",8.403,0.0,True,7.476,9.33,0.0,True
+Bloque20_Val10CV,Fusión Grafo SVD-64 (Laplaciano),"TF-IDF + RL (C=1.0, sin pesos)",9.795,0.0,True,8.868,10.722,0.0,True
+Bloque20_Val10CV,Fusión Grafo SVD-64 (Laplaciano),Word2Vec Skip-Gram + RL (C=4.0),12.548,0.0,True,11.621,13.475,0.0,True
+Bloque20_Val10CV,Fusión Grafo SVD-64 (Laplaciano),TF-IDF + Complement NB (a=0.01),13.408,0.0,True,12.481,14.335,0.0,True
+Bloque20_Val10CV,Fusión Grafo SVD-64 (Laplaciano),Word2Vec CBOW + RL (C=4.0),14.36,0.0,True,13.433,15.287,0.0,True
+Bloque20_Val10CV,Fusión Grafo SVD-64 (Laplaciano),Word2Vec CBOW + RL (C=1.0),14.949,0.0,True,14.022,15.876,0.0,True
+Bloque20_Val10CV,Fusión Grafo SVD-64 (Laplaciano),Word2Vec Skip-Gram + SVM (C=0.5),14.997,0.0,True,14.07,15.924,0.0,True
+Bloque20_Val10CV,Fusión Grafo SVD-64 (Laplaciano),Word2Vec CBOW + SVM (C=0.5),17.454,0.0,True,16.527,18.381,0.0,True
+Bloque20_Val10CV,Fusión Grafo SVD-64 (Laplaciano),TF-IDF + Complement NB (alpha=1.0),20.053,0.0,True,19.126,20.98,0.0,True
+Bloque20_Val10CV,Fusión SVD-64 (L6+SVD),"TF-IDF + RL (v4.0, bal.)",5.987,0.0,True,5.06,6.914,0.0,True
+Bloque20_Val10CV,Fusión SVD-64 (L6+SVD),"TF-IDF + SVM Lineal (C=0.5, bal.)",6.069,0.0,True,5.142,6.996,0.0,True
+Bloque20_Val10CV,Fusión SVD-64 (L6+SVD),"TF-IDF + RL (C=4.0, sin pesos)",7.399,0.0,True,6.472,8.326,0.0,True
+Bloque20_Val10CV,Fusión SVD-64 (L6+SVD),"TF-IDF + SVM (C=0.5, sin pesos)",8.373,0.0,True,7.446,9.3,0.0,True
+Bloque20_Val10CV,Fusión SVD-64 (L6+SVD),"TF-IDF + RL (C=1.0, sin pesos)",9.765,0.0,True,8.838,10.692,0.0,True
+Bloque20_Val10CV,Fusión SVD-64 (L6+SVD),Word2Vec Skip-Gram + RL (C=4.0),12.518,0.0,True,11.591,13.445,0.0,True
+Bloque20_Val10CV,Fusión SVD-64 (L6+SVD),TF-IDF + Complement NB (a=0.01),13.378,0.0,True,12.451,14.305,0.0,True
+Bloque20_Val10CV,Fusión SVD-64 (L6+SVD),Word2Vec CBOW + RL (C=4.0),14.33,0.0,True,13.403,15.257,0.0,True
+Bloque20_Val10CV,Fusión SVD-64 (L6+SVD),Word2Vec CBOW + RL (C=1.0),14.919,0.0,True,13.992,15.846,0.0,True
+Bloque20_Val10CV,Fusión SVD-64 (L6+SVD),Word2Vec Skip-Gram + SVM (C=0.5),14.967,0.0,True,14.04,15.894,0.0,True
+Bloque20_Val10CV,Fusión SVD-64 (L6+SVD),Word2Vec CBOW + SVM (C=0.5),17.424,0.0,True,16.497,18.351,0.0,True
+Bloque20_Val10CV,Fusión SVD-64 (L6+SVD),TF-IDF + Complement NB (alpha=1.0),20.023,0.0,True,19.096,20.95,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (v4.0, bal.)","TF-IDF + SVM Lineal (C=0.5, bal.)",0.082,1.0,False,-0.845,1.009,1.0,False
+Bloque20_Val10CV,"TF-IDF + RL (v4.0, bal.)","TF-IDF + RL (C=4.0, sin pesos)",1.412,0.015,True,0.485,2.339,3e-05,True
+Bloque20_Val10CV,"TF-IDF + RL (v4.0, bal.)","TF-IDF + SVM (C=0.5, sin pesos)",2.386,0.0,True,1.459,3.313,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (v4.0, bal.)","TF-IDF + RL (C=1.0, sin pesos)",3.778,0.0,True,2.851,4.705,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (v4.0, bal.)",Word2Vec Skip-Gram + RL (C=4.0),6.531,0.0,True,5.604,7.458,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (v4.0, bal.)",TF-IDF + Complement NB (a=0.01),7.391,0.0,True,6.464,8.318,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (v4.0, bal.)",Word2Vec CBOW + RL (C=4.0),8.343,0.0,True,7.416,9.27,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (v4.0, bal.)",Word2Vec CBOW + RL (C=1.0),8.932,0.0,True,8.005,9.859,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (v4.0, bal.)",Word2Vec Skip-Gram + SVM (C=0.5),8.98,0.0,True,8.053,9.907,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (v4.0, bal.)",Word2Vec CBOW + SVM (C=0.5),11.437,0.0,True,10.51,12.364,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (v4.0, bal.)",TF-IDF + Complement NB (alpha=1.0),14.036,0.0,True,13.109,14.963,0.0,True
+Bloque20_Val10CV,"TF-IDF + SVM Lineal (C=0.5, bal.)","TF-IDF + RL (C=4.0, sin pesos)",1.33,0.0326,True,0.403,2.257,0.00012,True
+Bloque20_Val10CV,"TF-IDF + SVM Lineal (C=0.5, bal.)","TF-IDF + SVM (C=0.5, sin pesos)",2.304,0.0,True,1.377,3.231,0.0,True
+Bloque20_Val10CV,"TF-IDF + SVM Lineal (C=0.5, bal.)","TF-IDF + RL (C=1.0, sin pesos)",3.696,0.0,True,2.769,4.623,0.0,True
+Bloque20_Val10CV,"TF-IDF + SVM Lineal (C=0.5, bal.)",Word2Vec Skip-Gram + RL (C=4.0),6.449,0.0,True,5.522,7.376,0.0,True
+Bloque20_Val10CV,"TF-IDF + SVM Lineal (C=0.5, bal.)",TF-IDF + Complement NB (a=0.01),7.309,0.0,True,6.382,8.236,0.0,True
+Bloque20_Val10CV,"TF-IDF + SVM Lineal (C=0.5, bal.)",Word2Vec CBOW + RL (C=4.0),8.261,0.0,True,7.334,9.188,0.0,True
+Bloque20_Val10CV,"TF-IDF + SVM Lineal (C=0.5, bal.)",Word2Vec CBOW + RL (C=1.0),8.85,0.0,True,7.923,9.777,0.0,True
+Bloque20_Val10CV,"TF-IDF + SVM Lineal (C=0.5, bal.)",Word2Vec Skip-Gram + SVM (C=0.5),8.898,0.0,True,7.971,9.825,0.0,True
+Bloque20_Val10CV,"TF-IDF + SVM Lineal (C=0.5, bal.)",Word2Vec CBOW + SVM (C=0.5),11.355,0.0,True,10.428,12.282,0.0,True
+Bloque20_Val10CV,"TF-IDF + SVM Lineal (C=0.5, bal.)",TF-IDF + Complement NB (alpha=1.0),13.954,0.0,True,13.027,14.881,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (C=4.0, sin pesos)","TF-IDF + SVM (C=0.5, sin pesos)",0.974,0.4109,False,0.047,1.901,0.02812,True
+Bloque20_Val10CV,"TF-IDF + RL (C=4.0, sin pesos)","TF-IDF + RL (C=1.0, sin pesos)",2.366,0.0,True,1.439,3.293,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (C=4.0, sin pesos)",Word2Vec Skip-Gram + RL (C=4.0),5.119,0.0,True,4.192,6.046,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (C=4.0, sin pesos)",TF-IDF + Complement NB (a=0.01),5.979,0.0,True,5.052,6.906,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (C=4.0, sin pesos)",Word2Vec CBOW + RL (C=4.0),6.931,0.0,True,6.004,7.858,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (C=4.0, sin pesos)",Word2Vec CBOW + RL (C=1.0),7.52,0.0,True,6.593,8.447,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (C=4.0, sin pesos)",Word2Vec Skip-Gram + SVM (C=0.5),7.568,0.0,True,6.641,8.495,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (C=4.0, sin pesos)",Word2Vec CBOW + SVM (C=0.5),10.025,0.0,True,9.098,10.952,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (C=4.0, sin pesos)",TF-IDF + Complement NB (alpha=1.0),12.624,0.0,True,11.697,13.551,0.0,True
+Bloque20_Val10CV,"TF-IDF + SVM (C=0.5, sin pesos)","TF-IDF + RL (C=1.0, sin pesos)",1.392,0.0183,True,0.465,2.319,4e-05,True
+Bloque20_Val10CV,"TF-IDF + SVM (C=0.5, sin pesos)",Word2Vec Skip-Gram + RL (C=4.0),4.145,0.0,True,3.218,5.072,0.0,True
+Bloque20_Val10CV,"TF-IDF + SVM (C=0.5, sin pesos)",TF-IDF + Complement NB (a=0.01),5.005,0.0,True,4.078,5.932,0.0,True
+Bloque20_Val10CV,"TF-IDF + SVM (C=0.5, sin pesos)",Word2Vec CBOW + RL (C=4.0),5.957,0.0,True,5.03,6.884,0.0,True
+Bloque20_Val10CV,"TF-IDF + SVM (C=0.5, sin pesos)",Word2Vec CBOW + RL (C=1.0),6.546,0.0,True,5.619,7.473,0.0,True
+Bloque20_Val10CV,"TF-IDF + SVM (C=0.5, sin pesos)",Word2Vec Skip-Gram + SVM (C=0.5),6.594,0.0,True,5.667,7.521,0.0,True
+Bloque20_Val10CV,"TF-IDF + SVM (C=0.5, sin pesos)",Word2Vec CBOW + SVM (C=0.5),9.051,0.0,True,8.124,9.978,0.0,True
+Bloque20_Val10CV,"TF-IDF + SVM (C=0.5, sin pesos)",TF-IDF + Complement NB (alpha=1.0),11.65,0.0,True,10.723,12.577,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (C=1.0, sin pesos)",Word2Vec Skip-Gram + RL (C=4.0),2.753,0.0,True,1.826,3.68,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (C=1.0, sin pesos)",TF-IDF + Complement NB (a=0.01),3.613,0.0,True,2.686,4.54,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (C=1.0, sin pesos)",Word2Vec CBOW + RL (C=4.0),4.565,0.0,True,3.638,5.492,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (C=1.0, sin pesos)",Word2Vec CBOW + RL (C=1.0),5.154,0.0,True,4.227,6.081,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (C=1.0, sin pesos)",Word2Vec Skip-Gram + SVM (C=0.5),5.202,0.0,True,4.275,6.129,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (C=1.0, sin pesos)",Word2Vec CBOW + SVM (C=0.5),7.659,0.0,True,6.732,8.586,0.0,True
+Bloque20_Val10CV,"TF-IDF + RL (C=1.0, sin pesos)",TF-IDF + Complement NB (alpha=1.0),10.258,0.0,True,9.331,11.185,0.0,True
+Bloque20_Val10CV,Word2Vec Skip-Gram + RL (C=4.0),TF-IDF + Complement NB (a=0.01),0.86,0.6505,False,-0.067,1.787,0.10625,False
+Bloque20_Val10CV,Word2Vec Skip-Gram + RL (C=4.0),Word2Vec CBOW + RL (C=4.0),1.812,0.0002,True,0.885,2.739,0.0,True
+Bloque20_Val10CV,Word2Vec Skip-Gram + RL (C=4.0),Word2Vec CBOW + RL (C=1.0),2.401,0.0,True,1.474,3.328,0.0,True
+Bloque20_Val10CV,Word2Vec Skip-Gram + RL (C=4.0),Word2Vec Skip-Gram + SVM (C=0.5),2.449,0.0,True,1.522,3.376,0.0,True
+Bloque20_Val10CV,Word2Vec Skip-Gram + RL (C=4.0),Word2Vec CBOW + SVM (C=0.5),4.906,0.0,True,3.979,5.833,0.0,True
+Bloque20_Val10CV,Word2Vec Skip-Gram + RL (C=4.0),TF-IDF + Complement NB (alpha=1.0),7.505,0.0,True,6.578,8.432,0.0,True
+Bloque20_Val10CV,TF-IDF + Complement NB (a=0.01),Word2Vec CBOW + RL (C=4.0),0.952,0.4557,False,0.025,1.879,0.03705,True
+Bloque20_Val10CV,TF-IDF + Complement NB (a=0.01),Word2Vec CBOW + RL (C=1.0),1.541,0.0039,True,0.614,2.468,0.0,True
+Bloque20_Val10CV,TF-IDF + Complement NB (a=0.01),Word2Vec Skip-Gram + SVM (C=0.5),1.589,0.0023,True,0.662,2.516,0.0,True
+Bloque20_Val10CV,TF-IDF + Complement NB (a=0.01),Word2Vec CBOW + SVM (C=0.5),4.046,0.0,True,3.119,4.973,0.0,True
+Bloque20_Val10CV,TF-IDF + Complement NB (a=0.01),TF-IDF + Complement NB (alpha=1.0),6.645,0.0,True,5.718,7.572,0.0,True
+Bloque20_Val10CV,Word2Vec CBOW + RL (C=4.0),Word2Vec CBOW + RL (C=1.0),0.589,0.983,False,-0.338,1.516,0.74053,False
+Bloque20_Val10CV,Word2Vec CBOW + RL (C=4.0),Word2Vec Skip-Gram + SVM (C=0.5),0.637,0.9623,False,-0.29,1.564,0.60574,False
+Bloque20_Val10CV,Word2Vec CBOW + RL (C=4.0),Word2Vec CBOW + SVM (C=0.5),3.094,0.0,True,2.167,4.021,0.0,True
+Bloque20_Val10CV,Word2Vec CBOW + RL (C=4.0),TF-IDF + Complement NB (alpha=1.0),5.693,0.0,True,4.766,6.62,0.0,True
+Bloque20_Val10CV,Word2Vec CBOW + RL (C=1.0),Word2Vec Skip-Gram + SVM (C=0.5),0.048,1.0,False,-0.879,0.975,1.0,False
+Bloque20_Val10CV,Word2Vec CBOW + RL (C=1.0),Word2Vec CBOW + SVM (C=0.5),2.505,0.0,True,1.578,3.432,0.0,True
+Bloque20_Val10CV,Word2Vec CBOW + RL (C=1.0),TF-IDF + Complement NB (alpha=1.0),5.104,0.0,True,4.177,6.031,0.0,True
+Bloque20_Val10CV,Word2Vec Skip-Gram + SVM (C=0.5),Word2Vec CBOW + SVM (C=0.5),2.457,0.0,True,1.53,3.384,0.0,True
+Bloque20_Val10CV,Word2Vec Skip-Gram + SVM (C=0.5),TF-IDF + Complement NB (alpha=1.0),5.056,0.0,True,4.129,5.983,0.0,True
+Bloque20_Val10CV,Word2Vec CBOW + SVM (C=0.5),TF-IDF + Complement NB (alpha=1.0),2.599,0.0,True,1.672,3.526,0.0,True
+Espectral_FaseB_Val10CV,V9_Wavelet_Haar_1D,V0_MiniLM_L6_Base,0.008,1.0,False,-0.35,0.366,0.99993,False
+Espectral_FaseB_Val10CV,V9_Wavelet_Haar_1D,V6_FFT1D_IFFT_Aprendible_Kc64,0.051,0.999,False,-0.307,0.409,0.97946,False
+Espectral_FaseB_Val10CV,V9_Wavelet_Haar_1D,V2_FFT1D_Re_Kc64,0.377,0.7312,False,0.019,0.735,0.03672,True
+Espectral_FaseB_Val10CV,V0_MiniLM_L6_Base,V6_FFT1D_IFFT_Aprendible_Kc64,0.043,0.9994,False,-0.315,0.401,0.98719,False
+Espectral_FaseB_Val10CV,V0_MiniLM_L6_Base,V2_FFT1D_Re_Kc64,0.369,0.7434,False,0.011,0.727,0.04187,True
+Espectral_FaseB_Val10CV,V6_FFT1D_IFFT_Aprendible_Kc64,V2_FFT1D_Re_Kc64,0.326,0.8084,False,-0.032,0.684,0.08503,False
+Espectral_FaseB_Oro927_10CV,V6_FFT1D_IFFT_Aprendible_Kc64,V9_Wavelet_Haar_1D,0.286,0.8166,False,-0.463,1.035,0.72509,False
+Espectral_FaseB_Oro927_10CV,V6_FFT1D_IFFT_Aprendible_Kc64,V2_FFT1D_Re_Kc64,0.349,0.709,False,-0.4,1.098,0.5858,False
+Espectral_FaseB_Oro927_10CV,V6_FFT1D_IFFT_Aprendible_Kc64,V0_MiniLM_L6_Base,0.663,0.1944,False,-0.086,1.412,0.09659,False
+Espectral_FaseB_Oro927_10CV,V9_Wavelet_Haar_1D,V2_FFT1D_Re_Kc64,0.063,0.9974,False,-0.686,0.812,0.99556,False
+Espectral_FaseB_Oro927_10CV,V9_Wavelet_Haar_1D,V0_MiniLM_L6_Base,0.377,0.657,False,-0.372,1.126,0.52318,False
+Espectral_FaseB_Oro927_10CV,V2_FFT1D_Re_Kc64,V0_MiniLM_L6_Base,0.314,0.7708,False,-0.435,1.063,0.66406,False

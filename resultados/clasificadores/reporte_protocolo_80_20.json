@@ -1,0 +1,25 @@
+{
+  "generado_utc": "2026-08-28T03:48:58+00:00",
+  "semilla": 42,
+  "desarrollo": 45744,
+  "prueba_pseudoetiquetada": 11437,
+  "estandar_oro": 927,
+  "folds": 10,
+  "estratificacion": "por reseña y voto del ensamble",
+  "estandar_oro_usado_en_entrenamiento": false,
+  "estandar_oro_usado_en_seleccion": false,
+  "criterio_seleccion": "Parámetros: F1 macro de validación cruzada dentro del desarrollo",
+  "comparacion_modelos": "F1 macro de prueba interna, con F1 macro CV como segundo criterio de orden",
+  "uso_prueba_interna": "Evaluación de la configuración base antes de la búsqueda y de la ajustada después, sin intervenir en GridSearchCV",
+  "tiempo_segundos": 4581.364194666996,
+  "mejor_modelo_pseudoetiquetas": {
+    "Modelo": "SVM lineal",
+    "Representación": "TF-IDF",
+    "Parámetros elegidos": "{\"C\": 0.25}",
+    "F1 macro CV media": 0.7812821104255618,
+    "F1 macro CV DE": 0.0064348945044315,
+    "F1 macro prueba base": 0.7790116978534388,
+    "F1 macro prueba ajustado": 0.7836323503073647,
+    "Mejora prueba": 0.0046206524539258
+  }
+}

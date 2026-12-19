@@ -1,0 +1,7 @@
+﻿transicion_sin_a_con,n_casos,pct_de_cambios
+Neutral -> Negativo,318,69.58
+Neutral -> Positivo,71,15.54
+Positivo -> Neutral,28,6.13
+Negativo -> Neutral,27,5.91
+Positivo -> Negativo,9,1.97
+Negativo -> Positivo,4,0.88

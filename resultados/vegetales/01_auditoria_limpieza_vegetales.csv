@@ -1,0 +1,7 @@
+﻿paso,registros_restantes,eliminados_en_paso,motivo
+0_registros_brutos_seeds_vegetables,125907,0,Subconjunto completo Seeds - Vegetables
+1_eliminar_vacios_y_nulos,125649,258,Texto nulo o vacío tras remover HTML/URLs
+2_eliminar_duplicados_usuario_producto_texto,124311,1338,Reseña duplicada exacta por usuario y producto
+3_eliminar_solo_emojis_o_simbolos,124113,198,"Solo emojis, números o signos sin palabras alfabéticas"
+4_eliminar_ultracortos_menor_3_palabras_o_12_letras,113867,10246,Comentarios demasiado breves sin señal semántica (< 3 palabras o < 12 letras)
+5_validar_calificacion_1_a_5,113867,0,Asegurar calificación válida 1..5

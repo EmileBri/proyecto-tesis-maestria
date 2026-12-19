@@ -1,0 +1,72 @@
+{
+  "criterio_consolidacion": "n927",
+  "corpus": 58108,
+  "entrenamiento": 57181,
+  "evaluacion": 927,
+  "semilla": 42,
+  "bow": {
+    "min_df": 5,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "vocabulario": 52821,
+    "tiempo_segundos": 7.612205125000401
+  },
+  "word2vec": {
+    "vector_size": 100,
+    "window": 5,
+    "min_count": 5,
+    "epochs": 15,
+    "workers": 1,
+    "seed": 42,
+    "vocabulario_cbow": 7040,
+    "vocabulario_skipgram": 7040,
+    "tiempo_cbow_segundos": 18.442851625000912,
+    "tiempo_skipgram_segundos": 61.677336750000904,
+    "agregacion_documento": "promedio de palabras conocidas"
+  },
+  "clasificador": {
+    "tipo": "LogisticRegression",
+    "max_iter": 1000,
+    "class_weight": "balanced"
+  },
+  "metricas": [
+    {
+      "Modelo": "TF-IDF + regresión logística",
+      "n": 927,
+      "Exactitud": 0.61596548004315,
+      "Precisión macro": 0.6210711064921964,
+      "Recall macro": 0.6686564673422626,
+      "F1 macro": 0.6138444890822489,
+      "Kappa": 0.4172930538560554
+    },
+    {
+      "Modelo": "BoW + regresión logística",
+      "n": 927,
+      "Exactitud": 0.5889967637540453,
+      "Precisión macro": 0.5787335770625864,
+      "Recall macro": 0.6282377786659167,
+      "F1 macro": 0.5773993030394619,
+      "Kappa": 0.3708772417331082
+    },
+    {
+      "Modelo": "CBOW + regresión logística",
+      "n": 927,
+      "Exactitud": 0.552319309600863,
+      "Precisión macro": 0.5746445538450514,
+      "Recall macro": 0.607149715316255,
+      "F1 macro": 0.5535799624180626,
+      "Kappa": 0.33077091683366733
+    },
+    {
+      "Modelo": "Skip-gram + regresión logística",
+      "n": 927,
+      "Exactitud": 0.5458468176914779,
+      "Precisión macro": 0.5690960643708011,
+      "Recall macro": 0.5989677578522584,
+      "F1 macro": 0.5467572882543666,
+      "Kappa": 0.3215166766631027
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+﻿regimen,modelo,slug,n_train_fold,train_f1_macro,val_f1_macro,val_f1_std,test_f1_macro,oro492_f1_medio,oro492_f1_ensamble10,oro927_f1_medio,oro927_f1_ensamble10,oro927_acc_ensamble10,oro927_kappa_ensamble10,ood3_f1_ensamble10,brecha_train_val,tiempo_seg,v6_mag_std_media
+v2a_desbalanceada,MiniLM-L12 (p=0.25),v2a_desbalanceada_minilm_l12,37931,85.33,81.63,0.61,81.0,70.69,71.61,66.56,66.96,71.09,0.5248,74.21,3.7,990.4,
+v2a_desbalanceada,DistilBERT (p=0.30),v2a_desbalanceada_distilbert,37931,85.98,80.39,1.12,80.3,68.62,69.81,64.76,65.77,69.8,0.5038,73.85,5.59,1310.2,
+v2a_desbalanceada,MiniLM-L6 (p=0.20),v2a_desbalanceada_minilm_l6,37931,84.32,79.94,0.99,79.67,68.59,69.2,65.54,66.67,71.09,0.5219,72.93,4.37,509.1,
+v2a_desbalanceada,"Fourier FNet 1D (V2, Kc=64, p=0.15)",v2a_desbalanceada_fourier_v2,37931,85.57,80.46,0.8,79.66,69.25,69.44,65.59,65.96,70.12,0.5087,73.38,5.12,573.4,
+v2a_desbalanceada,"Wavelet Haar 1D (V9, p=0.15)",v2a_desbalanceada_haar_v9,37931,86.3,80.96,0.63,79.99,69.23,70.03,65.85,66.56,70.55,0.5158,73.8,5.34,559.8,
+v2a_desbalanceada,"FFT+IFFT Aprendible (V6, lr_spec=1e-2)",v2a_desbalanceada_fft_ifft_v6,37931,86.33,80.92,0.75,80.02,69.42,69.54,66.0,66.28,70.44,0.513,73.67,5.41,587.0,0.1315
+v2b_balanceada,MiniLM-L12 (p=0.25),v2b_balanceada_minilm_l12,8656,91.43,79.86,0.68,79.38,71.74,71.94,67.23,67.84,68.72,0.5073,78.48,11.56,361.4,
+v2b_balanceada,DistilBERT (p=0.30),v2b_balanceada_distilbert,8656,92.72,77.91,0.99,77.48,70.29,71.06,65.9,66.69,67.21,0.4877,75.15,14.82,485.2,
+v2b_balanceada,MiniLM-L6 (p=0.20),v2b_balanceada_minilm_l6,8656,90.85,77.86,0.84,77.35,71.08,72.28,66.32,67.35,68.07,0.5029,76.18,12.99,189.6,
+v2b_balanceada,"Fourier FNet 1D (V2, Kc=64, p=0.15)",v2b_balanceada_fourier_v2,8656,92.0,78.02,0.64,77.27,71.11,71.25,65.87,66.36,67.1,0.488,76.18,13.99,208.0,
+v2b_balanceada,"Wavelet Haar 1D (V9, p=0.15)",v2b_balanceada_haar_v9,8656,92.83,78.15,0.76,77.52,70.94,72.87,66.05,67.24,67.53,0.4945,76.41,14.68,205.5,
+v2b_balanceada,"FFT+IFFT Aprendible (V6, lr_spec=1e-2)",v2b_balanceada_fft_ifft_v6,8656,92.93,78.14,0.78,77.47,71.15,73.06,66.16,67.54,67.85,0.4995,76.33,14.8,212.9,0.115

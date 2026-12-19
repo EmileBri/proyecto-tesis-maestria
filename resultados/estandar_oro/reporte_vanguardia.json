@@ -1,0 +1,111 @@
+{
+  "fecha": "2026-08-27 01:40",
+  "criterio_consolidacion": "2026-08-10",
+  "base_metricas": 927,
+  "muestra": 492,
+  "n_por_clase": 164,
+  "modelos_vanguardia": [
+    "GPT-5.6 Sol (Medium)",
+    "Claude"
+  ],
+  "versiones_vanguardia": {
+    "Claude": "Claude Sonnet 5; esfuerzo Medium; pensamiento para tareas complejas activo; corrida 2026-07-15",
+    "GPT-5.6 Sol (Medium)": "GPT-5.6 Sol; razonamiento Medium; corrida 2026-08-03"
+  },
+  "vs_gold_standard": [
+    {
+      "Modelo": "Claude",
+      "Tipo": "Vanguardia",
+      "n": 492,
+      "Acuerdo": 0.744,
+      "Kappa": 0.616,
+      "F1 macro": 0.736,
+      "F1 Negativo": 0.831,
+      "F1 Neutral": 0.602,
+      "F1 Positivo": 0.774
+    },
+    {
+      "Modelo": "Phi4-mini",
+      "Tipo": "Local",
+      "n": 492,
+      "Acuerdo": 0.697,
+      "Kappa": 0.546,
+      "F1 macro": 0.69,
+      "F1 Negativo": 0.787,
+      "F1 Neutral": 0.637,
+      "F1 Positivo": 0.644
+    },
+    {
+      "Modelo": "Ensamble local",
+      "Tipo": "Local",
+      "n": 492,
+      "Acuerdo": 0.697,
+      "Kappa": 0.546,
+      "F1 macro": 0.689,
+      "F1 Negativo": 0.789,
+      "F1 Neutral": 0.623,
+      "F1 Positivo": 0.656
+    },
+    {
+      "Modelo": "Gemma2-2b",
+      "Tipo": "Local",
+      "n": 492,
+      "Acuerdo": 0.685,
+      "Kappa": 0.527,
+      "F1 macro": 0.689,
+      "F1 Negativo": 0.758,
+      "F1 Neutral": 0.656,
+      "F1 Positivo": 0.654
+    },
+    {
+      "Modelo": "GPT-5.6 Sol (Medium)",
+      "Tipo": "Vanguardia",
+      "n": 492,
+      "Acuerdo": 0.679,
+      "Kappa": 0.518,
+      "F1 macro": 0.672,
+      "F1 Negativo": 0.763,
+      "F1 Neutral": 0.536,
+      "F1 Positivo": 0.715
+    },
+    {
+      "Modelo": "Qwen2.5-1.5b",
+      "Tipo": "Local",
+      "n": 492,
+      "Acuerdo": 0.539,
+      "Kappa": 0.308,
+      "F1 macro": 0.503,
+      "F1 Negativo": 0.639,
+      "F1 Neutral": 0.362,
+      "F1 Positivo": 0.508
+    }
+  ],
+  "acuerdo_entre_modelos": [
+    {
+      "Modelo A": "GPT-5.6 Sol (Medium)",
+      "Modelo B": "Claude",
+      "n": 492,
+      "Acuerdo": 0.801,
+      "Kappa": 0.697
+    },
+    {
+      "Modelo A": "Claude",
+      "Modelo B": "Ensamble local",
+      "n": 492,
+      "Acuerdo": 0.736,
+      "Kappa": 0.603
+    },
+    {
+      "Modelo A": "GPT-5.6 Sol (Medium)",
+      "Modelo B": "Ensamble local",
+      "n": 492,
+      "Acuerdo": 0.642,
+      "Kappa": 0.468
+    }
+  ],
+  "acuerdo_humano_medio": 0.7609,
+  "brecha_kappa": 0.07,
+  "solo_vanguardia_acierta": 70,
+  "solo_local_acierta": 47,
+  "ninguno_acierta": 79
+}

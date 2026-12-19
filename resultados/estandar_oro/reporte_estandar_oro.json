@@ -1,0 +1,117 @@
+{
+  "fecha": "2026-08-27 01:40",
+  "criterio_consolidacion": "2026-08-10",
+  "muestra_inicial": 999,
+  "anotadas_humanos": 998,
+  "filas_llm_intermedio": 931,
+  "base_metricas": 927,
+  "envios_originales": 34,
+  "respondentes_utilizados": 30,
+  "respondentes_descartados": 4,
+  "partes_con_datos": 10,
+  "anotaciones_por_resena": 3,
+  "confiabilidad_humana": {
+    "n_resenas": 998,
+    "acuerdo_observado_fleiss": 0.5885,
+    "acuerdo_esperado_fleiss": 0.4119,
+    "fleiss_kappa": 0.3003,
+    "patrones": {
+      "unanimidad_3_0_0": 416,
+      "mayoria_2_1_0": 514,
+      "empate_1_1_1": 68
+    }
+  },
+  "registros_sin_texto_excluidos": 3,
+  "cortes": {
+    "1plus": {
+      "n": 927,
+      "acuerdo": 0.6289,
+      "kappa": 0.4453
+    },
+    "2plus": {
+      "n": 927,
+      "acuerdo": 0.6289,
+      "kappa": 0.4453
+    },
+    "3plus": {
+      "n": 927,
+      "acuerdo": 0.6289,
+      "kappa": 0.4453
+    }
+  },
+  "classification_report_2plus": {
+    "Negativo": {
+      "precision": 0.5117056856187291,
+      "recall": 0.9329268292682927,
+      "f1-score": 0.6609071274298056,
+      "support": 164.0
+    },
+    "Neutral": {
+      "precision": 0.45896656534954405,
+      "recall": 0.6239669421487604,
+      "f1-score": 0.5288966725043783,
+      "support": 242.0
+    },
+    "Positivo": {
+      "precision": 0.9331103678929766,
+      "recall": 0.5355086372360844,
+      "f1-score": 0.6804878048780488,
+      "support": 521.0
+    },
+    "accuracy": 0.6289104638619202,
+    "macro avg": {
+      "precision": 0.6345942062870833,
+      "recall": 0.6974674695510458,
+      "f1-score": 0.6234305349374109,
+      "support": 927.0
+    },
+    "weighted avg": {
+      "precision": 0.7347790107101425,
+      "recall": 0.6289104638619202,
+      "f1-score": 0.6374497410852331,
+      "support": 927.0
+    }
+  },
+  "modelos": [
+    {
+      "Modelo": "Qwen2.5-1.5b",
+      "N": 927,
+      "Acuerdo": 0.461,
+      "Kappa": 0.248,
+      "F1-Negativo": 0.459,
+      "F1-Neutral": 0.338,
+      "F1-Positivo": 0.532,
+      "F1-Macro": 0.443
+    },
+    {
+      "Modelo": "Gemma2-2b",
+      "N": 927,
+      "Acuerdo": 0.658,
+      "Kappa": 0.472,
+      "F1-Negativo": 0.69,
+      "F1-Neutral": 0.585,
+      "F1-Positivo": 0.706,
+      "F1-Macro": 0.661
+    },
+    {
+      "Modelo": "Phi4-mini",
+      "N": 927,
+      "Acuerdo": 0.618,
+      "Kappa": 0.433,
+      "F1-Negativo": 0.649,
+      "F1-Neutral": 0.537,
+      "F1-Positivo": 0.659,
+      "F1-Macro": 0.615
+    },
+    {
+      "Modelo": "Ensamble",
+      "N": 927,
+      "Acuerdo": 0.629,
+      "Kappa": 0.445,
+      "F1-Negativo": 0.661,
+      "F1-Neutral": 0.529,
+      "F1-Positivo": 0.68,
+      "F1-Macro": 0.623
+    }
+  ]
+}

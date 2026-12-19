@@ -1,0 +1,33 @@
+{
+  "generado_utc": "2026-08-28T08:13:39+00:00",
+  "dispositivo": "mps",
+  "desarrollo": 45744,
+  "prueba_pseudoetiquetada": 11437,
+  "estandar_oro": 927,
+  "estandar_oro_usado_en_entrenamiento": false,
+  "estandar_oro_usado_en_seleccion": false,
+  "validacion_cruzada": {
+    "Exactitud media": 0.7745281742134804,
+    "Precisión macro media": 0.7104529705145245,
+    "Recall macro media": 0.7535354266843984,
+    "F1 macro media": 0.7019019978723366,
+    "Kappa media": 0.6419383733269991,
+    "Exactitud DE": 0.016682400991086917,
+    "Precisión macro DE": 0.007058140331666613,
+    "Recall macro DE": 0.010839660697878563,
+    "F1 macro DE": 0.01250105371031965,
+    "Kappa DE": 0.0213917790653332
+  },
+  "parametros": {
+    "proyecto": ".",
+    "folds": 10,
+    "epocas": 3,
+    "max_vocabulario": 20000,
+    "longitud_maxima": 120,
+    "embedding": 100,
+    "ocultas": 64,
+    "lote": 256,
+    "aprendizaje": 0.001
+  },
+  "tiempo_segundos": 2671.1576252079976
+}

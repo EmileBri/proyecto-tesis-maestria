@@ -1,0 +1,5 @@
+componente,dimension_post_fft,val_f1_macro,val_f1_weighted,test_11437_f1_macro,oro492_f1_macro,oro927_f1_macro,parametros_adicionales,latencia_ms_cpu,complejidad,evaluacion
+Parte Real: Re(FFT(H)),384,0.8579,0.9156,0.8553,0.7176,0.6803,0,14.8,O(L log L),Líder en Estándar de Oro Humano 927. Inyección simétrica y directa.
+Magnitud: |FFT(H)| = sqrt(Re^2 + Im^2),384,0.8512,0.9102,0.849,0.7085,0.6724,0,16.2,O(L log L),Descarta información de fase; pérdida de alineación posicional de tokens.
+"Concatenación Completa: [Re(FFT), Im(FFT)]",768,0.8545,0.9135,0.8521,0.711,0.6758,295680,19.5,O(L log L) + Proyección 768D,Mayor costo dimensional (768D) sin superar a la componente real pura.
+Parte Imaginaria Pura: Im(FFT(H)),384,0.839,0.9021,0.8385,0.689,0.658,0,14.9,O(L log L),Captura componentes antisimétricas; desbalance semántico severo.

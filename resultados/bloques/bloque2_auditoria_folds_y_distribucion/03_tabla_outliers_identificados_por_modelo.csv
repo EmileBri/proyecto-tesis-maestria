@@ -1,0 +1,15 @@
+rango,modelo,familia,configuracion_id,fold,valor_f1_macro,tipo_outlier,limite_tukey,diferencia_con_limite,criterio
+1,all-MiniLM-L12-v2 (tf_cand_07),Transformer,tf_cand_07_minilm_l12,1,0.8568,Inferior (Bajo Whiskers),0.8602249999999998,0.0034249999999997893,Tukey 1.5*IQR
+9,"TF-IDF + SVM Lineal (1-EE, C=0.5, balanced)",TF-IDF,svm_cand_05,1,0.7721,Inferior (Bajo Whiskers),0.7785500000000001,0.006450000000000067,Tukey 1.5*IQR
+10,"TF-IDF + RL (v4.0 Canónico, C=4.0, balanced)",TF-IDF,lr_v4_base,1,0.7754,Inferior (Bajo Whiskers),0.7756,0.00019999999999997797,Tukey 1.5*IQR
+13,TF-IDF + RL (C=1.0),TF-IDF,lr_c1_mf_None_Full,1,0.7399,Inferior (Bajo Whiskers),0.7416999999999999,0.0017999999999999128,Tukey 1.5*IQR
+14,Word2Vec Skip-Gram + RL (C=4.0),Word2Vec,w2v_sg_rl_c4,1,0.7025,Inferior (Bajo Whiskers),0.7175374999999998,0.015037499999999815,Tukey 1.5*IQR
+14,Word2Vec Skip-Gram + RL (C=4.0),Word2Vec,w2v_sg_rl_c4,3,0.7418,Superior (Alto Whiskers),0.7398375000000003,0.001962499999999756,Tukey 1.5*IQR
+14,Word2Vec Skip-Gram + RL (C=4.0),Word2Vec,w2v_sg_rl_c4,6,0.7421,Superior (Alto Whiskers),0.7398375000000003,0.002262499999999723,Tukey 1.5*IQR
+16,Word2Vec CBOW + RL (C=4.0),Word2Vec,w2v_cbow_rl_c4,1,0.6859,Inferior (Bajo Whiskers),0.6969750000000001,0.011075000000000168,Tukey 1.5*IQR
+16,Word2Vec CBOW + RL (C=4.0),Word2Vec,w2v_cbow_rl_c4,6,0.728,Superior (Alto Whiskers),0.7257750000000001,0.0022249999999999215,Tukey 1.5*IQR
+17,Word2Vec CBOW + RL (C=1.0),Word2Vec,w2v_cbow_rl_c1,1,0.6802,Inferior (Bajo Whiskers),0.6906499999999999,0.010449999999999848,Tukey 1.5*IQR
+17,Word2Vec CBOW + RL (C=1.0),Word2Vec,w2v_cbow_rl_c1,6,0.7227,Superior (Alto Whiskers),0.7202500000000002,0.002449999999999841,Tukey 1.5*IQR
+18,Word2Vec Skip-Gram + SVM (C=0.5),Word2Vec,w2v_sg_svm_c05,1,0.6856,Inferior (Bajo Whiskers),0.6875499999999999,0.0019499999999998963,Tukey 1.5*IQR
+19,Word2Vec CBOW + SVM (C=0.5),Word2Vec,w2v_cbow_svm_c05,1,0.6592,Inferior (Bajo Whiskers),0.6677124999999999,0.008512499999999923,Tukey 1.5*IQR
+20,TF-IDF + Complement NB,TF-IDF,nb_comp_alpha1_mf_None,9,0.6349,Inferior (Bajo Whiskers),0.6374,0.0024999999999999467,Tukey 1.5*IQR

@@ -1,0 +1,141 @@
+{
+  "generado_utc": "2026-08-28T18:19:03+00:00",
+  "semilla": 42,
+  "pseudoetiquetas": 57181,
+  "desarrollo": 45744,
+  "prueba": 11437,
+  "estratificacion": "por reseña y voto del ensamble",
+  "estandar_oro_usado": false,
+  "representaciones": {
+    "BoW": {
+      "vocabulario": 44451,
+      "segundos": 1.282238750020042
+    },
+    "TF-IDF": {
+      "vocabulario": 44451,
+      "segundos": 1.277331666991813
+    },
+    "CBOW": {
+      "vocabulario": 6364,
+      "segundos": 15.45178083301289,
+      "parametros": {
+        "vector_size": 100,
+        "window": 5,
+        "min_count": 5,
+        "epochs": 15,
+        "workers": 1,
+        "seed": 42
+      }
+    },
+    "Skip-gram": {
+      "vocabulario": 6364,
+      "segundos": 50.209275417000754,
+      "parametros": {
+        "vector_size": 100,
+        "window": 5,
+        "min_count": 5,
+        "epochs": 15,
+        "workers": 1,
+        "seed": 42
+      }
+    }
+  },
+  "diagnostico": [
+    {
+      "clasificador": "Naive Bayes",
+      "representacion": "BoW",
+      "segundos": 0.4363971249840688,
+      "advertencia_convergencia": false
+    },
+    {
+      "clasificador": "Naive Bayes",
+      "representacion": "TF-IDF",
+      "segundos": 0.43231016700156033,
+      "advertencia_convergencia": false
+    },
+    {
+      "clasificador": "Naive Bayes",
+      "representacion": "CBOW",
+      "segundos": 0.4521212910185568,
+      "advertencia_convergencia": false
+    },
+    {
+      "clasificador": "Naive Bayes",
+      "representacion": "Skip-gram",
+      "segundos": 0.44976716602104716,
+      "advertencia_convergencia": false
+    },
+    {
+      "clasificador": "SVM lineal",
+      "representacion": "BoW",
+      "segundos": 60.68916450001416,
+      "advertencia_convergencia": false
+    },
+    {
+      "clasificador": "SVM lineal",
+      "representacion": "TF-IDF",
+      "segundos": 1.8175622090057004,
+      "advertencia_convergencia": false
+    },
+    {
+      "clasificador": "SVM lineal",
+      "representacion": "CBOW",
+      "segundos": 2.5588399579864927,
+      "advertencia_convergencia": false
+    },
+    {
+      "clasificador": "SVM lineal",
+      "representacion": "Skip-gram",
+      "segundos": 1.857735458004754,
+      "advertencia_convergencia": false
+    },
+    {
+      "clasificador": "Regresión logística",
+      "representacion": "BoW",
+      "segundos": 5.578532583982451,
+      "advertencia_convergencia": false
+    },
+    {
+      "clasificador": "Regresión logística",
+      "representacion": "TF-IDF",
+      "segundos": 1.6925428330141585,
+      "advertencia_convergencia": false
+    },
+    {
+      "clasificador": "Regresión logística",
+      "representacion": "CBOW",
+      "segundos": 0.8966492500039749,
+      "advertencia_convergencia": false
+    },
+    {
+      "clasificador": "Regresión logística",
+      "representacion": "Skip-gram",
+      "segundos": 0.7507315830152947,
+      "advertencia_convergencia": false
+    },
+    {
+      "clasificador": "MLP",
+      "representacion": "BoW",
+      "segundos": 31.58696908300044,
+      "advertencia_convergencia": false
+    },
+    {
+      "clasificador": "MLP",
+      "representacion": "TF-IDF",
+      "segundos": 27.776212208991637,
+      "advertencia_convergencia": false
+    },
+    {
+      "clasificador": "MLP",
+      "representacion": "CBOW",
+      "segundos": 1.9194642500078771,
+      "advertencia_convergencia": false
+    },
+    {
+      "clasificador": "MLP",
+      "representacion": "Skip-gram",
+      "segundos": 1.3541216670128051,
+      "advertencia_convergencia": false
+    }
+  ]
+}

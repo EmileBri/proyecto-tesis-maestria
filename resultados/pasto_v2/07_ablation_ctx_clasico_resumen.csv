@@ -1,0 +1,3 @@
+﻿regimen,modelo,slug,n_train_fold,train_f1_macro,val_f1_macro,val_f1_std,test_f1_macro,oro927_ctx_f1_medio,oro927_ctx_f1_ens10,oro927_ctx_acc_ens10,oro927_ctx_kappa_ens10,oro492_ctx_f1_ens10,oro927_sin_ctx_f1_ens10,oro927_sin_ctx_acc_ens10,oro492_sin_ctx_f1_ens10
+v2a_ctx,"TF-IDF LinearSVC (10k, C=0.1)",v2a_ctx_svc,37931,82.06,74.39,1.24,74.6,58.65,58.27,62.57,0.3915,60.68,59.72,62.57,64.1
+v2b_ctx,"TF-IDF LinearSVC (10k, C=0.1)",v2b_ctx_svc,8656,84.05,68.55,0.63,68.72,56.55,58.05,59.12,0.371,62.92,58.08,58.58,62.95

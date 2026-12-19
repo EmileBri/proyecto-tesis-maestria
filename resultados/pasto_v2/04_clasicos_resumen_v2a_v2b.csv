@@ -1,0 +1,7 @@
+﻿regimen,modelo,slug,n_train_fold,train_f1_macro,val_f1_macro,val_f1_std,test_f1_macro,oro492_f1_medio,oro492_f1_ensamble10,oro927_f1_medio,oro927_f1_ensamble10,oro927_acc_ensamble10,oro927_kappa_ensamble10,ood3_f1_ensamble10,brecha_train_val
+v2a_desbalanceada,"TF-IDF LinearSVC (10k, C=0.1)",v2a_desbalanceada_svc,37931,85.97,76.67,0.91,76.54,65.35,64.94,62.12,61.75,65.05,0.4403,67.45,9.3
+v2a_desbalanceada,"TF-IDF RL (25k, C=0.5)",v2a_desbalanceada_rl,37931,84.2,75.5,0.59,75.35,65.44,64.82,61.87,61.49,63.11,0.4241,68.33,8.7
+v2a_desbalanceada,"TF-IDF ComplementNB (10k, a=0.5)",v2a_desbalanceada_cnb,37931,73.03,68.84,1.14,69.09,55.07,55.45,54.37,54.81,62.57,0.3742,59.67,4.19
+v2b_balanceada,"TF-IDF LinearSVC (10k, C=0.1)",v2b_balanceada_svc,8656,89.25,71.88,0.7,71.75,65.29,66.43,61.04,61.96,62.68,0.4247,65.32,17.37
+v2b_balanceada,"TF-IDF RL (25k, C=0.5)",v2b_balanceada_rl,8656,88.56,71.32,0.77,71.0,65.19,65.71,60.71,60.92,61.7,0.4104,65.0,17.24
+v2b_balanceada,"TF-IDF ComplementNB (10k, a=0.5)",v2b_balanceada_cnb,8656,87.38,71.68,0.73,71.61,63.33,63.46,59.77,60.1,61.27,0.3991,65.83,15.7

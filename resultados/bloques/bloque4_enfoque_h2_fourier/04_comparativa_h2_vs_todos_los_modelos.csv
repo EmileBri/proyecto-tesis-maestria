@@ -1,0 +1,9 @@
+modelo,descripcion_arquitectura,parametros_millones,complejidad_secuencia,train_f1_macro,val_10fold_f1_macro,test_11437_f1_macro,oro492_f1_macro,oro927_f1_macro,brecha_train_test
+all-MiniLM-L12-v2 (tf_cand_07),Transformer Líder (12 Capas),33.4,O(L^2 * D),97.09,87.0,86.92,71.99,67.96,10.16
+distilbert-base-uncased (tf_cand_07),"Transformer Grande (6 Capas, 768D)",66.4,O(L^2 * D),98.32,86.09,85.85,72.2,67.67,12.47
+H2: Fourier FNet 1D (Mezcla FFT 1D),Híbrido Espectral Central (Tesis),22.7,O(L log L + FFN),95.48,85.79,85.53,71.76,68.03,9.95
+H3: GFNet Aprendible 2D (Filtro FFT 2D),Híbrido Espectral 2D Aprendible,22.8,O(L D log(LD)),95.82,85.91,85.82,70.45,67.18,10.0
+all-MiniLM-L6-v2 (Defecto),Backbone Original sin FFT,22.7,O(L^2 * D),95.01,85.6,85.83,71.27,67.31,9.19
+H1: Fusión SVD-64 (MiniLM-L6 + SVD),Híbrido Clásico-Denso,22.9,O(SVD + MLP),95.54,85.38,85.68,70.61,66.82,9.87
+"TF-IDF + RL (v4.0 Canónico, C=4.0, balanced)",Línea Base Clásica v4.0,0.12,O(N * V),95.73,79.39,79.48,66.7,63.33,16.24
+Word2Vec Skip-Gram + RL (C=4.0),Embeddings Estáticos 300D,15.0,O(N * 300),73.6,72.86,73.14,59.03,57.45,0.46

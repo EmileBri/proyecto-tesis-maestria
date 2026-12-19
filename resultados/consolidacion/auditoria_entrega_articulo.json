@@ -1,0 +1,26 @@
+{
+  "generado_utc": "2026-09-02T16:52:03+00:00",
+  "estado": "correcto",
+  "protocolo": {
+    "desarrollo": 45744,
+    "prueba_pseudoetiquetada": 11437,
+    "folds": 10,
+    "modelos_clasicos": 4,
+    "lstm": true,
+    "gold_solo_prueba": true
+  },
+  "demo": {
+    "version": "4.0",
+    "pruebas": "correctas",
+    "guias_pdf": 2
+  },
+  "notebooks_validos": 11,
+  "pdf": {
+    "bytes": 700348,
+    "sha256": "3f027a84666bb7f15eaaa393cc811217660fa6032d82490ccb414fa0a6a03a1e"
+  },
+  "zip": {
+    "bytes": 1254477,
+    "sha256": "cb895712b8b3d2f64d8589b9f11e4b2307f92102187004dec0ee6619e8c94587"
+  }
+}

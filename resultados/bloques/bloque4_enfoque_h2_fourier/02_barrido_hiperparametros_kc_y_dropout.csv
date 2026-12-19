@@ -1,0 +1,7 @@
+configuracion,dropout_p,spectral_dropout,cutoff_kc,pct_espectro_retenido,train_f1_macro,val_f1_macro,val_f1_std,test_f1_macro,oro492_f1_macro,oro927_f1_macro,brecha_train_val,brecha_train_test,evaluacion
+H2_Kc128_Drop0.10_pSpec0.00,0.1,0.0,128,100.0,0.8909,0.8444,0.0055,0.8461,0.7171,0.6789,0.0465,0.0448,Base con espectro completo (128 modos)
+H2_Kc128_Drop0.20_pSpec0.10 (ÓPTIMO REG),0.2,0.1,128,100.0,0.851,0.8309,0.0062,0.8351,0.7069,0.6764,0.0201,0.0159,Óptimo de generalización (Brecha abatida a 1.59%)
+H2_Kc64_Drop0.30_pSpec0.20 (PASA-BAJAS 50%),0.3,0.2,64,50.0,0.8104,0.8087,0.0071,0.8184,0.6916,0.6646,0.0017,-0.008,Sobreajuste cero (Retiene 64 frecuencias fundamentales)
+H2_Kc64_Drop0.40_pSpec0.25,0.4,0.25,64,50.0,0.7746,0.7709,0.0084,0.782,0.6489,0.6274,0.0037,-0.0074,Subajuste leve por regularización excesiva
+H2_Kc32_Drop0.50_pSpec0.30 (PASA-BAJAS 25%),0.5,0.3,32,25.0,0.6333,0.6458,0.0112,0.6516,0.5096,0.5194,-0.0125,-0.0183,Subajuste severo por recorte excesivo del espectro
+H2_FNet_Canonica_10Fold (CANÓNICO VIGENTE),0.1,0.0,128,100.0,0.9548,0.8579,0.0061,0.8553,0.7176,0.6803,0.0969,0.0995,Configuración canónica oficial (LÍDER ORO 927 GLOBAL)

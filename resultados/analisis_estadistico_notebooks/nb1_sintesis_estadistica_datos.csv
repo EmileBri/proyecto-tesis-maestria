@@ -1,0 +1,10 @@
+﻿paso,resultado_clave,que_significa
+1. Exclusion 999 a 927,Fisher p = 3.90e-106 (V = 0.985),La perdida no fue al azar: falto texto en ingles en el formulario; sin sesgo en estrellas ni longitud.
+"1. Nulos en 57,181",102 nulos (17 recup. + 85 vacios),"Todos son Neutral; se conserva intacta la division canonica 45,744 / 11,437."
+"2. Longitud (58,108)","Mediana 20 pal. (RIC 34), Shapiro p < 1e-69",No es normal; max_len=128 cubre completas 95.81% de resenas en palabras.
+3. Acuerdo humano (927),"Fleiss k = 0.303, Krip. ord = 0.387",Acuerdo moderado; 80.8% de desacuerdos 2-1 son entre clases vecinas.
+3. Adjudicaciones (62),Chi2 = 55.86 (p = 7.43e-13),Neutral sube a 43.5% y Negativo a 41.9%; Neutral expresa ambiguedad real.
+4. Proxy estrellas,F1-Macro = 59.72% (Neutral 33.42%),19.5% de 5 estrellas no son Positivo y 35.1% de 1-2 estrellas no son Negativo.
+5. Longitud vs clase,KW p = 0.1185 (927) / p = 0.1380 (58k),El largo de la resena no separa el sentimiento; se requieren modelos semanticos.
+6. Ensamble 7B-9B,3/3 = 88.37% (Neutral 55.71%),La entropia del maestro predice desacuerdo humano (p = 7.35e-8) y errores (delta = +0.48).
+7. Particiones 10-CV,"SHA-256 exacto, 0 fuga, Chi2 p = 1.000",Pliegues homogeneos y comparables; Dev y Test son equivalentes en longitud (KS p = 0.56).

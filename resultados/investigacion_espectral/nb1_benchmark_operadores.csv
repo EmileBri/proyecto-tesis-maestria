@@ -1,0 +1,11 @@
+﻿Operador,Params_extra,CPU_b1_ms,CPU_b64_ms_por_lote,GPU_b64_ms_por_lote
+FFT 1D Re (Kc=128),0,0.241,2.484,0.271
+FFT 1D Re (Kc=64),0,0.182,3.074,0.265
+FFT 1D Hann (Kc=64),0,0.179,3.094,0.266
+FFT 1D Gauss (s=32),0,0.182,3.123,0.265
+FFT+IFFT Aprendible,49152,0.321,3.605,0.448
+FFT Gated (Kc=64),384,0.199,3.435,0.312
+DCT-II 1D (Kc=64),0,0.106,2.977,0.162
+Wavelet Haar 1D,0,0.198,3.032,0.253
+FAN Periodica,110784,0.305,4.877,0.36
+Pasa-altas Ideal,0,0.156,9.479,0.387

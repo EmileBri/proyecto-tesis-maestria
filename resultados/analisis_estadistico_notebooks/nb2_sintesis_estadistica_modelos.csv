@@ -1,0 +1,8 @@
+﻿paso,estadistico_clave,conclusion_para_tesis
+1. Diagnostico 10-CV,Fourier Shapiro p=0.0367; Levene p=0.961; ranking sin F1 rho=1.000,Se priorizan pruebas no parametricas y se conservan los 10 pliegues completos.
+2. Friedman + Nemenyi,"Sweet Spot Chi2=44.17 (W=0.883, CD=2.38); Bloque 20 Chi2=183.45",Jerarquia muy estable; redes neuronales y espectrales superan claramente a TF-IDF.
+3. Pareadas 10-CV,"Fourier vs LinearSVC +5.05 pp (p_NB=2.05e-7, delta=+1.00)",Fourier 1D gana los 10 pliegues a TF-IDF y empata en ROPE con MiniLM-L6 (+0.39 pp).
+4. Tukey HSD (0.05),"Bloques HSD=0.74 pp: a={L12, Distil}, b={Fourier, L6}, c={TF-IDF}",Confirma 3 estratos en 10-CV; en Fase B espectral los 4 finalistas empatan en Oro 927 (p=0.141).
+5. Oro humano (927),"7B-9B 69.70%, MiniLM 68.78%, Fourier 68.18%, SVC 64.21%, Est. 59.72%","McNemar confirma empate entre Fourier 1D, MiniLM-L12 (p=0.41) y maestro 7B-9B (p=0.94)."
+5. Selectiva (927),"Fourier 1D: 69.5% -> 74.0% (80% cob.) y 77.7% (70% cob., AUC=0.7005)",Derivar el 20% a 30% mas dudoso eleva fuerte la exactitud operativa en humanos.
+"6. OOD (n=4,000)",JSD 0.046 -> 0.170; SVC -13.7 pp vs Fourier -10.5 pp por 0.10 JSD,Fourier 1D resiste mejor el vocabulario nuevo y amplia ventaja hasta +10.29 pp sobre SVC.

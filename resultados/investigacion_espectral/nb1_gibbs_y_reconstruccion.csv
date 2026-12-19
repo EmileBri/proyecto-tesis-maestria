@@ -1,0 +1,6 @@
+﻿Filtro,MSE_zona_real,MSE_fuga_PAD_Gibbs,Amplitud_max_Gibbs_PAD
+FFT Corte duro (k<32),2.8523,0.05685,1.0947
+FFT Ventana Hann (k<32),4.5978,0.10305,2.045
+FFT Ventana Gaussiana (s=16),4.9787,0.11505,2.0519
+DCT-II Pasa-bajas (Kc=64),3.0911,0.03316,0.7638
+Wavelet Haar (sin d1),3.8557,0.0,0.0

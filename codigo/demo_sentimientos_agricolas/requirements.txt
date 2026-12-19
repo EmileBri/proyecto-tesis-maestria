@@ -1,0 +1,9 @@
+gradio>=5.0.0
+joblib>=1.4.0
+numpy>=1.26.0
+pandas>=2.2.0
+scikit-learn>=1.5.0
+
+# Opcionales para habilitar checkpoints neuronales (.pt) de Fourier 1D y MiniLM-L12:
+# torch>=2.2.0
+# transformers>=4.44.0

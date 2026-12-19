@@ -1,0 +1,2 @@
+﻿Modelo,n,Exactitud,Precisión macro,Recall macro,F1 macro,Kappa
+Skip-gram + regresión logística,927,0.5458468176914779,0.5690960643708011,0.5989677578522584,0.5467572882543666,0.3215166766631027

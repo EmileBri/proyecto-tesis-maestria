@@ -1,0 +1,374 @@
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+
+\graphicspath{{figuras/}}
+\raggedbottom
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+\title[Sentimiento en reseñas agrícolas mediante Fourier]{Clasificación de opiniones sobre insumos agrícolas mediante modelos de lenguaje abiertos y transformaciones en el dominio espectral de Fourier}
+
+\author[1]{\fnm{Hugo E.} \sur{Vargas-Briones}}\email{a2253018006@alumnos.uat.edu.mx}
+\author[1]{\fnm{Jose L.} \sur{Martinez-Rodriguez}}\email{lazaro.martinez@uat.edu.mx}
+\author[1]{\fnm{Melesio} \sur{Crespo-Sanchez}}\email{melesio.crespo@cinvestav.mx}
+\author[1]{\fnm{Ana B.} \sur{Rios-Alvarado}}\email{arios@docentes.uat.edu.mx}
+\author[1]{\fnm{Tania Y.} \sur{Guerrero-Melendez}}\email{tyguerre@docentes.uat.edu.mx}
+
+\affil[1]{\orgdiv{Facultad de Ingeniería y Ciencias},
+  \orgname{Universidad Autónoma de Tamaulipas},
+  \orgaddress{\city{Ciudad Victoria}, \state{Tamaulipas}, \country{México}}}
+
+\abstract{%
+Las calificaciones por estrellas en comercio electrónico mezclan fallas logísticas con el desempeño agronómico real de los insumos. Este trabajo presenta una metodología reproducible para clasificar opiniones agrícolas en Positivo, Neutral y Negativo, combinando pseudoetiquetado por consenso de modelos abiertos con mezcla espectral de Fourier. De 58,108 reseñas sobre semillas de césped se consolidó un estándar de oro externo de 927 casos mediante triple anotación humana y arbitraje ciego. Un ensamble abierto de 7B--9B (Qwen2.5-7B, Llama-3.1-8B y Gemma-2-9B) generó 57,181 pseudoetiquetas con 69.70\% de F1 macro frente a humanos (73.63\% en 492 balanceados). La arquitectura propuesta, Fourier FNet 1D, acopla la Transformada Rápida de Fourier 1D con Parte Real y filtro pasa-bajas ($K_c=64$) sobre MiniLM-L6. Bajo regularización óptima en 10 pliegues ($K_c=64, p=0.15$), alcanzó 68.18\% en Oro 927 (71.86\% en Oro 492; brecha +4.41 pp), igualando a MiniLM-L12 (68.28\%; McNemar $p=0.4119$, acuerdo 88.24\%) con 53.9\% menos latencia en CPU (6.85 ms frente a 14.85 ms; 2.2$\times$). Además, logra 85.98\% de sensibilidad en fallas negativas, 82.12\% de exactitud en consenso humano unánime y 79.15\% de F1 macro fuera de dominio en 3,000 reseñas de fertilizantes, sustratos y plaguicidas (+8.38 pp sobre TF--IDF + LinearSVC, $p < 10^{-22}$).}
+
+\keywords{Minería de opiniones, procesamiento de lenguaje natural, modelos de lenguaje abiertos, transformada de Fourier, FNet, estándar de oro, insumos agrícolas}
+
+\maketitle
+
+\section{Introducción}\label{sec:introduccion}
+
+Una opinión sobre semillas de cultivo describe si el lote germinó adecuadamente, si contenía malezas o si el desempeño en campo coincidió con lo esperado. Interpretar este texto plantea retos específicos: la respuesta agronómica depende del tipo de suelo, la humedad, el riego y el intervalo transcurrido desde la siembra. Además, las calificaciones de una a cinco estrellas mezclan factores ajenos al insumo, pues un comprador suele asignar una estrella a un producto de buena germinación cuya bolsa llegó rota, o cinco estrellas a un paquete recibido con rapidez que semanas después no germinó.
+
+El análisis de sentimientos en comercio electrónico permite sintetizar experiencias de usuarios a gran escala \cite{pang2008opinion,liu2010sentiment}. Sin embargo, en el dominio agropecuario escasean colecciones anotadas manualmente para entrenar modelos supervisados. Etiquetar de forma humana decenas de miles de reseñas resulta costoso en tiempo y especialistas, mientras que depender de modelos propietarios vía API introduce costos recurrentes y limita la reproducibilidad científica.
+
+Este estudio parte del repositorio Amazon Reviews 2023 \cite{hou2024bridging}. Dentro de la categoría \textit{Patio, Lawn and Garden} (16,456,980 reseñas; 2,628,849 tras el cruce con metadatos), el filtrado temático hacia insumos agrícolas delimitó 2,420,020 opiniones en cuatro familias: fertilizantes y nutrientes vegetales (261,005), control de plagas y malezas (1,148,637), tierras y sustratos (118,914) y semillas de cultivo (891,464). Para establecer un banco experimental controlado con criterios homogéneos de efectividad agronómica, se aisló la subcategoría \textit{Seeds - Grasses} (58,108 reseñas en inglés), reservando las otras tres familias para evaluar transferencia fuera de dominio (OOD).
+
+Para clasificar estas opiniones con alta precisión y bajo costo en CPU convencional, se propone la arquitectura híbrida espectral \textbf{Fourier FNet 1D}. Esta arquitectura añade un bloque de mezcla secuencial basado en la Transformada Rápida de Fourier unidimensional ($O(L \log L)$, sin pesos entrenables en la mezcla) sobre los estados ocultos de MiniLM-L6, reteniendo únicamente la Parte Real y aplicando un filtro pasa-bajas en frecuencia ($K_c=64$) para atenuar ruido léxico de alta frecuencia. La metodología separa estrictamente el desarrollo supervisado (57,181 pseudoetiquetas generadas por un ensamble abierto de 7B a 9B) de la evaluación humana ciega sobre 927 casos consolidados.
+
+\section{Trabajos relacionados}\label{sec:relacionados}
+
+La clasificación de opiniones agrícolas ha dependido tradicionalmente de calificaciones por estrellas o esquemas binarios. Cao et al. acoplaron BERT con una red LSTM a nivel de oración y pérdida focal para clasificar productos agrícolas en chino \cite{cao2022agriculturalbert}. Liu et al. propusieron AgriMFLN, combinando redes convolucionales y LSTM en reseñas agrícolas binarias \cite{liu2023agrimfln}. Aunque ambos demuestran la ventaja de las representaciones contextuales frente a bolsas de palabras, restringen la tarea a polaridad binaria y asumen las estrellas como verdad terreno.
+
+En comercio electrónico general, Hashmi y Yayilgan analizaron clasificadores híbridos con título del producto y representaciones TF--IDF, Word2Vec y FastText \cite{hashmi2025hybrid}, pero manteniendo la supervisión por estrellas. Respecto al uso de modelos de lenguaje como anotadores, Bhat y Varma documentaron que su confiabilidad depende del dominio y la complejidad textual \cite{bhat2023llmannotators}, mientras Zhang et al. mostraron caídas de rendimiento ante matices técnicos y expresiones ambiguas \cite{zhang2024realitycheck}. Esto hace indispensable auditar cualquier ensamble anotador frente a un estándar de oro humano independiente antes de entrenar modelos destilados.
+
+En eficiencia arquitectónica, Lee-Thorp et al. introdujeron FNet \cite{lee2022fnet}, reemplazando la auto-atención por la Transformada Discreta de Fourier 2D y reteniendo entre 92\% y 97\% de la precisión de BERT en GLUE con aceleración sustancial. Sin embargo, el efecto de seleccionar componentes espectrales específicas (Parte Real frente a Magnitud) y de introducir truncamiento pasa-bajas ($K_c$) bajo supervisión ruidosa de comercio electrónico agrícola no había sido analizado de forma sistemática.
+
+\section{Metodología}\label{sec:metodologia}
+
+El diseño metodológico desacopla el entrenamiento supervisado sobre pseudoetiquetas de la validación humana externa. La Figura~\ref{fig:metodologia} resume las ocho etapas secuenciales: recolección, preparación, construcción del estándar de oro, evaluación de modelos de lenguaje, pseudoetiquetado masivo, desarrollo y regularización de modelos en 10 pliegues, evaluación externa ciega y despliegue en aplicación interactiva.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{metodologia.png}
+  \caption{Flujo metodológico en ocho etapas. El estándar de oro (etapa 3) audita al ensamble de modelos de lenguaje (etapa 4) y permanece completamente aislado del entrenamiento supervisado (etapa 6), actuando únicamente como prueba externa ciega (etapa 7).}
+  \label{fig:metodologia}
+\end{figure}
+
+\subsection{Delimitación del corpus y control de integridad}\label{ssec:corpus}
+
+A partir de los 16,456,980 registros de \textit{Patio, Lawn and Garden} \cite{hou2024bridging}, el corpus experimental se delimitó a las 58,108 reseñas de \textit{Seeds - Grasses}. La Tabla~\ref{tab:dimensiones} resume cada nivel de filtrado y la función de cada partición.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\captionof{table}{Estructura y dimensiones de los conjuntos de datos experimentales.}\label{tab:dimensiones}
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}Y r Y@{}}
+\toprule
+Nivel de datos & Registros & Función metodológica \\
+\midrule
+Fuente bruta Amazon & 16,456,980 & Categoría \textit{Patio, Lawn and Garden} \\
+Cruce de metadatos agrícolas & 2,628,849 & Base estructurada con categoría, texto y calificación \\
+Filtro de insumos agrícolas & 2,420,020 & Cuatro familias: fertilizantes, plaguicidas, tierras, semillas \\
+Corpus experimental base & 58,108 & Subcategoría controlada \textit{Seeds - Grasses} \\
+Muestra humana inicial & 999 & Casos enviados a formularios de triple anotación \\
+Estándar de oro oficial & 927 & Prueba externa ciega tras control de texto y arbitraje \\
+Muestra balanceada oficial & 492 & Subconjunto equitativo (164 por clase, semilla 42) \\
+Desarrollo IA (80\%) & 45,744 & Validación cruzada estratificada de 10 pliegues \\
+Prueba interna IA (20\%) & 11,437 & Evaluación interna sobre pseudoetiquetas sin ajuste \\
+Evaluación OOD (4 familias) & 4,000 & 1,000 reseñas por familia agrícola (semilla 42) \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+\addvspace{6pt}
+
+Durante la depuración del archivo de pseudoetiquetas de 57,181 casos (excluyendo el oro de 927), se detectaron 102 registros con texto nulo en la salida tabular; 17 se recuperaron por identificador \texttt{idx} desde la fuente JSON local y 85 permanecieron como cadena vacía para preservar intacta la partición canónica de 45,744 / 11,437 registros.
+
+\subsection{Consolidación del estándar de oro humano}\label{ssec:gold}
+
+Se muestrearon 999 reseñas independientes para triple anotación ciega en tres clases (Positivo, Neutral, Negativo). Los formularios mostraron el texto en inglés y su traducción al español para facilitar la lectura de los revisores, mientras que todos los modelos computacionales evaluaron exclusivamente el texto original en inglés; esta diferencia de condición se declara de manera explícita.
+
+En las 998 reseñas con tres votos humanos completos, el acuerdo observado entre revisores fue de 0.5885 y el índice kappa de Fleiss alcanzó 0.3003 \cite{fleiss1971measuring}: 416 consensos unánimes (3--0), 514 mayorías simples (2--1) y 68 empates tripartitos (1--1--1). Un arbitraje independiente, ciego a las estrellas y a las predicciones de los modelos, resolvió únicamente los empates sin alterar ninguna mayoría. Tras excluir casos sin texto utilizable en inglés (exclusión no aleatoria documentada como limitación, conservando las 999 filas para trazabilidad), el estándar de oro oficial quedó en 927 casos (521 Positivos, 242 Neutrales y 164 Negativos, incluyendo 62 adjudicaciones y cero empates pendientes), como detalla la Tabla~\ref{tab:distribucion}. Balanceando con el mínimo por clase (164) y semilla 42 se obtuvo la muestra balanceada de 492 casos.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\captionof{table}{Distribución de clases en el estándar de oro oficial y muestra balanceada.}\label{tab:distribucion}
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Clase consolidada & Base oficial (927) & Muestra balanceada (492) & Casos adjudicados \\
+\midrule
+Positivo & 521 & 164 & 9 \\
+Neutral  & 242 & 164 & 27 \\
+Negativo & 164 & 164 & 26 \\
+\midrule
+Total    & 927 & 492 & 62 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+\addvspace{6pt}
+
+Los 927 casos humanos nunca intervinieron en entrenamiento, validación cruzada, selección de hiperparámetros ni calibración de probabilidades.
+
+\subsection{Pseudoetiquetado mediante ensamble maestro abierto}\label{ssec:ensamble}
+
+En una etapa exploratoria inicial se evaluó un ensamble ligero de 1.5B a 4B (Qwen2.5-1.5B \cite{qwen2024report}, Gemma-2-2B \cite{gemma2024report} y Phi-4-mini \cite{microsoft2025phi4}), el cual obtuvo 62.34\% de F1 macro en Oro 927 (con Qwen2.5-1.5B en 44.30\% por colapso en opiniones neutrales y técnicas). Para elevar la fidelidad de supervisión sin depender de APIs cerradas, se adoptó el ensamble maestro de tres modelos abiertos de 7B a 9B parámetros: Qwen2.5-7B-Instruct \cite{qwen2024report}, Llama-3.1-8B-Instruct \cite{llama2024report} y Gemma-2-9B-It \cite{gemma2024report}, combinados por mayoría simple (2 de 3; empates tripartitos asignados a Neutral).
+
+Sobre las 57,181 reseñas externas al estándar de oro, el ensamble alcanzó 88.37\% de unanimidad 3/3 (50,528 casos), 11.45\% de mayoría 2/3 (6,546) y 0.19\% de empates (107). Por clase, la unanimidad 3/3 fue de 93.57\% en Negativo (22,973) y 91.80\% en Positivo (27,635), frente a solo 55.71\% en Neutral (6,573), confirmando que la clase Neutral representa ambigüedad agronómica intrínseca y no una categoría residual. Las 57,181 pseudoetiquetas se dividieron de forma estratificada en 45,744 casos de desarrollo (80\%) y 11,437 de prueba interna (20\%) con semilla 42; los 10 pliegues de desarrollo están certificados mediante el hash SHA-256 canónico \nolinkurl{10c5d200b90cfd6075cb0654de0e5019279877fbb9cad31675c6606a0f429fdf}. La validación cruzada y la prueba interna miden estrictamente reproducción de pseudoetiquetas, nunca acuerdo humano.
+
+\subsection{Arquitectura propuesta: Fourier FNet 1D con filtro pasa-bajas}\label{ssec:fourier}
+
+La arquitectura \textbf{Fourier FNet 1D} reduce el costo cuadrático de añadir más capas de auto-atención ($O(L^2 D)$ por capa para longitud $L=128$ y dimensión oculta $D=384$) reemplazando la mezcla profunda adicional por un operador matemático determinista en el dominio de la frecuencia. Partiendo de los estados ocultos $\mathbf{H} \in \mathbb{R}^{B \times L \times D}$ producidos por un codificador compacto de seis capas (MiniLM-L6 \cite{wang2020minilm}), se aplica la Transformada Rápida de Fourier unidimensional sobre el eje secuencial (enmascarando tokens de relleno):
+\begin{equation}
+  \hat{\mathbf{H}}_{k, d} = \sum_{n=0}^{L-1} \mathbf{H}_{n, d} \left( \cos\frac{2\pi k n}{L} - i \sin\frac{2\pi k n}{L} \right).
+\end{equation}
+
+A diferencia del FNet bidimensional original \cite{lee2022fnet}, Fourier FNet 1D extrae exclusivamente la Parte Real $\text{Re}\{\hat{\mathbf{H}}\}$ en el eje temporal (preservando información de signo y fase posicional con cero parámetros entrenables en la transformación) e incorpora un corte espectral pasa-bajas $K_c \in \{128, 96, 64\}$:
+\begin{equation}
+  \tilde{\mathbf{H}}_{k, d} =
+  \begin{cases}
+    \text{Re}\{\hat{\mathbf{H}}_{k, d}\}, & \text{si } k < K_c, \\
+    0, & \text{si } k \ge K_c.
+  \end{cases}
+\end{equation}
+
+Como ilustra la Figura~\ref{fig:filtro_fourier}, conservar únicamente el 50\% inferior del espectro ($K_c=64$) atenúa fluctuaciones léxicas puntuales de alta frecuencia mientras mantiene la envolvente semántica global de la reseña. La salida filtrada pasa por conexión residual y normalización $\mathbf{Z} = \text{LayerNorm}(\mathbf{H} + \tilde{\mathbf{H}})$, un bloque \textit{feed-forward} con activación GELU y \textit{dropout} regularizado ($p=0.15$ en el régimen óptimo), promedio enmascarado (\textit{masked mean pooling}) y un clasificador lineal de tres clases.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{filtro_espectral_fourier.png}
+  \caption{Principio del filtro pasa-bajas espectral en Fourier FNet 1D ($K_c=64$). El truncamiento del 50\% superior de frecuencias suprime ruido léxico sin añadir parámetros entrenables y eleva el F1 macro en Oro Oficial 927 a 68.18\%.}
+  \label{fig:filtro_fourier}
+\end{figure}
+
+\section{Resultados y discusión}\label{sec:resultados}
+
+\subsection{Infraestructura de cómputo y protocolo experimental}\label{ssec:computo}
+
+El entrenamiento de los 10 pliegues estratificados y los barridos sistemáticos de regularización se ejecutaron en Google Colab Pro sobre una GPU NVIDIA A100-SXM4 de 80 GB VRAM HBM2e y 167.05 GB de RAM, con lotes de hasta 512 ejemplos y precisión mixta BF16. Para las métricas de despliegue realista en equipos convencionales, la latencia de inferencia unitaria se midió sobre CPU estándar sin aceleración GPU, y el flujo local de auditoría e inferencia por lotes se ejecutó en macOS (Apple Silicon, entorno Python 3.11).
+
+\subsection{Desempeño del ensamble maestro frente al estándar de oro}\label{ssec:eval_llms}
+
+La Tabla~\ref{tab:llms_resultados} compara los anotadores automáticos individuales y por ensamble frente a las 927 reseñas humanas oficiales y la muestra balanceada de 492 casos \cite{cohen1960coefficient}.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\captionof{table}{Desempeño de modelos de lenguaje anotadores y proxy por estrellas frente al estándar de oro humano (F1 macro y $\kappa$ de Cohen).}\label{tab:llms_resultados}
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}Y l rrr@{}}
+\toprule
+Anotador / Referencia & Parámetros & Oro 927 (F1) & Oro 492 (F1) & Kappa (927) \\
+\midrule
+Proxy por estrellas (1--2 / 3 / 4--5) & --- & 59.72\% & 58.42\% & 0.4193 \\
+Qwen2.5-1.5B (Etapa inicial descartada) & 1.5B & 44.30\% & 50.31\% & 0.2479 \\
+Ensamble inicial (1.5B--4B) & $\sim$8B & 62.34\% & 68.93\% & 0.4453 \\
+Ensamble Mayor (27B--32B) & $\sim$59.7B & 64.69\% & 70.93\% & 0.4407 \\
+Qwen2.5-7B-Instruct (Individual) & 7.6B & 67.17\% & 72.55\% & 0.5023 \\
+Llama-3.1-8B-Instruct (Individual) & 8.0B & 67.48\% & 70.45\% & 0.4844 \\
+Gemma-2-9B-It (Individual) & 9.2B & 69.45\% & 72.50\% & 0.5227 \\
+\textbf{Ensamble Maestro (7B--9B)} & \textbf{$\sim$24.8B} & \textbf{69.70\%} & \textbf{73.63\%} & \textbf{0.5252} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+\addvspace{6pt}
+
+El Ensamble Maestro 7B--9B superó a cada modelo individual, ganó +7.36 puntos porcentuales respecto al ensamble inicial de 1.5B--4B y superó en +9.98 puntos porcentuales al proxy ingenuo por estrellas (alcanzando $\kappa = 0.6006$ en Oro 492). Asimismo, superó a modelos de 27B--32B, que tendieron a penalizar quejas logísticas menores como polaridad negativa.
+
+\subsection{Control sistemático del sobreajuste (\textit{Sweet Spot})}\label{ssec:sobreajuste}
+
+En el entrenamiento sin regularización fuerte se observaron brechas amplias entre entrenamiento y prueba interna (+16.24 pp en TF--IDF + RL v4.0 con $C=4.0$, +10.16 pp en MiniLM-L12 y +9.95 pp en Fourier FNet 1D). Para localizar el punto de equilibrio (\textit{Sweet Spot}) que minimizara el sobreajuste sin degradar la generalización externa, se ejecutó un barrido bidimensional de vocabulario y regularización L2 en modelos lineales (TF--IDF) y un barrido aislado de \textit{dropout} ($p \in [0.05, 0.40]$) junto con el corte espectral ($K_c \in \{128, 96, 64\}$) en redes neuronales sobre los 10 pliegues canónicos.
+
+Como muestra la Figura~\ref{fig:sweetspot_dropout}, aumentar $p$ reduce monótonamente la brecha Train--Test hasta cruzar la zona de equilibrio ($\le 5$ pp) antes de inducir subajuste por encima de $p=0.30$. En Fourier FNet 1D con corte pasa-bajas $K_c=64$, el óptimo se situó en $p=0.15$, reduciendo la brecha de +9.95 pp a +4.41 pp y elevando simultáneamente el F1 en Oro 927 a 68.18\%. En modelos clásicos, restringir el vocabulario a 10,000 términos con LinearSVC ($C=0.1$) abatió la brecha de +16.24 pp a +6.96 pp (63.60\% en Oro 927).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{sweetspot_dropout.png}
+  \caption{Barrido de regularización (\textit{Sweet Spot}) en 10 pliegues. A) Evolución del F1 macro en Oro Oficial 927 frente a la tasa de \textit{dropout} ($p$). B) Descenso de la brecha Train--Test hacia la zona de equilibrio ($\le 5$ pp). Las estrellas marcan los óptimos seleccionados.}
+  \label{fig:sweetspot_dropout}
+\end{figure}
+
+\subsection{Comparativa de cuatro familias, eficiencia en CPU y ablación espectral}\label{ssec:rendimiento_modelos}
+
+La Tabla~\ref{tab:modelos_5particiones} consolida el rendimiento promedio en los 10 pliegues del régimen \textit{Sweet Spot} junto con la línea base densa Word2Vec Skip-Gram y la latencia unitaria medida en CPU.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\captionof{table}{Desempeño promedio en 10 pliegues (F1 macro \%) en el régimen \textit{Sweet Spot}, brecha de generalización y latencia unitaria en CPU.}\label{tab:modelos_5particiones}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}Y l rrrrrr@{}}
+\toprule
+Modelo (Régimen óptimo) & Familia & Val. 10F & Test 11k & Brecha & Oro 492 & Oro 927 & CPU \\
+\midrule
+MiniLM-L12 ($p=0.25$) & Transf. & 85.03\% & 85.16\% & +3.50 pp & \textbf{72.27\%} & \textbf{68.28\%} & 14.85 ms \\
+\textbf{Fourier FNet 1D ($K_c=64, p=0.15$)} & \textbf{Espec.} & \textbf{83.78\%} & \textbf{84.20\%} & \textbf{+4.41 pp} & \textbf{71.86\%} & \textbf{68.18\%} & \textbf{6.85 ms} \\
+Fourier FNet 1D ($K_c=128, p=0.15$) & Espec. & 83.83\% & 84.13\% & +4.31 pp & 71.58\% & 67.90\% & 6.85 ms \\
+MiniLM-L6 ($p=0.20$) & Transf. & 83.39\% & 83.93\% & +3.49 pp & 71.61\% & 67.59\% & 8.42 ms \\
+DistilBERT ($p=0.30$) \cite{sanh2019distilbert} & Transf. & 84.63\% & 84.57\% & +4.93 pp & 70.79\% & 67.02\% & 19.30 ms \\
+TF--IDF + LinearSVC (10k, $C=0.1$) & Clásica & 78.73\% & 78.95\% & +6.96 pp & 66.40\% & 63.60\% & 1.15 ms \\
+TF--IDF + RL (25k, $C=0.5$) & Clásica & 78.11\% & 78.00\% & +7.08 pp & 66.50\% & 62.96\% & 1.25 ms \\
+Word2Vec Skip-Gram + RL ($C=4.0$) \cite{mikolov2013efficient} & Densa & 72.86\% & 73.14\% & +0.46 pp & 59.03\% & 57.45\% & 1.95 ms \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+\addvspace{6pt}
+
+En el estándar de oro externo de 927 reseñas, Fourier FNet 1D ($K_c=64, p=0.15$) alcanza 68.18\% de F1 macro, ubicándose a solo 0.10 puntos porcentuales de MiniLM-L12 (68.28\%), superando a su codificador base sin FFT (MiniLM-L6: 67.59\%, +0.59 pp) y a DistilBERT (67.02\%, +1.16 pp), además de aventajar en +4.58 pp a TF--IDF + LinearSVC (63.60\%) y en +10.73 pp a Word2Vec Skip-Gram (57.45\%). Como evidencia la frontera de Pareto en la Figura~\ref{fig:pareto_cpu}, Fourier FNet 1D logra este empate técnico operando a 6.85 ms/reseña en CPU (146 reseñas/s), es decir, \textbf{2.2$\times$ más rápido que MiniLM-L12} (14.85 ms; reducción de 53.9\% en latencia) y \textbf{2.8$\times$ más rápido que DistilBERT} (19.30 ms).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{pareto_latencia_cpu.png}
+  \caption{Frontera de eficiencia (Pareto) entre acuerdo humano en Oro Oficial 927 y latencia unitaria en CPU (escala logarítmica). Fourier FNet 1D ($K_c=64$) domina la relación precisión--velocidad entre arquitecturas neuronales.}
+  \label{fig:pareto_cpu}
+\end{figure}
+
+La Tabla~\ref{tab:ablacion_fourier} resume la ablación de operadores de la Transformada de Fourier en la arquitectura base ($K_c=128$). Extraer la Parte Real ($\text{Re}\{\text{FFT}\}$) superó a la Magnitud modular ($|\text{FFT}|$) en +0.79 pp en Oro 927 (68.03\% frente a 67.24\%) y a la concatenación $[\text{Re}; \text{Im}]$ (67.58\%) sin añadir 295,680 parámetros en la proyección lineal. El operador módulo destruye el signo de fase posicional, crítico para enlazar negaciones con adjetivos agronómicos (\textit{``not germinating''} frente a \textit{``germinating''}). A su vez, el filtro pasa-bajas $K_c=64$ con $p=0.15$ elevó el desempeño externo desde 67.90\% ($K_c=128$) hasta 68.18\%, mientras recortes extremos ($K_c=32$) indujeron subajuste severo (51.94\% en Oro 927).
+
+\begin{center}
+\begin{minipage}{0.95\linewidth}
+\captionof{table}{Ablación de operadores espectrales de la Transformada de Fourier ($K_c=128$).}\label{tab:ablacion_fourier}
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}Y c rrrr@{}}
+\toprule
+Componente espectral & Dimensión & Val. 10F & Test 11,437 & Oro 492 & Oro 927 \\
+\midrule
+\textbf{Parte Real: $\text{Re}\{\text{FFT}(\mathbf{H})\}$} & \textbf{384} & \textbf{85.79\%} & \textbf{85.53\%} & \textbf{71.76\%} & \textbf{68.03\%} \\
+Concatenación $[\text{Re}; \text{Im}]$ & 768 & 85.45\% & 85.21\% & 71.10\% & 67.58\% \\
+Magnitud modular: $|\text{FFT}(\mathbf{H})|$ & 384 & 85.12\% & 84.90\% & 70.85\% & 67.24\% \\
+Parte Imaginaria: $\text{Im}\{\text{FFT}(\mathbf{H})\}$ & 384 & 83.90\% & 83.85\% & 68.90\% & 65.80\% \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+\addvspace{6pt}
+
+En la validación estadística global sobre las 20 configuraciones evaluadas en los 10 pliegues canónicos, la prueba no paramétrica de Friedman \cite{demsar2006statistical} confirmó diferencias altamente significativas ($\chi^2_F = 183.45$, $gl = 19$, $p = 6.46 \times 10^{-29}$; Iman-Davenport $F_F = 252.12$, $p = 2.31 \times 10^{-114}$; concordancia de Kendall $W = 0.9655$). El análisis post-hoc de Nemenyi ($CD = 9.38$, $\alpha = 0.05$), el Delta de Cliff ($+1.00$) y la corrección FDR de Benjamini-Hochberg ($p_{\text{FDR}} = 0.0023 < 0.01$) ubicaron a Fourier FNet 1D y a los Transformers en el bloque superior frente a TF--IDF y Word2Vec.
+
+\subsection{Análisis de errores por clase y matrices de confusión en Oro 927}\label{ssec:errores_oro}
+
+Para examinar el comportamiento detallado por clase en condiciones de despliegue real, se reajustaron los tres motores óptimos del régimen \textit{Sweet Spot} sobre las 57,181 pseudoetiquetas (manteniendo el aislamiento absoluto de los 927 casos humanos) y se evaluaron en forma ciega sobre el Estándar de Oro Oficial. La Tabla~\ref{tab:errores_por_clase} y la Figura~\ref{fig:matrices_confusion} presentan las métricas desglosadas y las matrices de confusión 3$\times$3 comparadas con el Ensamble Maestro 7B--9B.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\captionof{table}{Desempeño por clase en Oro Oficial ($n=927$) de los modelos desplegados (reajuste sobre 57,181 pseudoetiquetas) frente al techo docente y el proxy por estrellas.}\label{tab:errores_por_clase}
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}Y rrrrrr@{}}
+\toprule
+Modelo evaluado en Oro 927 & Exact. & F1-Macro & Kappa & F1 Neg. & F1 Neu. & F1 Pos. \\
+\midrule
+Ensamble Maestro 7B--9B (Techo) & 69.69\% & 69.70\% & 0.5252 & 74.86\% & 59.90\% & 74.35\% \\
+\textbf{Fourier FNet 1D ($K_c=64, p=0.15$)} & \textbf{69.47\%} & \textbf{68.18\%} & \textbf{0.5120} & \textbf{72.49\%} & \textbf{56.39\%} & \textbf{75.67\%} \\
+Transformer MiniLM-L12 ($p=0.25$) & 70.44\% & 68.78\% & 0.5240 & 71.85\% & 56.88\% & 77.62\% \\
+TF--IDF + LinearSVC (10k, $C=0.1$) & 65.80\% & 64.21\% & 0.4577 & 65.64\% & 54.21\% & 72.77\% \\
+Proxy por estrellas (1--2 / 3 / 4--5) & 67.85\% & 59.72\% & 0.4193 & 65.66\% & 33.42\% & 80.07\% \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+\addvspace{6pt}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{matrices_confusion_oro927.png}
+  \caption{Matrices de confusión 3$\times$3 en el Estándar de Oro Oficial ($n=927$) para el Ensamble Maestro 7B--9B y los tres clasificadores desplegados. Cada celda reporta el recuento absoluto y el porcentaje normalizado por fila (sensibilidad por clase).}
+  \label{fig:matrices_confusion}
+\end{figure}
+
+Las pruebas exactas de McNemar \cite{mcnemar1947note} sobre los 927 casos ratifican tres conclusiones diagnósticas:
+\begin{enumerate}
+  \item \textbf{Equivalencia estadística con MiniLM-L12 y con el techo docente:} No existe diferencia significativa entre Fourier FNet 1D y MiniLM-L12 ($p = 0.4119$; 43 frente a 52 aciertos discordantes), alcanzando \textbf{88.24\% de acuerdo exacto} ($\kappa = 0.8171$). Tampoco difiere significativamente del Ensamble Maestro 7B--9B de 24.8B parámetros ($p = 0.9370$; 79 frente a 81). En contraste, Fourier FNet 1D supera de manera estadísticamente significativa a TF--IDF + LinearSVC ($p = 0.0153$; 110 frente a 76 aciertos).
+  \item \textbf{Alta sensibilidad en fallas negativas y rescate de la clase Neutral:} Fourier FNet 1D alcanza 85.98\% de sensibilidad en la clase Negativo (141/164, F1 de 72.49\%; y 83.43\% en Oro 492), superando incluso al modelo MiniLM-L12 (81.71\% de sensibilidad, 71.85\% F1) y en +6.85 pp a LinearSVC. En la clase Neutral, donde el proxy por estrellas colapsa a 33.42\% de F1 (26.45\% de sensibilidad), Fourier FNet 1D recupera +22.97 pp (56.39\% de F1).
+  \item \textbf{Anatomía de errores y techo epistémico:} Como muestra la Figura~\ref{fig:diagnostico_clases}, cuando los tres revisores humanos coinciden unánimemente (3--0, $n=386$), Fourier FNet 1D logra \textbf{82.12\% de exactitud} (ligeramente por encima del propio Ensamble 7B--9B con 81.61\%), mientras la caída global se concentra en reseñas con desacuerdo humano 2--1 ($n=479$, 59.92\%). De los 283 errores de Fourier FNet 1D, el \textbf{81.98\% (232/283)} corresponde a confusiones adyacentes con la clase Neutral (principalmente \textit{Positivo $\to$ Neutral}: 124 casos) y solo el 0.76\% del corpus (7/927) invierte una reseña negativa real en positiva. Más revelador aún, el \textbf{61.13\% (173/283)} de sus errores replica exactamente la misma etiqueta equivocada del Ensamble Maestro 7B--9B (y 71.38\% ocurre donde el maestro también falló), evidenciando que la cota en torno a 68--70\% refleja la ambigüedad intrínseca de la supervisión y no una limitación de la mezcla espectral.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\linewidth]{diagnostico_clases_oro927.png}
+  \caption{Diagnóstico por clase y dificultad humana en Oro Oficial ($n=927$). A) F1 por polaridad en los cuatro clasificadores. B) Exactitud estratificada según el grado de consenso de los tres anotadores humanos.}
+  \label{fig:diagnostico_clases}
+\end{figure}
+
+\subsection{Evaluación de transferencia fuera de dominio (OOD)}\label{ssec:ood}
+
+Para evaluar la capacidad de generalización \textit{zero-shot} fuera de dominio sin reentrenamiento, los clasificadores ajustados exclusivamente sobre \textit{Seeds - Grasses} se evaluaron en 4,000 reseñas estratificadas por familia agrícola (1,000 por familia, semilla 42): semillas de césped como referencia interna (\textit{In-Domain}), fertilizantes y nutrientes vegetales (247,816 disponibles), tierras y sustratos (83,711) y control de plagas y repelentes (380,988). Para evitar depender únicamente del proxy ruidoso por estrellas, las 4,000 reseñas fueron etiquetadas con el mismo Ensamble Maestro 7B--9B (\texttt{Qwen2.5-7B} y \texttt{Llama-3.1-8B} en BF16/A100, con acuerdo directo de 88.40\%, desempatando los 464 desacuerdos con \texttt{Gemma-2-9B-It} en NF4/FP16 sobre A100; 14 empates tripartitos asignados a Neutral). Se declara de manera explícita que esta métrica cuantifica fidelidad semántica frente al ensamble docente en dominios nuevos, no acuerdo humano directo.
+
+La Tabla~\ref{tab:ood_4familias} y la Figura~\ref{fig:transferencia_ood} resumen el F1 macro por familia y en el consolidado de las tres categorías OOD ($n=3,000$).
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\captionof{table}{Transferencia \textit{zero-shot} fuera de dominio (F1 macro \% contra el Ensamble Maestro 7B--9B, $n=1,000$ reseñas por familia) y consistencia inter-modelo.}\label{tab:ood_4familias}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}Y rrrrrr@{}}
+\toprule
+Familia agrícola ($n=1,000$) & Fourier 1D & MiniLM-L12 & LinearSVC & TF--IDF v4 & Estrellas & F1D=ML12 \\
+\midrule
+Semillas césped (\textit{In-Dom}) & \textbf{89.40\%} & 89.63\% & 84.46\% & 83.34\% & 71.29\% & 96.7\% \\
+Fertilizantes (OOD) & \textbf{82.97\%} & \textbf{82.97\%} & 76.00\% & 71.91\% & 66.83\% & 94.3\% \\
+Tierras y sustratos (OOD) & \textbf{82.98\%} & 84.55\% & 72.69\% & 70.60\% & 67.08\% & 92.9\% \\
+Control de plagas (OOD) & \textbf{72.62\%} & 75.37\% & 64.56\% & 63.91\% & 66.22\% & 86.4\% \\
+\midrule
+\textbf{Consolidado OOD ($n=3,000$)} & \textbf{79.15\%} & \textbf{80.74\%} & \textbf{70.77\%} & \textbf{68.55\%} & \textbf{66.78\%} & \textbf{91.2\%} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+\addvspace{6pt}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\linewidth]{transferencia_ood_3motores.png}
+  \caption{Evaluación de transferencia fuera de dominio (OOD) sobre 4,000 reseñas agrícolas frente al Ensamble Maestro 7B--9B. A) F1 macro por familia y contraste con el proxy de estrellas. B) Curva de retención semántica al cambiar de insumo.}
+  \label{fig:transferencia_ood}
+\end{figure}
+
+Los resultados OOD revelan tres hallazgos decisivos:
+\begin{enumerate}
+  \item \textbf{Colapso léxico de TF--IDF frente a la solidez espectral:} En el consolidado de las tres familias nunca vistas ($n=3,000$), Fourier FNet 1D (79.15\%) aventaja en \textbf{+8.38 puntos porcentuales} a TF--IDF + LinearSVC (70.77\%; McNemar exacto 370 frente a 148 aciertos, $p < 10^{-22}$) y en +10.60 pp a TF--IDF + RL v4.0 (68.55\%). En control de plagas, ambos modelos léxicos (64.56\% y 63.91\%) caen incluso por debajo del proxy por estrellas (66.22\%) debido al desplazamiento de vocabulario (\textit{germinate/sprout} frente a \textit{repellent/ants/spray}), mientras Fourier FNet 1D retiene 72.62\% (+8.06 pp sobre LinearSVC).
+  \item \textbf{Empate en fertilizantes y sustratos:} En fertilizantes y nutrientes, Fourier FNet 1D empata exactamente con MiniLM-L12 (82.97\% frente a 82.97\%; McNemar $p=0.4101$; acuerdo de 94.3\% y $\kappa=0.8782$), y en tierras y sustratos no presenta diferencia estadísticamente significativa (82.98\% frente a 84.55\%; $p=0.0817$; acuerdo de 92.9\%).
+  \item \textbf{Compromiso en desplazamiento extremo y velocidad real:} En control de plagas (el salto léxico más distante de semillas), las seis capas adicionales de auto-atención de MiniLM-L12 otorgan una ventaja moderada de +2.75 pp sobre Fourier FNet 1D (75.37\% frente a 72.62\%; $p=0.0150$), equivaliendo a +1.59 pp en el consolidado OOD (80.74\% frente a 79.15\%, con 91.2\% de acuerdo exacto y $\kappa=0.8349$). En contrapartida, inferir las 4,000 reseñas en lote local sobre CPU tomó 49.39 s con Fourier FNet 1D frente a 95.85 s con MiniLM-L12 (1.94$\times$ más rápido en lote y 2.2$\times$ en latencia unitaria).
+\end{enumerate}
+
+\section{Conclusiones}\label{sec:conclusiones}
+
+Este trabajo demostró que combinar supervisión por consenso de modelos de lenguaje abiertos de 7B a 9B con una capa de mezcla espectral basada en la Transformada Rápida de Fourier unidimensional produce un clasificador de sentimiento agrícola preciso, estadísticamente robusto y viable en hardware convencional sin GPU.
+
+Los resultados empíricos respaldan las siguientes conclusiones:
+\begin{enumerate}
+  \item \textbf{Calidad del ensamble docente abierto:} El voto mayoritario de Qwen2.5-7B, Llama-3.1-8B y Gemma-2-9B elevó la concordancia frente al estándar de oro humano de 927 casos hasta 69.70\% de F1 macro (73.63\% en Oro 492, $\kappa=0.6006$), ganando +7.36 pp respecto al ensamble ligero de 1.5B--4B y +9.98 pp sobre las calificaciones por estrellas.
+  \item \textbf{Equilibrio precisión--eficiencia de Fourier FNet 1D:} Con extracción de la Parte Real ($\text{Re}\{\text{FFT}\}$), filtro pasa-bajas ($K_c=64$) y \textit{dropout} $p=0.15$, Fourier FNet 1D alcanzó 68.18\% de F1 macro en Oro 927 y 71.86\% en Oro 492 con brecha controlada de +4.41 pp. Este rendimiento es estadísticamente indistinguible de MiniLM-L12 (68.28\% en 10 pliegues; McNemar $p=0.4119$, acuerdo de 88.24\%) y del propio ensamble maestro 24.8B ($p=0.9370$), con una aceleración de 2.2$\times$ en CPU (6.85 ms frente a 14.85 ms).
+  \item \textbf{Diagnóstico fino de errores:} Fourier FNet 1D alcanzó 85.98\% de sensibilidad en fallas negativas, 82.12\% de exactitud en reseñas humanas unánimes (3--0) y +22.97 pp sobre las estrellas en la clase Neutral. El 81.98\% de sus errores reside en la frontera ambigua con Neutral y el 61.13\% es heredado directamente del ensamble docente.
+  \item \textbf{Transferencia fuera de dominio (OOD):} Evaluado sin reentrenamiento sobre 3,000 reseñas de fertilizantes, sustratos y control de plagas frente al Ensamble Maestro 7B--9B, Fourier FNet 1D mantuvo 79.15\% de F1 macro (91.2\% de acuerdo con MiniLM-L12, $\kappa=0.8349$), superando en +8.38 pp a TF--IDF + LinearSVC ($p < 10^{-22}$) y evitando el colapso léxico de los modelos basados en conteo de términos.
+\end{enumerate}
+
+Como trabajo futuro se plantea consolidar muestras anotadas manualmente en fertilizantes y control de plagas para auditar el desempeño OOD frente a juicio humano directo, explorar destilación con etiquetas suaves (\textit{logits} calibrados del ensamble 7B--9B) e incorporar mapas de atribución espectral para explicar cada predicción a nivel de término agronómico.
+
+\backmatter
+
+\bibliography{referencias}
+
+\end{document}

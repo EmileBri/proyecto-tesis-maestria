@@ -1,0 +1,11 @@
+﻿Banda_o_Filtro,F1_Macro_5CV_media,F1_Macro_5CV_std
+Espectro completo (0..64),0.6543,0.0142
+Pasa-bajas 25% (k=0..15),0.6533,0.0197
+Pasa-bajas 50% (k=0..31),0.6541,0.0176
+Pasa-bajas 75% (k=0..47),0.6507,0.012
+Pasa-banda media (k=16..47),0.5701,0.0241
+Pasa-altas 50% (k=32..64),0.5833,0.0229
+Pasa-altas 25% (k=48..64),0.5258,0.0291
+DCT-II pasa-bajas 50% (IDCT),0.6563,0.0188
+"Wavelet Haar 50% (sin d1, IDWT)",0.651,0.0147
+Wavelet Haar solo detalle d1,0.4371,0.0285

@@ -1,0 +1,19 @@
+﻿regimen,modelo,media_val_10cv,std_val_10cv,hsd_bloqueado_pp,grupo_tukey_005
+v2a_desbalanceada,MiniLM-L12 (p=0.25),81.63,0.61,0.96,a
+v2a_desbalanceada,"Wavelet Haar 1D (V9, p=0.15)",80.96,0.63,0.96,ab
+v2a_desbalanceada,"FFT+IFFT Aprendible (V6, lr_spec=1e-2)",80.92,0.75,0.96,ab
+v2a_desbalanceada,"Fourier FNet 1D (V2, Kc=64, p=0.15)",80.46,0.8,0.96,bc
+v2a_desbalanceada,DistilBERT (p=0.30),80.39,1.12,0.96,bc
+v2a_desbalanceada,MiniLM-L6 (p=0.20),79.94,0.99,0.96,c
+v2a_desbalanceada,"TF-IDF LinearSVC (10k, C=0.1)",76.67,0.91,0.96,d
+v2a_desbalanceada,"TF-IDF RL (25k, C=0.5)",75.5,0.59,0.96,e
+v2a_desbalanceada,"TF-IDF ComplementNB (10k, a=0.5)",68.84,1.14,0.96,f
+v2b_balanceada,MiniLM-L12 (p=0.25),79.86,0.68,0.74,a
+v2b_balanceada,"Wavelet Haar 1D (V9, p=0.15)",78.15,0.76,0.74,b
+v2b_balanceada,"FFT+IFFT Aprendible (V6, lr_spec=1e-2)",78.14,0.78,0.74,b
+v2b_balanceada,"Fourier FNet 1D (V2, Kc=64, p=0.15)",78.02,0.64,0.74,b
+v2b_balanceada,DistilBERT (p=0.30),77.91,0.99,0.74,b
+v2b_balanceada,MiniLM-L6 (p=0.20),77.86,0.84,0.74,b
+v2b_balanceada,"TF-IDF LinearSVC (10k, C=0.1)",71.88,0.7,0.74,c
+v2b_balanceada,"TF-IDF ComplementNB (10k, a=0.5)",71.68,0.73,0.74,c
+v2b_balanceada,"TF-IDF RL (25k, C=0.5)",71.32,0.77,0.74,c

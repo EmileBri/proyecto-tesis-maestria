@@ -1,0 +1,7 @@
+﻿paso,registros_restantes,eliminados_en_paso,porcentaje_retenido,motivo,html_saneado_pool
+0_pool_no_oro_seeds_grasses,57181,0,100.0,Corpus completo Seeds - Grasses excluyendo el Estándar de Oro 927,5518
+1_eliminar_vacios_y_nulos,57095,86,99.85,Texto nulo o vacío tras remover HTML/URLs,5518
+2_eliminar_duplicados_usuario_producto_texto,56532,563,98.87,Reseña duplicada exacta por usuario y producto,5518
+3_eliminar_solo_emojis_o_simbolos,56444,88,98.71,"Solo emojis, números o signos sin palabras alfabéticas",5518
+4_eliminar_ultracortos_menor_3_palabras_o_12_letras,52683,3761,92.13,Comentarios demasiado breves sin señal semántica (< 3 palabras o < 12 letras),5518
+5_validar_calificacion_1_a_5,52683,0,92.13,Asegurar calificación válida 1..5,5518

@@ -1,0 +1,50 @@
+{
+  "criterio_consolidacion": "2026-08-10",
+  "base_evaluacion": 927,
+  "entrenamiento": 57181,
+  "vectorizador": {
+    "min_df": 5,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "sublinear_tf": true,
+    "vocabulario_total": 52821,
+    "unigramas": 7083,
+    "bigramas": 45738
+  },
+  "clasificador": {
+    "tipo": "LogisticRegression",
+    "max_iter": 1000,
+    "class_weight": "balanced"
+  },
+  "metricas": [
+    {
+      "Modelo": "TF-IDF + regresión logística",
+      "n": 927,
+      "Exactitud": 0.61596548004315,
+      "Precisión macro": 0.6210711064921964,
+      "Recall macro": 0.6686564673422626,
+      "F1 macro": 0.6138444890822489,
+      "Kappa": 0.4172930538560554
+    },
+    {
+      "Modelo": "Gemma2-2b",
+      "n": 927,
+      "Exactitud": 0.6580366774541532,
+      "Precisión macro": 0.6985948274372652,
+      "Recall macro": 0.6911629197826218,
+      "F1 macro": 0.6605409459148874,
+      "Kappa": 0.47195148247978436
+    },
+    {
+      "Modelo": "Ensamble local",
+      "n": 927,
+      "Exactitud": 0.6289104638619202,
+      "Precisión macro": 0.6345942062870833,
+      "Recall macro": 0.6974674695510458,
+      "F1 macro": 0.6234305349374109,
+      "Kappa": 0.4453118477081073
+    }
+  ]
+}

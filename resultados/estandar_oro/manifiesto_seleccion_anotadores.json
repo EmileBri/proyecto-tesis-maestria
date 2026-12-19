@@ -1,0 +1,161 @@
+{
+  "criterio": {
+    "respuestas_por_formulario": 3,
+    "principal": "maximizar la kappa de Cohen media entre los tres pares",
+    "desempate_1": "maximizar el acuerdo observado medio",
+    "desempate_2": "maximizar etiquetas completas",
+    "desempate_3": "conservar primero las filas originales de menor numero"
+  },
+  "formularios": [
+    {
+      "parte": 1,
+      "archivo": "parte_01_001_100.csv",
+      "respuestas_originales": 5,
+      "preguntas": 100,
+      "filas_seleccionadas": [
+        2,
+        4,
+        5
+      ],
+      "filas_descartadas": [
+        1,
+        3
+      ],
+      "kappa_media_trio": 0.655870446053632,
+      "acuerdo_medio_trio": 0.7966666666666667
+    },
+    {
+      "parte": 2,
+      "archivo": "parte_02_101_200.csv",
+      "respuestas_originales": 4,
+      "preguntas": 100,
+      "filas_seleccionadas": [
+        2,
+        3,
+        4
+      ],
+      "filas_descartadas": [
+        1
+      ],
+      "kappa_media_trio": 0.5347771657678866,
+      "acuerdo_medio_trio": 0.7166666666666667
+    },
+    {
+      "parte": 3,
+      "archivo": "parte_03_201_300.csv",
+      "respuestas_originales": 4,
+      "preguntas": 100,
+      "filas_seleccionadas": [
+        2,
+        3,
+        4
+      ],
+      "filas_descartadas": [
+        1
+      ],
+      "kappa_media_trio": 0.44442248225455055,
+      "acuerdo_medio_trio": 0.6699999999999999
+    },
+    {
+      "parte": 4,
+      "archivo": "parte_04_301_400.csv",
+      "respuestas_originales": 3,
+      "preguntas": 100,
+      "filas_seleccionadas": [
+        1,
+        2,
+        3
+      ],
+      "filas_descartadas": [],
+      "kappa_media_trio": 0.17732415187693826,
+      "acuerdo_medio_trio": 0.4833333333333334
+    },
+    {
+      "parte": 5,
+      "archivo": "parte_05_401_500.csv",
+      "respuestas_originales": 3,
+      "preguntas": 100,
+      "filas_seleccionadas": [
+        1,
+        2,
+        3
+      ],
+      "filas_descartadas": [],
+      "kappa_media_trio": 0.12438331142685159,
+      "acuerdo_medio_trio": 0.5566666666666666
+    },
+    {
+      "parte": 6,
+      "archivo": "parte_06_501_600.csv",
+      "respuestas_originales": 3,
+      "preguntas": 99,
+      "filas_seleccionadas": [
+        1,
+        2,
+        3
+      ],
+      "filas_descartadas": [],
+      "kappa_media_trio": 0.24697081300128543,
+      "acuerdo_medio_trio": 0.5723905723905723
+    },
+    {
+      "parte": 7,
+      "archivo": "parte_07_601_700.csv",
+      "respuestas_originales": 3,
+      "preguntas": 100,
+      "filas_seleccionadas": [
+        1,
+        2,
+        3
+      ],
+      "filas_descartadas": [],
+      "kappa_media_trio": 0.011162952506770685,
+      "acuerdo_medio_trio": 0.45
+    },
+    {
+      "parte": 8,
+      "archivo": "parte_08_701_800.csv",
+      "respuestas_originales": 3,
+      "preguntas": 100,
+      "filas_seleccionadas": [
+        1,
+        2,
+        3
+      ],
+      "filas_descartadas": [],
+      "kappa_media_trio": 0.16790002591853545,
+      "acuerdo_medio_trio": 0.49333333333333335
+    },
+    {
+      "parte": 9,
+      "archivo": "parte_09_801_900.csv",
+      "respuestas_originales": 3,
+      "preguntas": 100,
+      "filas_seleccionadas": [
+        1,
+        2,
+        3
+      ],
+      "filas_descartadas": [],
+      "kappa_media_trio": 0.03064992208728375,
+      "acuerdo_medio_trio": 0.44333333333333336
+    },
+    {
+      "parte": 10,
+      "archivo": "parte_10_901_999.csv",
+      "respuestas_originales": 3,
+      "preguntas": 99,
+      "filas_seleccionadas": [
+        1,
+        2,
+        3
+      ],
+      "filas_descartadas": [],
+      "kappa_media_trio": 0.5452116649948153,
+      "acuerdo_medio_trio": 0.7037037037037037
+    }
+  ],
+  "respuestas_originales": 34,
+  "respuestas_utilizadas": 30,
+  "respuestas_descartadas": 4
+}

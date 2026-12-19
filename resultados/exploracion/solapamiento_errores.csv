@@ -1,0 +1,16 @@
+﻿modelo_a,modelo_b,ambos_correctos,solo_a_correcto,solo_b_correcto,ambos_incorrectos
+Claude,Gemma2-2b,275,91,62,64
+Claude,Ensamble local,296,70,47,79
+Claude,Phi4-mini,292,74,51,75
+Claude,GPT-5.6 Sol (Medium),304,62,30,96
+Claude,Qwen2.5-1.5b,236,130,29,97
+Gemma2-2b,Ensamble local,290,47,53,102
+Gemma2-2b,Phi4-mini,276,61,67,88
+Gemma2-2b,GPT-5.6 Sol (Medium),249,88,85,70
+Gemma2-2b,Qwen2.5-1.5b,200,137,65,90
+Ensamble local,Phi4-mini,329,14,14,135
+Ensamble local,GPT-5.6 Sol (Medium),257,86,77,72
+Ensamble local,Qwen2.5-1.5b,251,92,14,135
+Phi4-mini,GPT-5.6 Sol (Medium),256,87,78,71
+Phi4-mini,Qwen2.5-1.5b,238,105,27,122
+GPT-5.6 Sol (Medium),Qwen2.5-1.5b,205,129,60,98

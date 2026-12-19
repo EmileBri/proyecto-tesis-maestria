@@ -1,0 +1,35 @@
+﻿bloque,pos,modelo,media_pct,std_pct,grupo_1via,grupo_bloques
+SweetSpot_6_Val10CV,1,MiniLM-L12 (p=0.25),85.033,0.628,a,a
+SweetSpot_6_Val10CV,2,DistilBERT (p=0.30),84.626,0.834,ab,a
+SweetSpot_6_Val10CV,3,"Fourier FNet 1D (Kc=64, p=0.15)",83.777,0.913,bc,b
+SweetSpot_6_Val10CV,4,MiniLM-L6 (p=0.20),83.388,0.894,c,b
+SweetSpot_6_Val10CV,5,"TF-IDF LinearSVC (10k, C=0.1)",78.727,0.811,d,c
+SweetSpot_6_Val10CV,6,"TF-IDF RL (25k, C=0.5)",78.11,0.796,d,c
+Bloque20_Val10CV,1,all-MiniLM-L12-v2 (cand_07),86.998,0.662,a,a
+Bloque20_Val10CV,2,distilbert-base-uncased (cand_07),86.087,0.811,ab,ab
+Bloque20_Val10CV,3,GFNet Aprendible 2D (Filtro FFT 2D),85.915,0.629,ab,b
+Bloque20_Val10CV,4,Fourier FNet 1D (Mezcla FFT 1D),85.795,0.605,ab,b
+Bloque20_Val10CV,5,all-MiniLM-L6-v2 (cand_07),85.754,0.547,ab,b
+Bloque20_Val10CV,6,all-MiniLM-L6-v2 (Defecto),85.605,0.682,b,b
+Bloque20_Val10CV,7,Fusión Grafo SVD-64 (Laplaciano),85.409,0.396,b,b
+Bloque20_Val10CV,8,Fusión SVD-64 (L6+SVD),85.379,0.373,b,b
+Bloque20_Val10CV,9,"TF-IDF + RL (v4.0, bal.)",79.392,0.83,c,c
+Bloque20_Val10CV,10,"TF-IDF + SVM Lineal (C=0.5, bal.)",79.31,0.856,c,c
+Bloque20_Val10CV,11,"TF-IDF + RL (C=4.0, sin pesos)",77.98,0.842,d,d
+Bloque20_Val10CV,12,"TF-IDF + SVM (C=0.5, sin pesos)",77.006,0.878,d,e
+Bloque20_Val10CV,13,"TF-IDF + RL (C=1.0, sin pesos)",75.614,0.824,e,f
+Bloque20_Val10CV,14,Word2Vec Skip-Gram + RL (C=4.0),72.861,1.096,f,g
+Bloque20_Val10CV,15,TF-IDF + Complement NB (a=0.01),72.001,0.622,fg,g
+Bloque20_Val10CV,16,Word2Vec CBOW + RL (C=4.0),71.049,1.085,gh,h
+Bloque20_Val10CV,17,Word2Vec CBOW + RL (C=1.0),70.46,1.119,h,h
+Bloque20_Val10CV,18,Word2Vec Skip-Gram + SVM (C=0.5),70.412,0.886,h,h
+Bloque20_Val10CV,19,Word2Vec CBOW + SVM (C=0.5),67.955,0.869,i,i
+Bloque20_Val10CV,20,TF-IDF + Complement NB (alpha=1.0),65.356,0.8,j,j
+Espectral_FaseB_Val10CV,1,V9_Wavelet_Haar_1D,84.149,0.747,a,a
+Espectral_FaseB_Val10CV,2,V0_MiniLM_L6_Base,84.141,0.749,a,a
+Espectral_FaseB_Val10CV,3,V6_FFT1D_IFFT_Aprendible_Kc64,84.098,0.791,a,ab
+Espectral_FaseB_Val10CV,4,V2_FFT1D_Re_Kc64,83.772,0.956,a,b
+Espectral_FaseB_Oro927_10CV,1,V6_FFT1D_IFFT_Aprendible_Kc64,68.475,0.972,a,a
+Espectral_FaseB_Oro927_10CV,2,V9_Wavelet_Haar_1D,68.189,0.786,a,a
+Espectral_FaseB_Oro927_10CV,3,V2_FFT1D_Re_Kc64,68.126,0.611,a,a
+Espectral_FaseB_Oro927_10CV,4,V0_MiniLM_L6_Base,67.812,0.432,a,a

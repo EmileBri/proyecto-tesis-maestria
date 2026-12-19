@@ -1,0 +1,6 @@
+﻿variable,incluidas_927,excluidas_72,prueba,p_valor,efecto
+Texto en ingles disponible,927/927 (100.0%),2/72 (2.78%),Fisher exacto,3.9037592233998524e-106,V = 0.9850
+Polaridad humana,n=927,n=66,Chi2,0.36375339747519125,V = 0.0451
+Acuerdo entre 3 anotadores,n=927,n=71,Chi2,0.8274048982691289,V = 0.0195
+Estrellas (1 a 5),Med=4.0,Med=5.0,Mann-Whitney U,0.1387612079341241,delta = -0.0977 (Despreciable)
+Longitud (palabras),Med=19.0,Med=14.5,Mann-Whitney U,0.13900662443481948,delta = +0.1045 (Despreciable)

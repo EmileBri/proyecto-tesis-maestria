@@ -1,0 +1,26 @@
+﻿modelo_A,modelo_B,dif_acc_pp,solo_A,solo_B,p_mcnemar,p_holm,tabla,modelo,estrato,exactitud_pct,chi2_p
+MiniLM-L12 (p=0.25),TF-IDF LinearSVC,4.6386192017260015,115.0,72.0,0.0020485721433264287,0.020485721433264287,mcnemar,,,,
+Fourier FNet 1D (Kc=64),TF-IDF LinearSVC,3.6677454153182354,110.0,76.0,0.015308531789131536,0.13777678610218383,mcnemar,,,,
+Ensamble 7B-9B,TF-IDF LinearSVC,3.8834951456310662,123.0,87.0,0.015524549114402014,0.13777678610218383,mcnemar,,,,
+MiniLM-L12 (p=0.25),Proxy Estrellas,2.588996763754048,146.0,122.0,0.15991031549434528,1.0,mcnemar,,,,
+TF-IDF LinearSVC,Proxy Estrellas,-2.049622437971954,140.0,159.0,0.29788022993620433,1.0,mcnemar,,,,
+Ensamble 7B-9B,Proxy Estrellas,1.8338727076591121,167.0,150.0,0.3688641381254089,1.0,mcnemar,,,,
+Fourier FNet 1D (Kc=64),Proxy Estrellas,1.6181229773462813,153.0,138.0,0.41186465405104034,1.0,mcnemar,,,,
+MiniLM-L12 (p=0.25),Fourier FNet 1D (Kc=64),0.9708737864077666,52.0,43.0,0.41191007368097693,1.0,mcnemar,,,,
+Ensamble 7B-9B,MiniLM-L12 (p=0.25),-0.7551240560949357,67.0,74.0,0.6135127096954125,1.0,mcnemar,,,,
+Ensamble 7B-9B,Fourier FNet 1D (Kc=64),0.21574973031283085,81.0,79.0,0.937020169213198,1.0,mcnemar,,,,
+,,,,,,,estratos,Ensamble 7B-9B,Unanimidad 3-0,81.60621761658031,1.824373029410368e-10
+,,,,,,,estratos,Ensamble 7B-9B,Mayoría simple 2-1,60.75156576200418,1.824373029410368e-10
+,,,,,,,estratos,Ensamble 7B-9B,Empate 1-1-1 (adjudicado),64.51612903225806,1.824373029410368e-10
+,,,,,,,estratos,MiniLM-L12 (p=0.25),Unanimidad 3-0,82.64248704663213,5.282457446556648e-11
+,,,,,,,estratos,MiniLM-L12 (p=0.25),Mayoría simple 2-1,61.5866388308977,5.282457446556648e-11
+,,,,,,,estratos,MiniLM-L12 (p=0.25),Empate 1-1-1 (adjudicado),62.903225806451616,5.282457446556648e-11
+,,,,,,,estratos,Fourier FNet 1D (Kc=64),Unanimidad 3-0,82.12435233160622,1.0951462974553709e-11
+,,,,,,,estratos,Fourier FNet 1D (Kc=64),Mayoría simple 2-1,59.91649269311065,1.0951462974553709e-11
+,,,,,,,estratos,Fourier FNet 1D (Kc=64),Empate 1-1-1 (adjudicado),64.51612903225806,1.0951462974553709e-11
+,,,,,,,estratos,TF-IDF LinearSVC,Unanimidad 3-0,77.2020725388601,1.0524308322006725e-09
+,,,,,,,estratos,TF-IDF LinearSVC,Mayoría simple 2-1,56.36743215031316,1.0524308322006725e-09
+,,,,,,,estratos,TF-IDF LinearSVC,Empate 1-1-1 (adjudicado),67.74193548387096,1.0524308322006725e-09
+,,,,,,,estratos,Proxy Estrellas,Unanimidad 3-0,83.93782383419689,2.101327026095368e-18
+,,,,,,,estratos,Proxy Estrellas,Mayoría simple 2-1,57.62004175365344,2.101327026095368e-18
+,,,,,,,estratos,Proxy Estrellas,Empate 1-1-1 (adjudicado),46.774193548387096,2.101327026095368e-18

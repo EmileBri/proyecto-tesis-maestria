@@ -1,0 +1,1620 @@
+{
+  "generado_utc": "2026-08-27T07:30:59+00:00",
+  "objetivo": "Estabilidad interna frente a las pseudoetiquetas del ensamble local",
+  "metodo": "StratifiedGroupKFold",
+  "n_splits": 10,
+  "shuffle": true,
+  "semilla": 42,
+  "grupo": "parent_asin",
+  "entrenamiento": 57181,
+  "productos": 2124,
+  "representaciones_ajustadas_dentro_de_cada_fold": true,
+  "estandar_oro_usado_en_folds": false,
+  "segundos_totales": 4814.118295042004,
+  "folds": [
+    {
+      "fold": 1,
+      "entrenamiento": 49365,
+      "validacion": 7816,
+      "productos_validacion": 157,
+      "distribucion_validacion": {
+        "Negativo": 4626,
+        "Positivo": 2630,
+        "Neutral": 560
+      }
+    },
+    {
+      "fold": 2,
+      "entrenamiento": 51677,
+      "validacion": 5504,
+      "productos_validacion": 149,
+      "distribucion_validacion": {
+        "Positivo": 2632,
+        "Negativo": 2312,
+        "Neutral": 560
+      }
+    },
+    {
+      "fold": 3,
+      "entrenamiento": 51626,
+      "validacion": 5555,
+      "productos_validacion": 150,
+      "distribucion_validacion": {
+        "Positivo": 2631,
+        "Negativo": 2363,
+        "Neutral": 561
+      }
+    },
+    {
+      "fold": 4,
+      "entrenamiento": 51709,
+      "validacion": 5472,
+      "productos_validacion": 238,
+      "distribucion_validacion": {
+        "Positivo": 2632,
+        "Negativo": 2279,
+        "Neutral": 561
+      }
+    },
+    {
+      "fold": 5,
+      "entrenamiento": 51711,
+      "validacion": 5470,
+      "productos_validacion": 261,
+      "distribucion_validacion": {
+        "Positivo": 2631,
+        "Negativo": 2278,
+        "Neutral": 561
+      }
+    },
+    {
+      "fold": 6,
+      "entrenamiento": 51703,
+      "validacion": 5478,
+      "productos_validacion": 258,
+      "distribucion_validacion": {
+        "Positivo": 2634,
+        "Negativo": 2281,
+        "Neutral": 563
+      }
+    },
+    {
+      "fold": 7,
+      "entrenamiento": 51709,
+      "validacion": 5472,
+      "productos_validacion": 264,
+      "distribucion_validacion": {
+        "Positivo": 2632,
+        "Negativo": 2279,
+        "Neutral": 561
+      }
+    },
+    {
+      "fold": 8,
+      "entrenamiento": 51705,
+      "validacion": 5476,
+      "productos_validacion": 150,
+      "distribucion_validacion": {
+        "Positivo": 2631,
+        "Negativo": 2285,
+        "Neutral": 560
+      }
+    },
+    {
+      "fold": 9,
+      "entrenamiento": 51712,
+      "validacion": 5469,
+      "productos_validacion": 246,
+      "distribucion_validacion": {
+        "Positivo": 2631,
+        "Negativo": 2278,
+        "Neutral": 560
+      }
+    },
+    {
+      "fold": 10,
+      "entrenamiento": 51712,
+      "validacion": 5469,
+      "productos_validacion": 251,
+      "distribucion_validacion": {
+        "Positivo": 2631,
+        "Negativo": 2278,
+        "Neutral": 560
+      }
+    }
+  ],
+  "representaciones": [
+    {
+      "fold": 1,
+      "BoW": {
+        "vocabulario": 48084,
+        "segundos": 2.8275309580058092
+      },
+      "TF-IDF": {
+        "vocabulario": 48084,
+        "segundos": 2.757071833999362
+      },
+      "CBOW": {
+        "vocabulario": 6609,
+        "segundos": 31.71450933300366,
+        "parametros": {
+          "vector_size": 100,
+          "window": 5,
+          "min_count": 5,
+          "epochs": 15,
+          "workers": 1,
+          "seed": 42
+        }
+      },
+      "Skip-gram": {
+        "vocabulario": 6609,
+        "segundos": 105.19479925000633,
+        "parametros": {
+          "vector_size": 100,
+          "window": 5,
+          "min_count": 5,
+          "epochs": 15,
+          "workers": 1,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "BoW": {
+        "vocabulario": 48985,
+        "segundos": 2.500325208005961
+      },
+      "TF-IDF": {
+        "vocabulario": 48985,
+        "segundos": 2.616873583989218
+      },
+      "CBOW": {
+        "vocabulario": 6720,
+        "segundos": 33.10416166699724,
+        "parametros": {
+          "vector_size": 100,
+          "window": 5,
+          "min_count": 5,
+          "epochs": 15,
+          "workers": 1,
+          "seed": 42
+        }
+      },
+      "Skip-gram": {
+        "vocabulario": 6720,
+        "segundos": 112.79416600000695,
+        "parametros": {
+          "vector_size": 100,
+          "window": 5,
+          "min_count": 5,
+          "epochs": 15,
+          "workers": 1,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "BoW": {
+        "vocabulario": 48453,
+        "segundos": 2.5062092500011204
+      },
+      "TF-IDF": {
+        "vocabulario": 48453,
+        "segundos": 2.505091833008919
+      },
+      "CBOW": {
+        "vocabulario": 6709,
+        "segundos": 32.85130529200251,
+        "parametros": {
+          "vector_size": 100,
+          "window": 5,
+          "min_count": 5,
+          "epochs": 15,
+          "workers": 1,
+          "seed": 42
+        }
+      },
+      "Skip-gram": {
+        "vocabulario": 6709,
+        "segundos": 108.93732966700918,
+        "parametros": {
+          "vector_size": 100,
+          "window": 5,
+          "min_count": 5,
+          "epochs": 15,
+          "workers": 1,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "BoW": {
+        "vocabulario": 48811,
+        "segundos": 2.5818159170012223
+      },
+      "TF-IDF": {
+        "vocabulario": 48811,
+        "segundos": 2.781352165999124
+      },
+      "CBOW": {
+        "vocabulario": 6702,
+        "segundos": 33.448015709000174,
+        "parametros": {
+          "vector_size": 100,
+          "window": 5,
+          "min_count": 5,
+          "epochs": 15,
+          "workers": 1,
+          "seed": 42
+        }
+      },
+      "Skip-gram": {
+        "vocabulario": 6702,
+        "segundos": 111.63034725000034,
+        "parametros": {
+          "vector_size": 100,
+          "window": 5,
+          "min_count": 5,
+          "epochs": 15,
+          "workers": 1,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "BoW": {
+        "vocabulario": 48755,
+        "segundos": 2.892915125004947
+      },
+      "TF-IDF": {
+        "vocabulario": 48755,
+        "segundos": 3.034449416998541
+      },
+      "CBOW": {
+        "vocabulario": 6720,
+        "segundos": 34.435983583010966,
+        "parametros": {
+          "vector_size": 100,
+          "window": 5,
+          "min_count": 5,
+          "epochs": 15,
+          "workers": 1,
+          "seed": 42
+        }
+      },
+      "Skip-gram": {
+        "vocabulario": 6720,
+        "segundos": 114.10930454199843,
+        "parametros": {
+          "vector_size": 100,
+          "window": 5,
+          "min_count": 5,
+          "epochs": 15,
+          "workers": 1,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "fold": 6,
+      "BoW": {
+        "vocabulario": 48955,
+        "segundos": 2.9359489170019515
+      },
+      "TF-IDF": {
+        "vocabulario": 48955,
+        "segundos": 3.075218291996862
+      },
+      "CBOW": {
+        "vocabulario": 6697,
+        "segundos": 34.14541733398801,
+        "parametros": {
+          "vector_size": 100,
+          "window": 5,
+          "min_count": 5,
+          "epochs": 15,
+          "workers": 1,
+          "seed": 42
+        }
+      },
+      "Skip-gram": {
+        "vocabulario": 6697,
+        "segundos": 114.2127829999954,
+        "parametros": {
+          "vector_size": 100,
+          "window": 5,
+          "min_count": 5,
+          "epochs": 15,
+          "workers": 1,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "fold": 7,
+      "BoW": {
+        "vocabulario": 48345,
+        "segundos": 2.8080422500061104
+      },
+      "TF-IDF": {
+        "vocabulario": 48345,
+        "segundos": 3.0444598329922883
+      },
+      "CBOW": {
+        "vocabulario": 6638,
+        "segundos": 33.60161512500781,
+        "parametros": {
+          "vector_size": 100,
+          "window": 5,
+          "min_count": 5,
+          "epochs": 15,
+          "workers": 1,
+          "seed": 42
+        }
+      },
+      "Skip-gram": {
+        "vocabulario": 6638,
+        "segundos": 111.94883245800156,
+        "parametros": {
+          "vector_size": 100,
+          "window": 5,
+          "min_count": 5,
+          "epochs": 15,
+          "workers": 1,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "fold": 8,
+      "BoW": {
+        "vocabulario": 48672,
+        "segundos": 2.448489917005645
+      },
+      "TF-IDF": {
+        "vocabulario": 48672,
+        "segundos": 2.5569773750030436
+      },
+      "CBOW": {
+        "vocabulario": 6722,
+        "segundos": 33.04904837500362,
+        "parametros": {
+          "vector_size": 100,
+          "window": 5,
+          "min_count": 5,
+          "epochs": 15,
+          "workers": 1,
+          "seed": 42
+        }
+      },
+      "Skip-gram": {
+        "vocabulario": 6722,
+        "segundos": 110.52272062499833,
+        "parametros": {
+          "vector_size": 100,
+          "window": 5,
+          "min_count": 5,
+          "epochs": 15,
+          "workers": 1,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "fold": 9,
+      "BoW": {
+        "vocabulario": 48974,
+        "segundos": 2.643430416996125
+      },
+      "TF-IDF": {
+        "vocabulario": 48974,
+        "segundos": 2.6264354169979924
+      },
+      "CBOW": {
+        "vocabulario": 6758,
+        "segundos": 33.93511004198808,
+        "parametros": {
+          "vector_size": 100,
+          "window": 5,
+          "min_count": 5,
+          "epochs": 15,
+          "workers": 1,
+          "seed": 42
+        }
+      },
+      "Skip-gram": {
+        "vocabulario": 6758,
+        "segundos": 111.4898117499979,
+        "parametros": {
+          "vector_size": 100,
+          "window": 5,
+          "min_count": 5,
+          "epochs": 15,
+          "workers": 1,
+          "seed": 42
+        }
+      }
+    },
+    {
+      "fold": 10,
+      "BoW": {
+        "vocabulario": 48736,
+        "segundos": 1.308492333002505
+      },
+      "TF-IDF": {
+        "vocabulario": 48736,
+        "segundos": 1.3317555829999037
+      },
+      "CBOW": {
+        "vocabulario": 6691,
+        "segundos": 17.233464500008267,
+        "parametros": {
+          "vector_size": 100,
+          "window": 5,
+          "min_count": 5,
+          "epochs": 15,
+          "workers": 1,
+          "seed": 42
+        }
+      },
+      "Skip-gram": {
+        "vocabulario": 6691,
+        "segundos": 58.663956082993536,
+        "parametros": {
+          "vector_size": 100,
+          "window": 5,
+          "min_count": 5,
+          "epochs": 15,
+          "workers": 1,
+          "seed": 42
+        }
+      }
+    }
+  ],
+  "diagnostico": [
+    {
+      "fold": 1,
+      "clasificador": "Naive Bayes",
+      "representacion": "BoW",
+      "segundos": 0.20313879199966323,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 1,
+      "clasificador": "Naive Bayes",
+      "representacion": "TF-IDF",
+      "segundos": 0.20966366698849015,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 1,
+      "clasificador": "Naive Bayes",
+      "representacion": "CBOW",
+      "segundos": 0.16216062499734107,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 1,
+      "clasificador": "Naive Bayes",
+      "representacion": "Skip-gram",
+      "segundos": 0.18459224999241997,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 1,
+      "clasificador": "SVM lineal",
+      "representacion": "BoW",
+      "segundos": 215.21494708300452,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 1,
+      "clasificador": "SVM lineal",
+      "representacion": "TF-IDF",
+      "segundos": 4.408180624988745,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 1,
+      "clasificador": "SVM lineal",
+      "representacion": "CBOW",
+      "segundos": 5.595611166994786,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 1,
+      "clasificador": "SVM lineal",
+      "representacion": "Skip-gram",
+      "segundos": 3.8336885839962633,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 1,
+      "clasificador": "Regresión logística",
+      "representacion": "BoW",
+      "segundos": 10.891500625002664,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 1,
+      "clasificador": "Regresión logística",
+      "representacion": "TF-IDF",
+      "segundos": 3.6081135000131326,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 1,
+      "clasificador": "Regresión logística",
+      "representacion": "CBOW",
+      "segundos": 0.9680039999948349,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 1,
+      "clasificador": "Regresión logística",
+      "representacion": "Skip-gram",
+      "segundos": 0.5357348749967059,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 1,
+      "clasificador": "MLP",
+      "representacion": "BoW",
+      "segundos": 52.29736570800014,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 1,
+      "clasificador": "MLP",
+      "representacion": "TF-IDF",
+      "segundos": 60.48150741599966,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 1,
+      "clasificador": "MLP",
+      "representacion": "CBOW",
+      "segundos": 3.9840974580001784,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 1,
+      "clasificador": "MLP",
+      "representacion": "Skip-gram",
+      "segundos": 2.04641445800371,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 2,
+      "clasificador": "Naive Bayes",
+      "representacion": "BoW",
+      "segundos": 0.17982879201008473,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 2,
+      "clasificador": "Naive Bayes",
+      "representacion": "TF-IDF",
+      "segundos": 0.1783376249950379,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 2,
+      "clasificador": "Naive Bayes",
+      "representacion": "CBOW",
+      "segundos": 0.15048420800303575,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 2,
+      "clasificador": "Naive Bayes",
+      "representacion": "Skip-gram",
+      "segundos": 0.19428704200254288,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 2,
+      "clasificador": "SVM lineal",
+      "representacion": "BoW",
+      "segundos": 185.5727407920058,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 2,
+      "clasificador": "SVM lineal",
+      "representacion": "TF-IDF",
+      "segundos": 4.064855999997235,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 2,
+      "clasificador": "SVM lineal",
+      "representacion": "CBOW",
+      "segundos": 5.343929249997018,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 2,
+      "clasificador": "SVM lineal",
+      "representacion": "Skip-gram",
+      "segundos": 3.73472741599835,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 2,
+      "clasificador": "Regresión logística",
+      "representacion": "BoW",
+      "segundos": 10.862628207993112,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 2,
+      "clasificador": "Regresión logística",
+      "representacion": "TF-IDF",
+      "segundos": 4.935601791992667,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 2,
+      "clasificador": "Regresión logística",
+      "representacion": "CBOW",
+      "segundos": 0.6955039159947773,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 2,
+      "clasificador": "Regresión logística",
+      "representacion": "Skip-gram",
+      "segundos": 0.4631835409963969,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 2,
+      "clasificador": "MLP",
+      "representacion": "BoW",
+      "segundos": 55.155002917003,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 2,
+      "clasificador": "MLP",
+      "representacion": "TF-IDF",
+      "segundos": 65.41896141700272,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 2,
+      "clasificador": "MLP",
+      "representacion": "CBOW",
+      "segundos": 1.9206313750037225,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 2,
+      "clasificador": "MLP",
+      "representacion": "Skip-gram",
+      "segundos": 4.43180933300755,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 3,
+      "clasificador": "Naive Bayes",
+      "representacion": "BoW",
+      "segundos": 0.17617004198837094,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 3,
+      "clasificador": "Naive Bayes",
+      "representacion": "TF-IDF",
+      "segundos": 0.1765405420010211,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 3,
+      "clasificador": "Naive Bayes",
+      "representacion": "CBOW",
+      "segundos": 0.14446137500635814,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 3,
+      "clasificador": "Naive Bayes",
+      "representacion": "Skip-gram",
+      "segundos": 0.1440716669894755,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 3,
+      "clasificador": "SVM lineal",
+      "representacion": "BoW",
+      "segundos": 197.26725008399808,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 3,
+      "clasificador": "SVM lineal",
+      "representacion": "TF-IDF",
+      "segundos": 4.378580582997529,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 3,
+      "clasificador": "SVM lineal",
+      "representacion": "CBOW",
+      "segundos": 6.240536875004182,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 3,
+      "clasificador": "SVM lineal",
+      "representacion": "Skip-gram",
+      "segundos": 3.7132276670017745,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 3,
+      "clasificador": "Regresión logística",
+      "representacion": "BoW",
+      "segundos": 10.57431737499428,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 3,
+      "clasificador": "Regresión logística",
+      "representacion": "TF-IDF",
+      "segundos": 3.5463331669889158,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 3,
+      "clasificador": "Regresión logística",
+      "representacion": "CBOW",
+      "segundos": 0.8636233330034884,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 3,
+      "clasificador": "Regresión logística",
+      "representacion": "Skip-gram",
+      "segundos": 1.4598030829947675,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 3,
+      "clasificador": "MLP",
+      "representacion": "BoW",
+      "segundos": 55.98142325000663,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 3,
+      "clasificador": "MLP",
+      "representacion": "TF-IDF",
+      "segundos": 65.28820570898824,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 3,
+      "clasificador": "MLP",
+      "representacion": "CBOW",
+      "segundos": 3.539136083010817,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 3,
+      "clasificador": "MLP",
+      "representacion": "Skip-gram",
+      "segundos": 2.1668287079955917,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 4,
+      "clasificador": "Naive Bayes",
+      "representacion": "BoW",
+      "segundos": 0.17983366599946748,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 4,
+      "clasificador": "Naive Bayes",
+      "representacion": "TF-IDF",
+      "segundos": 0.18090033299813513,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 4,
+      "clasificador": "Naive Bayes",
+      "representacion": "CBOW",
+      "segundos": 0.14911800000118092,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 4,
+      "clasificador": "Naive Bayes",
+      "representacion": "Skip-gram",
+      "segundos": 0.1793091250001453,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 4,
+      "clasificador": "SVM lineal",
+      "representacion": "BoW",
+      "segundos": 198.1812500829983,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 4,
+      "clasificador": "SVM lineal",
+      "representacion": "TF-IDF",
+      "segundos": 4.939739042005385,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 4,
+      "clasificador": "SVM lineal",
+      "representacion": "CBOW",
+      "segundos": 6.698847500010743,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 4,
+      "clasificador": "SVM lineal",
+      "representacion": "Skip-gram",
+      "segundos": 4.2371648749976885,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 4,
+      "clasificador": "Regresión logística",
+      "representacion": "BoW",
+      "segundos": 11.666914874993381,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 4,
+      "clasificador": "Regresión logística",
+      "representacion": "TF-IDF",
+      "segundos": 3.818087542007561,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 4,
+      "clasificador": "Regresión logística",
+      "representacion": "CBOW",
+      "segundos": 1.361321415999555,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 4,
+      "clasificador": "Regresión logística",
+      "representacion": "Skip-gram",
+      "segundos": 0.5852743750001537,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 4,
+      "clasificador": "MLP",
+      "representacion": "BoW",
+      "segundos": 74.63921208299871,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 4,
+      "clasificador": "MLP",
+      "representacion": "TF-IDF",
+      "segundos": 73.97063208300096,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 4,
+      "clasificador": "MLP",
+      "representacion": "CBOW",
+      "segundos": 2.6208922499936307,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 4,
+      "clasificador": "MLP",
+      "representacion": "Skip-gram",
+      "segundos": 2.9465437079925323,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 5,
+      "clasificador": "Naive Bayes",
+      "representacion": "BoW",
+      "segundos": 0.23193116699985694,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 5,
+      "clasificador": "Naive Bayes",
+      "representacion": "TF-IDF",
+      "segundos": 0.2333328749955399,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 5,
+      "clasificador": "Naive Bayes",
+      "representacion": "CBOW",
+      "segundos": 0.1808713339996757,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 5,
+      "clasificador": "Naive Bayes",
+      "representacion": "Skip-gram",
+      "segundos": 0.19607162500324193,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 5,
+      "clasificador": "SVM lineal",
+      "representacion": "BoW",
+      "segundos": 211.89897374999418,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 5,
+      "clasificador": "SVM lineal",
+      "representacion": "TF-IDF",
+      "segundos": 5.1184194999950705,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 5,
+      "clasificador": "SVM lineal",
+      "representacion": "CBOW",
+      "segundos": 6.103748708002968,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 5,
+      "clasificador": "SVM lineal",
+      "representacion": "Skip-gram",
+      "segundos": 4.3351092919911025,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 5,
+      "clasificador": "Regresión logística",
+      "representacion": "BoW",
+      "segundos": 10.469489999988582,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 5,
+      "clasificador": "Regresión logística",
+      "representacion": "TF-IDF",
+      "segundos": 4.0051010829920415,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 5,
+      "clasificador": "Regresión logística",
+      "representacion": "CBOW",
+      "segundos": 1.8340765830071177,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 5,
+      "clasificador": "Regresión logística",
+      "representacion": "Skip-gram",
+      "segundos": 1.3934624169924064,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 5,
+      "clasificador": "MLP",
+      "representacion": "BoW",
+      "segundos": 66.24133316701045,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 5,
+      "clasificador": "MLP",
+      "representacion": "TF-IDF",
+      "segundos": 76.5526048749889,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 5,
+      "clasificador": "MLP",
+      "representacion": "CBOW",
+      "segundos": 2.249789249995956,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 5,
+      "clasificador": "MLP",
+      "representacion": "Skip-gram",
+      "segundos": 2.0895124999951804,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 6,
+      "clasificador": "Naive Bayes",
+      "representacion": "BoW",
+      "segundos": 0.21795174998987932,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 6,
+      "clasificador": "Naive Bayes",
+      "representacion": "TF-IDF",
+      "segundos": 0.21961508299864363,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 6,
+      "clasificador": "Naive Bayes",
+      "representacion": "CBOW",
+      "segundos": 0.17156904200965073,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 6,
+      "clasificador": "Naive Bayes",
+      "representacion": "Skip-gram",
+      "segundos": 0.19353058400156442,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 6,
+      "clasificador": "SVM lineal",
+      "representacion": "BoW",
+      "segundos": 251.256241665993,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 6,
+      "clasificador": "SVM lineal",
+      "representacion": "TF-IDF",
+      "segundos": 5.06691970799875,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 6,
+      "clasificador": "SVM lineal",
+      "representacion": "CBOW",
+      "segundos": 6.241947540998808,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 6,
+      "clasificador": "SVM lineal",
+      "representacion": "Skip-gram",
+      "segundos": 4.370902084003319,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 6,
+      "clasificador": "Regresión logística",
+      "representacion": "BoW",
+      "segundos": 10.597930666990578,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 6,
+      "clasificador": "Regresión logística",
+      "representacion": "TF-IDF",
+      "segundos": 3.4294644580077147,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 6,
+      "clasificador": "Regresión logística",
+      "representacion": "CBOW",
+      "segundos": 0.7828010419907514,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 6,
+      "clasificador": "Regresión logística",
+      "representacion": "Skip-gram",
+      "segundos": 0.5590162919979775,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 6,
+      "clasificador": "MLP",
+      "representacion": "BoW",
+      "segundos": 76.78072495899687,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 6,
+      "clasificador": "MLP",
+      "representacion": "TF-IDF",
+      "segundos": 75.99820354199619,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 6,
+      "clasificador": "MLP",
+      "representacion": "CBOW",
+      "segundos": 2.225350708991755,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 6,
+      "clasificador": "MLP",
+      "representacion": "Skip-gram",
+      "segundos": 2.3442827079998096,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 7,
+      "clasificador": "Naive Bayes",
+      "representacion": "BoW",
+      "segundos": 0.21748391700384673,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 7,
+      "clasificador": "Naive Bayes",
+      "representacion": "TF-IDF",
+      "segundos": 0.21765991700522136,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 7,
+      "clasificador": "Naive Bayes",
+      "representacion": "CBOW",
+      "segundos": 0.20284291700227186,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 7,
+      "clasificador": "Naive Bayes",
+      "representacion": "Skip-gram",
+      "segundos": 0.19664737500716,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 7,
+      "clasificador": "SVM lineal",
+      "representacion": "BoW",
+      "segundos": 220.5060177500127,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 7,
+      "clasificador": "SVM lineal",
+      "representacion": "TF-IDF",
+      "segundos": 4.459749749992625,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 7,
+      "clasificador": "SVM lineal",
+      "representacion": "CBOW",
+      "segundos": 5.848223875000258,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 7,
+      "clasificador": "SVM lineal",
+      "representacion": "Skip-gram",
+      "segundos": 3.6278562090010382,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 7,
+      "clasificador": "Regresión logística",
+      "representacion": "BoW",
+      "segundos": 10.464815375002217,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 7,
+      "clasificador": "Regresión logística",
+      "representacion": "TF-IDF",
+      "segundos": 2.472654292010702,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 7,
+      "clasificador": "Regresión logística",
+      "representacion": "CBOW",
+      "segundos": 0.6886517499951879,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 7,
+      "clasificador": "Regresión logística",
+      "representacion": "Skip-gram",
+      "segundos": 0.47657958399213385,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 7,
+      "clasificador": "MLP",
+      "representacion": "BoW",
+      "segundos": 64.50998954199895,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 7,
+      "clasificador": "MLP",
+      "representacion": "TF-IDF",
+      "segundos": 55.32240983299562,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 7,
+      "clasificador": "MLP",
+      "representacion": "CBOW",
+      "segundos": 2.329410166988964,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 7,
+      "clasificador": "MLP",
+      "representacion": "Skip-gram",
+      "segundos": 2.6206473329948494,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 8,
+      "clasificador": "Naive Bayes",
+      "representacion": "BoW",
+      "segundos": 0.18567433400312439,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 8,
+      "clasificador": "Naive Bayes",
+      "representacion": "TF-IDF",
+      "segundos": 0.18795195799611975,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 8,
+      "clasificador": "Naive Bayes",
+      "representacion": "CBOW",
+      "segundos": 0.14316912498907186,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 8,
+      "clasificador": "Naive Bayes",
+      "representacion": "Skip-gram",
+      "segundos": 0.15529545799654443,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 8,
+      "clasificador": "SVM lineal",
+      "representacion": "BoW",
+      "segundos": 189.0141877089918,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 8,
+      "clasificador": "SVM lineal",
+      "representacion": "TF-IDF",
+      "segundos": 5.8626132079953095,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 8,
+      "clasificador": "SVM lineal",
+      "representacion": "CBOW",
+      "segundos": 5.985376832992188,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 8,
+      "clasificador": "SVM lineal",
+      "representacion": "Skip-gram",
+      "segundos": 4.036519000001135,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 8,
+      "clasificador": "Regresión logística",
+      "representacion": "BoW",
+      "segundos": 10.236665874996106,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 8,
+      "clasificador": "Regresión logística",
+      "representacion": "TF-IDF",
+      "segundos": 3.7571267089952016,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 8,
+      "clasificador": "Regresión logística",
+      "representacion": "CBOW",
+      "segundos": 0.8851743750128662,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 8,
+      "clasificador": "Regresión logística",
+      "representacion": "Skip-gram",
+      "segundos": 0.4938586670032237,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 8,
+      "clasificador": "MLP",
+      "representacion": "BoW",
+      "segundos": 56.454558584009646,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 8,
+      "clasificador": "MLP",
+      "representacion": "TF-IDF",
+      "segundos": 65.4495265000005,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 8,
+      "clasificador": "MLP",
+      "representacion": "CBOW",
+      "segundos": 2.7403765420021955,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 8,
+      "clasificador": "MLP",
+      "representacion": "Skip-gram",
+      "segundos": 3.2354509580036392,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 9,
+      "clasificador": "Naive Bayes",
+      "representacion": "BoW",
+      "segundos": 0.18370337500527967,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 9,
+      "clasificador": "Naive Bayes",
+      "representacion": "TF-IDF",
+      "segundos": 0.18140416700043716,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 9,
+      "clasificador": "Naive Bayes",
+      "representacion": "CBOW",
+      "segundos": 0.14724641699285712,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 9,
+      "clasificador": "Naive Bayes",
+      "representacion": "Skip-gram",
+      "segundos": 0.16269758300040849,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 9,
+      "clasificador": "SVM lineal",
+      "representacion": "BoW",
+      "segundos": 112.77474995800003,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 9,
+      "clasificador": "SVM lineal",
+      "representacion": "TF-IDF",
+      "segundos": 1.8532176250009798,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 9,
+      "clasificador": "SVM lineal",
+      "representacion": "CBOW",
+      "segundos": 2.5579914169939,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 9,
+      "clasificador": "SVM lineal",
+      "representacion": "Skip-gram",
+      "segundos": 1.7249921659968095,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 9,
+      "clasificador": "Regresión logística",
+      "representacion": "BoW",
+      "segundos": 5.560312041998259,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 9,
+      "clasificador": "Regresión logística",
+      "representacion": "TF-IDF",
+      "segundos": 2.2027152920054505,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 9,
+      "clasificador": "Regresión logística",
+      "representacion": "CBOW",
+      "segundos": 0.4445933749957476,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 9,
+      "clasificador": "Regresión logística",
+      "representacion": "Skip-gram",
+      "segundos": 0.3126235419913428,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 9,
+      "clasificador": "MLP",
+      "representacion": "BoW",
+      "segundos": 26.154932332996395,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 9,
+      "clasificador": "MLP",
+      "representacion": "TF-IDF",
+      "segundos": 30.26533641599235,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 9,
+      "clasificador": "MLP",
+      "representacion": "CBOW",
+      "segundos": 1.7740447910036892,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 9,
+      "clasificador": "MLP",
+      "representacion": "Skip-gram",
+      "segundos": 1.6792886250041192,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 10,
+      "clasificador": "Naive Bayes",
+      "representacion": "BoW",
+      "segundos": 0.0922396249952726,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 10,
+      "clasificador": "Naive Bayes",
+      "representacion": "TF-IDF",
+      "segundos": 0.09391250000044238,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 10,
+      "clasificador": "Naive Bayes",
+      "representacion": "CBOW",
+      "segundos": 0.08457637499668635,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 10,
+      "clasificador": "Naive Bayes",
+      "representacion": "Skip-gram",
+      "segundos": 0.08337449999817181,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 10,
+      "clasificador": "SVM lineal",
+      "representacion": "BoW",
+      "segundos": 72.53958024999883,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 10,
+      "clasificador": "SVM lineal",
+      "representacion": "TF-IDF",
+      "segundos": 1.9974209170031827,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 10,
+      "clasificador": "SVM lineal",
+      "representacion": "CBOW",
+      "segundos": 2.6319982910063118,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 10,
+      "clasificador": "SVM lineal",
+      "representacion": "Skip-gram",
+      "segundos": 1.768095874998835,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 10,
+      "clasificador": "Regresión logística",
+      "representacion": "BoW",
+      "segundos": 5.679379209002946,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 10,
+      "clasificador": "Regresión logística",
+      "representacion": "TF-IDF",
+      "segundos": 2.553593417003867,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 10,
+      "clasificador": "Regresión logística",
+      "representacion": "CBOW",
+      "segundos": 0.5079202920023818,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 10,
+      "clasificador": "Regresión logística",
+      "representacion": "Skip-gram",
+      "segundos": 0.38202341699798126,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 10,
+      "clasificador": "MLP",
+      "representacion": "BoW",
+      "segundos": 29.88872074999381,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 10,
+      "clasificador": "MLP",
+      "representacion": "TF-IDF",
+      "segundos": 30.88021120800113,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 10,
+      "clasificador": "MLP",
+      "representacion": "CBOW",
+      "segundos": 1.6977760839945404,
+      "advertencia_convergencia": false
+    },
+    {
+      "fold": 10,
+      "clasificador": "MLP",
+      "representacion": "Skip-gram",
+      "segundos": 0.8254176670016022,
+      "advertencia_convergencia": false
+    }
+  ],
+  "seleccion": {
+    "Clasificador": "SVM lineal",
+    "Representación": "TF-IDF",
+    "Folds": 10,
+    "Precisión macro media": 0.7728704689212806,
+    "Precisión macro DE": 0.012916896826734081,
+    "Recall macro media": 0.7713813483282996,
+    "Recall macro DE": 0.010855249612240448,
+    "F1 macro media": 0.771854049795405,
+    "F1 macro DE": 0.011373596268605414,
+    "Exactitud media": 0.8646018254495269,
+    "Exactitud DE": 0.015583341163378554,
+    "Kappa media": 0.7665184625409682,
+    "Kappa DE": 0.022397483776229986
+  },
+  "sha256": {
+    "detalle": "91071040462d5814dff1ac286c6fc534519934c9206b83d9b31f4756ae039a16",
+    "resumen": "0295f4f2e811376cbad846e1fe452ac2c348ff11125d9c5afa57a2db5d1bca9b",
+    "predicciones": "22435b1f5ab584be0f4cfded2c441d294322a4131fabfeb0f390b24602e7201d"
+  }
+}
