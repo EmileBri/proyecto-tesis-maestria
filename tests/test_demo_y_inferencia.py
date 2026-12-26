@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
-DIR_DEMO = RAIZ / "codigo" / "demo_sentimientos_agricolas"
+DIR_DEMO = RAIZ / "demo"
 if str(DIR_DEMO) not in sys.path:
     sys.path.insert(0, str(DIR_DEMO))
 

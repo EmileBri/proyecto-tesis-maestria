@@ -1,58 +1,51 @@
-# Notebooks del proyecto
+# Cuadernos Jupyter del proyecto
 
-Los cuadernos están numerados por etapa del flujo experimental.
+Todo el pipeline experimental está organizado en `24` cuadernos auto-contenidos divididos en siete etapas numeradas más un punto de entrada en la raíz. Ningún cuaderno depende de scripts externos del pipeline.
 
-## 01. Etiquetado y muestreo (`01_etiquetado/`)
+## Entrada principal
 
-- `muestrear_estandar_oro.ipynb`: reproduce el muestreo estratificado inicial de 999 reseñas sin sobrescribir la base oficial.
-- `explorar_configuracion_deepseek_v4_flash.ipynb`: pruebas exploratorias zero-shot con DeepSeek sobre una muestra disjunta del estándar de oro.
-- `etiquetar_deepseek_v4_flash_3clases.ipynb`: corrida reanudable con checkpoints para contraste inicial de etiquetado.
+- `00_inicio_y_demo.ipynb`: revisa el entorno, valida la presencia de las tablas maestras, prueba el motor local de `demo/` y permite abrir la interfaz web Gradio.
 
-## 02. Evaluación clásica y estándar de oro (`02_evaluacion/`)
+## 01. Datos y estándar de oro (`01_datos_y_estandar_oro/`)
 
-1. `evaluar_llms_locales.ipynb`: contraste del ensamble docente local contra anotación humana.
-2. `evaluar_balanceado.ipynb`: evaluación sobre la muestra balanceada (`n = 492`, 164 por clase).
-3. `comparar_llms_vanguardia.ipynb`: comparación contra modelos comerciales de frontera.
-4. `analizar_estandar_oro.ipynb`: acuerdo entre anotadores y distribución por clases.
-5. `linea_base_tfidf.ipynb` y `linea_base_bow_embeddings.ipynb`: comparativa de `BoW`, `TF-IDF`, `CBOW` y `Skip-gram` con clasificadores clásicos excluyendo las `927` reseñas del estándar de oro.
-6. `protocolo_80_20_ajuste_parametros.ipynb` y `evaluar_lstm_80_20.ipynb`: partición 80/20 (`45,744` desarrollo / `11,437` prueba interna) con ajuste de hiperparámetros por 10-CV y comparación con `LSTM`.
-7. `validacion_cruzada_10_folds.ipynb`: referencia histórica de pliegues agrupados por producto.
+1. `01_exploracion_corpus_agricola.ipynb`: embudo de filtrado de Amazon Reviews 2023 hasta las `58,108` reseñas de semillas de césped y revisión agronómica de `36` casos.
+2. `02_muestreo_y_formularios_oro.ipynb`: muestreo estratificado de `999` reseñas, selección de `30` anotadores válidos entre `34` envíos y arbitraje ciego de empates.
+3. `03_consolidacion_estandar_oro_927_y_492.ipynb`: auditoría de `Oro 927`, `72` exclusiones, acuerdo humano y construcción dinámica de `Oro 492`.
 
-## 03. Análisis estadístico (`03_analisis/`)
+## 02. Etiquetado con LLMs (`02_etiquetado_llm/`)
 
-- `01_analisis_estadistico_corpus_y_estandar_oro.ipynb`: diagnóstico del corpus, acuerdo humano y divergencia léxica.
-- `02_analisis_estadistico_modelos_y_generalizacion.ipynb`: pruebas estadísticas de comparación entre modelos (ANOVA, Tukey HSD, Friedman-Nemenyi, Wilcoxon, McNemar e intervalos Bootstrap).
-- `eda_agronomia.ipynb`: análisis exploratorio del dominio de semillas de pasto y césped.
+1. `01_comparativa_llms_anotadores.ipynb`: contraste de estrellas, modelos locales `1.5B-4B`, pesados `27B-32B`, modelos comerciales cerrados y el ensamble ganador `7B-9B`.
+2. `02_pseudoetiquetado_masivo_57k_colab.ipynb`: auditoría del pseudoetiquetado masivo de `57,181` reseñas, tratamiento de nulos y partición canónica `45,744 / 11,437`.
 
-## 04. Transformers y LLMs en GPU (`04_transformers/`)
+## 03. Modelos clásicos y secuenciales (`03_modelos_clasicos/`)
 
-- `metodologia_transformer.ipynb`: prototipo de ablación léxica frente a representaciones densas.
-- `entrenamiento_transformers_colab.ipynb`: ajuste fino de Transformers (`MiniLM`, `DistilBERT`) en Colab GPU.
-- `cuaderno_experimento_colab_transformers_espectral.ipynb` y versión ejecutada: integración de mezcla espectral `Fourier 1D` con control de regularización.
-- `linea_base_estudiantes_7b_9b_colab.ipynb` y `reanudar_linea_base_estudiantes_gemma_9b.ipynb`: inferencia y validación del ensamble docente 7B-9B (`Qwen2.5-7B`, `Llama-3.1-8B`, `Gemma-2-9B`).
-- `evaluar_llms_pesados_32b_colab.ipynb` y `reanudar_evaluar_llms_pesados_gemma27b.ipynb`: contraste contra modelos cuantizados de 27B-32B.
-- `etiquetado_masivo_vllm_colab.ipynb`: corrida masiva de pseudoetiquetado con aceleración GPU.
+1. `01_representaciones_y_clasificadores_clasicos.ipynb`: `16` combinaciones iniciales (`BoW`, `TF-IDF`, `Word2Vec 100D`) y segunda ronda de `TF-IDF` sobre `7B-9B`.
+2. `02_word2vec_300d_y_lstm_secuencial.ipynb`: `Word2Vec` CBOW y Skip-Gram (`300D`) con clasificadores lineales y `MLP`, junto con la red secuencial `LSTM`.
 
-## 05. Ajuste de hiperparámetros e híbridos (`05_ajuste_e_hibridos/`)
+## 04. Transformers y control de sobreajuste (`04_transformers_y_sweetspot/`)
 
-- `experimento_colab_reunion_2026_10_14.ipynb` (y salida ejecutada): exploración de sobreajuste, dropout y regularización espectral.
-- `experimento_integral_octubre_26_a100.ipynb`: barrido integral de arquitecturas en A100.
+1. `01_transformers_e_hibridos_h1_h4_colab.ipynb`: codificadores congelados, ajuste fino de `MiniLM-L6`, `MiniLM-L12` y `DistilBERT`, y los cuatro bloques híbridos `H1` a `H4`.
+2. `02_control_sobreajuste_sweetspot.ipynb`: barrido `Sweet Spot`, ablación de componentes de Fourier (`Re`, `Im`, magnitud y concatenación), pertinencia de pseudoetiquetas y frontera de velocidad en CPU.
+3. `03_exportacion_modelos_demo_v5_colab.ipynb`: verificación de los tres motores guardados en `demo/modelo_v5/` y medición de latencia local.
 
-## 06. Entorno y diagnóstico de hardware (`06_entorno_y_hardware/`)
+## 05. Operadores espectrales 1D (`05_operadores_espectrales/`)
 
-- `diagnostico_hardware_colab.ipynb` (y salida ejecutada): perfilado de VRAM, precisión mixta y latencia en Colab GPU (`reporte_hardware_colab.md`).
+1. `01_fundamentos_y_diagnostico_espectral.ipynb`: energía en `[PAD]`, retención de energía en `Kc = 64`, fuga de borde y valor predictivo por banda.
+2. `02_experimentos_12_variantes_y_fase_b_colab.ipynb`: cribado de `12` variantes (`V0` a `V11`) y validación a `10` pliegues de los cuatro finalistas.
+3. `03_fourier_1d_paso_a_paso.ipynb`: recorrido paso a paso de `Fourier FNet 1D (Kc = 64)` sobre la reseña real `idx = 40991`.
+4. `04_wavelet_haar_1d.ipynb`: suavizado por pares `Wavelet Haar 1D` con fuga exacta igual a cero en `[PAD]`.
+5. `05_dct_ii_1d.ipynb`: representación real con cosenos `DCT-II 1D`.
+6. `06_stft_ventana_corta_1d.ipynb`: espectrograma local mediante ventanas cortas `STFT 1D`.
+7. `07_fft_ifft_aprendible_1d.ipynb`: perfil aprendido del filtro espectral `FFT + IFFT (V6)`.
 
-## 07. Investigación de operadores espectrales 1D (`07_investigacion_espectral/`)
+## 06. Pasto v2 y transferencia fuera de dominio (`06_pasto_v2_y_ood/`)
 
-- `01_fundamentos_y_variantes_transformaciones_espectrales.ipynb`: diagnóstico de energía en `[PAD]` (`74.24%`), fenómeno de Gibbs y comparación `FFT` vs. `DCT-II` vs. `Wavelet Haar`.
-- `02_experimentos_variantes_espectrales_colab.ipynb`: cribado de 12 variantes espectrales (`V0`-`V11`) y validación completa a 10 folds de los finalistas (`V0`, `V2`, `V6`, `V9`).
-- `03_fourier_1d_paso_a_paso.ipynb`: recorrido paso a paso del bloque `Fourier 1D (Kc=64)` sobre una reseña real.
-- `04_wavelet_haar_1d.ipynb`: descomposición multiescala Haar 1D con fuga nula en relleno (`MSE = 0.00000`).
-- `05_dct_ii_1d.ipynb`: compactación energética real mediante `DCT-II 1D`.
-- `06_stft_ventana_corta_1d.ipynb`: análisis tiempo-frecuencia por ventanas locales (`STFT 1D`).
-- `07_fft_ifft_aprendible_1d.ipynb`: filtrado espectral aprendible en el dominio de la frecuencia (`FFT+IFFT`).
+1. `01_transferencia_ood_4familias.ipynb`: evaluación sin reentrenar en `4,000` reseñas de cuatro familias agrícolas.
+2. `02_pasto_v2_limpieza_contexto_y_piloto_ab.ipynb`: depuración de `57,181` a `52,683` reseñas, ficha de producto y piloto A/B en `Oro 927`.
+3. `03_pasto_v2_entrenamiento_v2a_v2b_y_ablacion.ipynb`: contraste de nueve modelos entre `v2a` (desbalanceado) y `v2b` (balanceado `1:1:1`) más la ablación clásica con contexto.
 
-## 08 y 09. Réplicas multidominio y contexto (`08_replica_vegetales/`, `09_comparativa_pasto_v2/`)
+## 07. Estadística, errores y réplicas (`07_estadistica_errores_y_replicas/`)
 
-- `08_replica_vegetales/01_piloto_ab_contexto_y_preparacion_vegetales.ipynb`: preparación de `125,907` reseñas de semillas de vegetales, piloto A/B de contexto (`n = 5,000`) y traducción `NLLB-200-1.3B`.
-- `09_comparativa_pasto_v2/01_comparativa_pasto_v1_vs_v2a_vs_v2b.ipynb`: contraste completo de `Pasto v1` frente a `v2a` (desbalanceado) y `v2b` (balanceado 1:1:1) en `Oro 927`, `Oro 492` y `OOD 4 familias`.
+1. `01_analisis_errores_oro927.ipynb`: origen de los `283` fallos de `Fourier 1D`, acuerdo humano (`3-0` frente a `2-1`) y predicción selectiva.
+2. `02_analisis_estadistico_corpus_y_modelos.ipynb`: pruebas KS, Friedman, Nemenyi, ANOVA con Tukey HSD (`alpha = 0.05`) e intervalos Bootstrap al `95%`.
+3. `03_replica_semillas_vegetales_125k.ipynb`: avance documentado de la réplica en semillas de vegetales (rama pausada).

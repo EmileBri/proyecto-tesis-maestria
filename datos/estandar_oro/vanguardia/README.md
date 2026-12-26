@@ -1,6 +1,6 @@
 # Etiquetas de LLMs de vanguardia
 
-Esta carpeta guarda las predicciones de LLMs comerciales de frontera sobre las 999 reseñas de la muestra estratificada, ejecutadas con el prompt de `codigo/etiquetado/prompt_etiquetado_vanguardia.md`.
+Esta carpeta guarda las predicciones de LLMs comerciales de frontera sobre las 999 reseñas de la muestra estratificada, ejecutadas con el prompt de `documentos/protocolo/prompts/prompt_etiquetado_vanguardia.md`.
 
 Sirven como referencia superior para medir qué tan lejos está el ensamble local (`Qwen2.5-1.5b`, `Gemma2-2b` y `Phi4-mini` en Ollama) de un modelo comercial en la misma tarea y bajo el mismo estándar de oro humano.
 

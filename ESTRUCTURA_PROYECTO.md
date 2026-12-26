@@ -1,56 +1,48 @@
 # Estructura del proyecto
 
-El proyecto se organiza en seis directorios principales.
+El repositorio rastreado se organiza en seis carpetas principales con un máximo de dos niveles de navegación para llegar rápido a cada cuaderno, tabla o herramienta.
 
 ## Carpetas activas
 
 | Ruta | Contenido |
 |---|---|
-| `codigo/` | Demo web y CLI v5.0, scripts analíticos, prompts de etiquetado, experimentos de modelado y réplicas multidominio |
-| `notebooks/` | Cuadernos numerados desde `01_etiquetado` hasta `09_comparativa_pasto_v2` |
-| `datos/` | Fuentes curadas, muestras del estándar de oro y particiones de `pasto_v2` |
-| `resultados/` | Tablas CSV/JSON de métricas, Sweet Spot 10-CV, pruebas estadísticas, ablaciones y figuras |
-| `documentos/` | Manuscrito académico LaTeX (`articulo_springer/`), protocolo de anotación y notas metodológicas |
-| `tests/` | Pruebas offline de inferencia, CLI, integridad del estándar de oro e invariantes espectrales |
+| `notebooks/` | Pipeline experimental completo en `24` cuadernos Jupyter auto-contenidos ordenados en siete etapas |
+| `demo/` | Aplicación web Gradio v5.0, motor de inferencia `motor_v5.py`, CLI, ejemplos HTML y clasificador lineal incluido |
+| `datos/` | Fuentes curadas, muestras del estándar de oro, metadatos y particiones |
+| `resultados/` | Tablas CSV y JSON de métricas, validación `10-CV`, pruebas estadísticas, ablaciones y figuras |
+| `documentos/` | Manuscrito académico LaTeX (`articulo_springer/`), protocolo de anotación, prompts y scripts de Google Forms |
+| `tests/` | Pruebas offline de inferencia, CLI, integridad del estándar de oro, operadores espectrales y cuadernos |
 
-## Rutas principales
+## Etapas dentro de `notebooks/`
 
-| Propósito | Ruta |
+| Ruta | Cuadernos incluidos |
 |---|---|
-| Demo web (Gradio) y CLI de inferencia | `codigo/demo_sentimientos_agricolas/` |
-| Prompts y utilidades de etiquetado | `codigo/etiquetado/` |
-| Experimentos (bloques 1-6, Sweet Spot, OOD, Word2Vec) | `codigo/experimentos/` |
-| Pipeline con contexto y ablaciones (`Pasto v2`) | `codigo/pasto_v2/` |
-| Réplica multidominio (`Semillas de Vegetales 125k`) | `codigo/vegetales/` |
-| Scripts analíticos y validación estadística | `codigo/analisis/` |
-| Evaluación clásica y estándar de oro | `notebooks/02_evaluacion/` |
-| Análisis estadístico formal (ANOVA, Tukey, Friedman) | `notebooks/03_analisis/` |
-| Transformers y LLMs en GPU (7B-9B y 27B-32B) | `notebooks/04_transformers/` |
-| Operadores espectrales 1D (Fourier, Haar, DCT-II, STFT, FFT+IFFT) | `notebooks/07_investigacion_espectral/` |
-| Réplica de vegetales y comparativa `Pasto v2` | `notebooks/08_replica_vegetales/`, `notebooks/09_comparativa_pasto_v2/` |
-| Manuscrito académico Springer (LaTeX) | `documentos/articulo_springer/` |
-| Resultados canónicos Sweet Spot 10-CV | `resultados/sweetspot_hiperparametros/` |
-| Resultados de investigación espectral 1D | `resultados/investigacion_espectral/` |
-| Resultados y pruebas estadísticas de `Pasto v2` | `resultados/pasto_v2/` |
-| Resultados oficiales del estándar de oro | `resultados/estandar_oro/` |
-| Figuras usadas en la documentación | `resultados/figuras/` |
+| `notebooks/00_inicio_y_demo.ipynb` | Entrada principal, revisión de integridad y prueba rápida del motor `demo/` |
+| `notebooks/01_datos_y_estandar_oro/` | Exploración del corpus, muestreo de formularios y consolidación de `Oro 927` y `Oro 492` |
+| `notebooks/02_etiquetado_llm/` | Comparativa de modelos anotadores y pseudoetiquetado masivo (`57,181` reseñas) |
+| `notebooks/03_modelos_clasicos/` | `BoW`, `TF-IDF`, `Word2Vec 300D` y red secuencial `LSTM` |
+| `notebooks/04_transformers_y_sweetspot/` | Ajuste fino de Transformers, híbridos `H1` a `H4`, `Sweet Spot` y exportación a `demo/modelo_v5/` |
+| `notebooks/05_operadores_espectrales/` | Fundamentos de `[PAD]`, doce variantes espectrales y guías de `Fourier 1D`, `Wavelet Haar`, `DCT-II`, `STFT` y `FFT+IFFT` |
+| `notebooks/06_pasto_v2_y_ood/` | Transferencia fuera de dominio (`4,000` reseñas) y experimento `Pasto v2` (`v2a` frente a `v2b`) |
+| `notebooks/07_estadistica_errores_y_replicas/` | Análisis de errores en `Oro 927`, pruebas estadísticas formales y réplica en semillas de vegetales (`125k`) |
 
 ## Convenciones técnicas
 
 1. Los datos originales no se editan; los derivados se guardan por experimento (`datos/pasto_v2/`, `datos/etiquetados/`).
 2. El estándar de oro oficial (`n = 927`, muestra balanceada `n = 492`) se usa solo como prueba externa y no participa en entrenamiento ni en búsqueda de hiperparámetros.
-3. El código, la CLI y las pruebas usan rutas relativas desde la raíz del proyecto.
+3. Los cuadernos, la demo, la CLI y las pruebas usan rutas relativas desde la raíz del proyecto.
 4. Las credenciales externas (`HF_TOKEN`) se leen desde variables de entorno (ver `.env.example`).
 
 ## Archivos de referencia
 
-- Estándar de oro oficial (927): `resultados/estandar_oro/estandar_oro_927.csv`
-- Muestra balanceada oficial (492): `resultados/estandar_oro/muestra_balanceada.csv`
+- Estándar de oro oficial (`927`): `resultados/estandar_oro/estandar_oro_927.csv`
+- Muestra balanceada oficial (`492`): `resultados/estandar_oro/muestra_balanceada.csv`
 - Comparativa con modelos comerciales: `resultados/estandar_oro/reporte_vanguardia.json`
-- Resumen Sweet Spot 10-CV: `resultados/sweetspot_hiperparametros/resumen_sweetspot_optimos.csv`
-- Fase B espectral 10-CV: `resultados/investigacion_espectral/nb2_faseB_10folds_resumen.csv`
+- Resumen Sweet Spot `10-CV`: `resultados/sweetspot_hiperparametros/resumen_sweetspot_optimos.csv`
+- Fase B espectral `10-CV`: `resultados/investigacion_espectral/nb2_faseB_10folds_resumen.csv`
 - Gate A/B de contexto (`Pasto v2`): `resultados/pasto_v2/02_gate_oro927_492_comparativa_ab.csv`
-- Tabla maestra `v1` vs. `v2a` vs. `v2b`: `resultados/pasto_v2/06_tabla_maestra_v1_vs_v2a_vs_v2b.csv`
-- Transferencia OOD (4 familias, `n = 4,000`): `resultados/pasto_v2/06_ood_4000_v1_vs_v2a_vs_v2b.csv`
+- Tabla maestra `v1` frente a `v2a` y `v2b`: `resultados/pasto_v2/06_tabla_maestra_v1_vs_v2a_vs_v2b.csv`
+- Transferencia OOD (`4` familias, `n = 4,000`): `resultados/pasto_v2/06_ood_4000_v1_vs_v2a_vs_v2b.csv`
 - Reporte de réplica en vegetales: `resultados/vegetales/00_REPORTE_VEGETALES_FASE1_Y_FASE2.md`
 - Criterio de consolidación (`n = 927`): `documentos/notas/criterio_consolidacion_n927.md`
+- Prompts y formularios: `documentos/protocolo/prompts/`, `documentos/protocolo/formularios_pasto_gs/`, `documentos/protocolo/formularios_vegetales_apps_script.gs`
