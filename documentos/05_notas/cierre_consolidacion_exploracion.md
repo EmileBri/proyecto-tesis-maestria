@@ -1,6 +1,6 @@
 # Cierre de consolidacion y exploracion adicional
 
-Actualizacion: 10 de agosto de 2026.
+Actualizacion: 10 de agosto de 2026 (metricas del ensamble local inicial 1.5B-4B, sustituido despues por el ensamble docente 7B-9B en `README.md`).
 Base oficial: 927 reseñas.
 Muestra balanceada: 492 reseñas, 164 por clase, semilla 42.
 

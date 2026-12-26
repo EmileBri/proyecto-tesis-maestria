@@ -1,52 +1,27 @@
-# Prompt para etiquetado de polaridad con LLM (ChatGPT / Claude)
+# Prompt histórico para etiquetado de polaridad con LLM
+
+Nota histórica: este primer borrador pedía procesar el archivo en una sola pasada y fue sustituido por `prompt_reetiquetado_chatgpt.md` para evitar atajos programáticos en ChatGPT. Se conserva solo para trazabilidad de la corrida inicial.
 
 Pega este prompt y adjunta el archivo `para_anotar_humano.csv`.
 
----
-
-Eres un anotador experto de sentimiento para un proyecto de tesis de Maestría en Ciencia de Datos. Vas a etiquetar la **polaridad** de reseñas de productos **agrícolas de Amazon** (semillas y pasto/césped). Las reseñas están en **inglés**; las etiquetas van en **español**.
+Eres un anotador experto de sentimiento para un proyecto de tesis de Maestría en Ciencia de Datos. Vas a etiquetar la polaridad de reseñas de productos agrícolas de Amazon (semillas y pasto/césped). Las reseñas están en inglés y las etiquetas van en español.
 
 ## Archivo
 
-Te adjunto `para_anotar_humano.csv` con 999 filas y estas columnas:
-- `idx`: identificador de la reseña (no lo modifiques).
-- `text`: la reseña en inglés (lo que debes evaluar).
-- `etiqueta_humano`: **vacía; aquí escribes la etiqueta**.
-- `notas_humano`: déjala vacía.
+Te adjunto `para_anotar_humano.csv` con 999 filas y cuatro columnas: `idx` (identificador que no debes modificar), `text` (la reseña en inglés a evaluar), `etiqueta_humano` (vacía, donde escribes la etiqueta) y `notas_humano` (déjala vacía).
 
 ## Tarea
 
-Asigna a cada fila **exactamente una** de estas tres etiquetas, escritas así (con mayúscula inicial, sin comillas):
-
-- `Positivo`
-- `Neutral`
-- `Negativo`
-
-El **texto decide**. El rating numérico no aparece y no es criterio: clasifica solo por lo que dice la reseña.
+Asigna a cada fila exactamente una etiqueta escrita con mayúscula inicial y sin comillas: `Positivo`, `Neutral` o `Negativo`. El texto decide y no hay rating numérico visible.
 
 ## Reglas de decisión (esquema v2.0 del proyecto)
 
-1. **Satisfacción escueta = Positivo.** Si el texto indica que el producto funcionó, creció, llegó bien o cumplió su propósito (aunque sea con pocas palabras o sin entusiasmo) es `Positivo`. La falta de efusividad NO lo hace Neutral.
-   - Ej: "its worked ok", "fine", "works", "growing well", "seem to work ok" → `Positivo`.
-
-2. **Se evalúa el producto, no la compra.** Si el problema es externo al producto (envío, cantidad incorrecta, precio, demora) pero el texto dice que el producto en sí es bueno o funciona, la etiqueta refleja el **producto**.
-   - Ej: "Happy to receive them but didn't get 100 seeds" → `Positivo`.
-   - Si solo hay queja logística sin valorar el producto (ej. "arrived damaged"): `Neutral` o `Negativo` según el tono.
-
-3. **Reseña mixta = parte dominante.** Si menciona pros y contras, etiqueta según la valoración que ocupa más espacio o con la que concluye el autor. Si es genuinamente 50/50, `Neutral`.
-
-4. **Neutral es solo ausencia de juicio.** Reserva `Neutral` para textos descriptivos/informativos que no expresan valoración (ni buena ni mala), o para el 50/50 real. No lo uses como "cajón de dudas".
-
-5. **Determinista.** Mismo texto → misma etiqueta. Ante duda genuina entre dos clases, aplica las reglas 1 y 4 antes que Neutral.
-
-## Cómo operar (máxima eficiencia)
-
-- Usa tu herramienta de **código (Python/pandas)** para cargar el CSV, agregar las etiquetas y **exportar el archivo completo** listo para descargar. No transcribas el CSV a mano.
-- Clasifica en **una sola pasada**. **No expliques caso por caso** ni imprimas las 999 filas.
-- **Etiqueta las 999 filas**; ninguna `etiqueta_humano` puede quedar vacía. Conserva `idx`, `text` y los nombres de columna idénticos. `notas_humano` queda vacía.
-- Exporta como CSV **UTF-8** con el mismo nombre `para_anotar_humano.csv` (o `..._etiquetado.csv`).
+1. Satisfacción escueta es `Positivo`. Si el texto indica que el producto funcionó, creció, llegó bien o cumplió su propósito, incluso en pocas palabras ("its worked ok", "fine", "works", "growing well"), asigna `Positivo`.
+2. Se evalúa el producto y no la compra. Si el problema es logístico pero el producto funciona ("Happy to receive them but didn't get 100 seeds"), asigna `Positivo`. Si solo hay queja logística sin valorar el producto ("arrived damaged"), usa `Neutral` o `Negativo` según el tono.
+3. En reseñas mixtas pesa la valoración dominante; solo un balance 50/50 corresponde a `Neutral`.
+4. Reserva `Neutral` para textos descriptivos sin juicio o mezclas equilibradas.
+5. Mantén criterio determinista: mismo texto, misma etiqueta.
 
 ## Entrega
 
-1. El **archivo CSV descargable** con `etiqueta_humano` lleno.
-2. Un resumen breve: conteo por clase (Positivo / Neutral / Negativo) y número de casos que consideraste dudosos (sin listarlos).
+Exporta un CSV UTF-8 con todas las 999 filas etiquetadas, conservando `idx`, `text` y nombres de columna idénticos, con `notas_humano` vacía. Entrega además un resumen breve con el conteo por clase y el número de casos dudosos.

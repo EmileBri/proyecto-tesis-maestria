@@ -27,13 +27,21 @@ try:
     from transformers import AutoConfig, AutoModel, AutoTokenizer
 
     TORCH_DISPONIBLE = True
-except ImportError:
+except (ImportError, OSError, RuntimeError):
     torch = None
     nn = None
     AutoConfig = None
     AutoModel = None
     AutoTokenizer = None
     TORCH_DISPONIBLE = False
+
+
+def _cargar_hf(cls, hf_tag: str):
+    """Intenta leer primero de la caché local para evitar consultas innecesarias."""
+    try:
+        return cls.from_pretrained(hf_tag, local_files_only=True)
+    except OSError:
+        return cls.from_pretrained(hf_tag)
 
 
 BASE = Path(__file__).resolve().parent
@@ -51,7 +59,7 @@ if TORCH_DISPONIBLE:
     class TransformerControlado(nn.Module):
         def __init__(self, hf_tag: str, dropout_p: float = 0.25, num_clases: int = 3):
             super().__init__()
-            cfg = AutoConfig.from_pretrained(hf_tag)
+            cfg = _cargar_hf(AutoConfig, hf_tag)
             for attr in (
                 "hidden_dropout_prob",
                 "attention_probs_dropout_prob",
@@ -84,7 +92,7 @@ if TORCH_DISPONIBLE:
             num_clases: int = 3,
         ):
             super().__init__()
-            cfg = AutoConfig.from_pretrained(hf_tag)
+            cfg = _cargar_hf(AutoConfig, hf_tag)
             cfg.hidden_dropout_prob = dropout_p
             cfg.attention_probs_dropout_prob = dropout_p
             self.encoder = AutoModel.from_config(cfg)
@@ -115,17 +123,17 @@ if TORCH_DISPONIBLE:
             hidden = self.encoder(input_ids=in_ids, attention_mask=att_mask).last_hidden_state
             mask = att_mask.unsqueeze(-1).expand(hidden.size()).float()
             fft_c = torch.fft.fft((hidden * mask).float(), dim=1)
-            if self.cutoff_kc < self.freq_mask.size(1):
-                fft_c = fft_c * self.freq_mask
+            seq_len = hidden.size(1)
+            if seq_len <= self.freq_mask.size(1):
+                fft_c = fft_c * self.freq_mask[:, :seq_len, :]
+            else:
+                # Si la secuencia supera max_len, conserva solo los primeros cutoff_kc índices.
+                fft_c[:, self.cutoff_kc :, :] = 0.0
             fft_real = self.spec_drop(fft_c.real).to(hidden.dtype)
             h_res = self.norm1(hidden + fft_real)
             h_out = self.norm2(h_res + self.ffn(h_res))
             pooled = torch.sum(h_out * mask, dim=1) / torch.clamp(mask.sum(dim=1), min=1e-9)
             return self.classifier(self.head_drop(pooled))
-
-
-    # Alias de compatibilidad con scripts históricos
-    H2FourierControlado = FourierFNet1DControlado
 
 
 class MotorSentimientosV5:
@@ -157,6 +165,10 @@ class MotorSentimientosV5:
             self.claves = claves_disponibles
             self.modelo_defecto = self.claves[0]
         else:
+            if not self.ruta_legacy.exists():
+                raise FileNotFoundError(
+                    f"No hay modelos disponibles en {self.dir_v5} ni respaldo clásico en {self.ruta_legacy}."
+                )
             self.es_v5 = False
             art = joblib.load(self.ruta_legacy)
             self._cache["legacy_v4"] = ("legacy", art["modelo"])
@@ -164,6 +176,7 @@ class MotorSentimientosV5:
                 "version": art["metadatos"].get("version", "4.0"),
                 "semilla": art["metadatos"].get("semilla", 42),
                 "entrenamiento_n": art["metadatos"].get("entrenamiento", 57181),
+                "oro_927_n": art["metadatos"].get("evaluacion", 927),
                 "ensamble_docente": "Ensamble local 1.5B-4B (v4.0)",
                 "modelos": {
                     "legacy_v4": {
@@ -177,7 +190,7 @@ class MotorSentimientosV5:
                             .get("protocolo_80_20", {})
                             .get("f1_macro_prueba", 0.0),
                             "oro927_f1": art["metadatos"]["metricas"]["f1_macro"],
-                            "brecha_tr_te": 0.1615,
+                            "brecha_tr_te": None,
                         },
                     }
                 },
@@ -189,7 +202,9 @@ class MotorSentimientosV5:
         return [(self.meta["modelos"][k]["nombre"], k) for k in self.claves]
 
     def info_modelo(self, clave: str | None = None) -> tuple[str, dict]:
-        clave_final = clave if clave in self.claves else self.modelo_defecto
+        if clave is not None and clave not in self.claves:
+            raise ValueError(f"Modelo no disponible: {clave}. Disponibles: {self.claves}")
+        clave_final = self.modelo_defecto if clave is None else clave
         return clave_final, self.meta["modelos"][clave_final]
 
     def _cargar(self, clave: str):
@@ -217,8 +232,10 @@ class MotorSentimientosV5:
                     cutoff_kc=cfg["cutoff_kc"],
                     max_len=cfg.get("max_len", 128),
                 )
-            else:
+            elif tipo == "transformer":
                 mod = TransformerControlado(hf_tag, dropout_p=cfg["dropout_p"])
+            else:
+                raise ValueError(f"Tipo de modelo no soportado: {tipo}")
             state_fp32 = {
                 k: v.float() if v.is_floating_point() else v
                 for k, v in ckpt["state_dict"].items()
@@ -226,7 +243,7 @@ class MotorSentimientosV5:
             mod.load_state_dict(state_fp32)
             mod.eval()
             if hf_tag not in self._tokenizadores:
-                self._tokenizadores[hf_tag] = AutoTokenizer.from_pretrained(hf_tag)
+                self._tokenizadores[hf_tag] = _cargar_hf(AutoTokenizer, hf_tag)
             self._cache[clave] = (
                 "torch",
                 (mod, self._tokenizadores[hf_tag], cfg.get("max_len", 128)),

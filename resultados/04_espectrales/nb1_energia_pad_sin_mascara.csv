@@ -1,0 +1,2 @@
+﻿n_resenas_dev,modelo_encoder,max_len,energia_pad_sin_mascara_pct,energia_pad_con_mascara_pct,diff_max_fft_con_mascara
+200,sentence-transformers/all-MiniLM-L6-v2,128,63.29,0.0,0.0

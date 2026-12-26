@@ -1,3 +1,9 @@
+"""Entrena y guarda el modelo de respaldo clásico histórico v4.0 (TF-IDF + regresión logística).
+
+Usa las 57,181 pseudoetiquetas del ensamble local 1.5B-4B (`resenas_llm_local_3clases.json`)
+excluyendo siempre el estándar de oro oficial (927). No reemplaza los modelos v5.0 en `modelo_v5/`.
+"""
+
 import argparse
 import hashlib
 import json
@@ -36,11 +42,14 @@ def cargar_datos(proyecto):
         ~reseñas["idx"].isin(gold["idx"]) & reseñas["text"].notna()
     ].copy()
 
-    assert len(reseñas) == 58_108, f"Se esperaban 58,108 reseñas; hay {len(reseñas):,}."
-    assert len(gold) == 927, f"Se esperaban 927 casos oficiales; hay {len(gold):,}."
-    assert len(entrenamiento) == 57_181, (
-        f"Se esperaban 57,181 reseñas de entrenamiento; hay {len(entrenamiento):,}."
-    )
+    if len(reseñas) != 58_108:
+        raise ValueError(f"Se esperaban 58,108 reseñas; hay {len(reseñas):,}.")
+    if len(gold) != 927:
+        raise ValueError(f"Se esperaban 927 casos oficiales; hay {len(gold):,}.")
+    if len(entrenamiento) != 57_181:
+        raise ValueError(
+            f"Se esperaban 57,181 reseñas de entrenamiento; hay {len(entrenamiento):,}."
+        )
     return entrenamiento, gold
 
 

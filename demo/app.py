@@ -3,53 +3,22 @@ import csv
 import re
 import tempfile
 from html import escape
-from html.parser import HTMLParser
 from pathlib import Path
 
 import gradio as gr
-import joblib
 import pandas as pd
 
+from html_amazon import extraer_pagina_archivo
 from motor_v5 import MotorSentimientosV5
 
 
 BASE = Path(__file__).resolve().parent
-RUTA_MODELO = BASE / "modelo" / "tfidf_regresion_logistica.joblib"
-LIMITE_HTML = 25 * 1024 * 1024
 MARGEN_REVISION = 0.15
 ETIQUETAS = ["Negativo", "Neutral", "Positivo"]
-GANCHOS = {
-    "reviewText": "texto",
-    "review-body": "texto",
-}
-ELEMENTOS_VACIOS = {
-    "area",
-    "base",
-    "br",
-    "col",
-    "embed",
-    "hr",
-    "img",
-    "input",
-    "link",
-    "meta",
-    "param",
-    "source",
-    "track",
-    "wbr",
-}
-RUIDO_AMAZON = (
-    "Brief content visible, double tap to read full content.",
-    "Full content visible, double tap to read brief content.",
-    "Leer más",
-    "Leer menos",
-    "Read more",
-    "Read less",
-)
 ESTILOS = {
-    "Negativo": {"clase": "negativo", "color": "#c62828"},
-    "Neutral": {"clase": "neutral", "color": "#b26a00"},
-    "Positivo": {"clase": "positivo", "color": "#188038"},
+    "Negativo": {"color": "#c62828"},
+    "Neutral": {"color": "#b26a00"},
+    "Positivo": {"color": "#188038"},
 }
 CSS = """
 .gradio-container {
@@ -137,139 +106,7 @@ CSS = """
 """
 
 
-class AmazonReviewParser(HTMLParser):
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.reseñas = []
-        self._en_reseña = False
-        self._profundidad_reseña = 0
-        self._campo = None
-        self._profundidad_campo = 0
-        self._actual = None
-        self.titulo_pagina = ""
-        self._en_titulo = False
-        self._partes_titulo = []
-
-    def handle_starttag(self, tag, attrs):
-        atributos = dict(attrs)
-        gancho = atributos.get("data-hook")
-
-        if not self._en_reseña:
-            if tag == "meta" and atributos.get("property") == "og:title":
-                self.titulo_pagina = atributos.get("content", "").strip()
-            elif tag == "title":
-                self._en_titulo = True
-            if gancho == "review":
-                self._en_reseña = True
-                self._profundidad_reseña = 1
-                self._actual = {"texto": []}
-            return
-
-        if tag in ELEMENTOS_VACIOS:
-            if tag == "br" and self._campo:
-                self._actual[self._campo].append(" ")
-            return
-
-        self._profundidad_reseña += 1
-        if self._campo:
-            self._profundidad_campo += 1
-        elif gancho in GANCHOS:
-            self._campo = GANCHOS[gancho]
-            self._profundidad_campo = 1
-
-    def handle_startendtag(self, tag, attrs):
-        if self._en_reseña and tag == "br" and self._campo:
-            self._actual[self._campo].append(" ")
-
-    def handle_data(self, data):
-        if self._en_titulo:
-            self._partes_titulo.append(data)
-        if self._en_reseña and self._campo:
-            self._actual[self._campo].append(data)
-
-    def handle_endtag(self, tag):
-        if tag == "title" and self._en_titulo:
-            self._en_titulo = False
-            if not self.titulo_pagina:
-                self.titulo_pagina = limpiar_texto(self._partes_titulo)
-        if not self._en_reseña:
-            return
-
-        if self._campo:
-            self._profundidad_campo -= 1
-            if self._profundidad_campo == 0:
-                self._campo = None
-
-        self._profundidad_reseña -= 1
-        if self._profundidad_reseña == 0:
-            self.reseñas.append(
-                {campo: limpiar_texto(partes) for campo, partes in self._actual.items()}
-            )
-            self._en_reseña = False
-            self._actual = None
-
-
-def limpiar_texto(partes):
-    texto = " ".join(parte.strip() for parte in partes if parte.strip())
-    for frase in RUIDO_AMAZON:
-        texto = texto.replace(frase, " ")
-    texto = re.sub(r"\s+", " ", texto).strip()
-    return texto
-
-
-def extraer_pagina_html(contenido):
-    parser = AmazonReviewParser()
-    parser.feed(contenido)
-    parser.close()
-
-    resultado = []
-    vistos = set()
-    for reseña in parser.reseñas:
-        texto = reseña["texto"]
-        if texto and texto not in vistos:
-            vistos.add(texto)
-            resultado.append({"texto": texto})
-    return {"titulo": parser.titulo_pagina, "reseñas": resultado}
-
-
-def extraer_resenas_html(contenido):
-    return extraer_pagina_html(contenido)["reseñas"]
-
-
-def validar_archivo_html(ruta):
-    archivo = Path(ruta)
-    if archivo.suffix.lower() not in {".html", ".htm"}:
-        raise ValueError("El archivo debe tener extensión .html o .htm.")
-    if archivo.stat().st_size > LIMITE_HTML:
-        raise ValueError("El HTML supera el límite de 25 MB.")
-    return archivo
-
-
-def limpiar_nombre_producto(titulo, archivo):
-    nombre = titulo.strip() if titulo else archivo.stem
-    nombre = re.sub(r"\s*[:|]\s*Amazon(?:\.[^\s]+)?.*$", "", nombre).strip()
-    return nombre[:140] or archivo.stem[:140]
-
-
-def extraer_pagina_archivo(ruta):
-    archivo = validar_archivo_html(ruta)
-    contenido = archivo.read_text(encoding="utf-8", errors="replace")
-    pagina = extraer_pagina_html(contenido)
-    pagina["producto"] = limpiar_nombre_producto(pagina["titulo"], archivo)
-    return pagina
-
-
-def extraer_resenas_archivo(ruta):
-    return extraer_pagina_archivo(ruta)["reseñas"]
-
-
-if not RUTA_MODELO.exists():
-    raise FileNotFoundError(
-        "Falta el modelo. Ejecuta primero: python entrenar_modelo.py"
-    )
-
 MOTOR = MotorSentimientosV5()
-METADATOS = MOTOR.meta
 
 
 def predecir(textos, modelo_clave=None):
@@ -378,7 +215,7 @@ def detalle_prediccion(resultado, numero=1):
     revision = resultado["requiere_revision"]
     estado = (
         "Revisión sugerida. Las dos clases principales están separadas por "
-        f"{resultado['margen']:.1%}, menos que el margen exploratorio de 15 %."
+        f"{resultado['margen']:.1%}, menos que el margen exploratorio de {MARGEN_REVISION:.0%}."
         if revision
         else "Sin señal de revisión. Las dos clases principales están separadas por "
         f"{resultado['margen']:.1%}."
@@ -474,35 +311,44 @@ def filas_exportacion(productos):
     return filas
 
 
+def _fmt_brecha(valor):
+    if valor is None:
+        return "no reportada"
+    return f"{valor * 100:+.2f} pp"
+
+
 def panel_modelo(modelo_clave=None):
     clave, info = MOTOR.info_modelo(modelo_clave)
     m_reaj = info["oro_927_reajuste"]
     cv = info["cv10_sweetspot"]
+    entrenamiento_n = MOTOR.meta.get("entrenamiento_n", 57181)
+    ensamble_doc = MOTOR.meta.get("ensamble_docente", "7B-9B")
+    oro_n = MOTOR.meta.get("oro_927_n", 927)
     filas = "".join(
         f"<tr><td>{escape(m['nombre'])}</td>"
         f"<td>{m['cv10_sweetspot']['val_f1']*100:.2f}%</td>"
         f"<td>{m['cv10_sweetspot']['test_f1']*100:.2f}%</td>"
         f"<td>{m['cv10_sweetspot']['oro927_f1']*100:.2f}%</td>"
-        f"<td>+{m['cv10_sweetspot']['brecha_tr_te']*100:.2f} pp</td></tr>"
+        f"<td>{_fmt_brecha(m['cv10_sweetspot'].get('brecha_tr_te'))}</td></tr>"
         for k in MOTOR.claves
         for m in [MOTOR.meta["modelos"][k]]
     )
     return f"""
     <h3>Modelo activo (v{escape(str(MOTOR.meta.get('version', '5.0')))})</h3>
-    <p>La plataforma opera con <strong>{escape(info['nombre'])}</strong>, reajustado sobre las {MOTOR.meta.get('entrenamiento_n', 57181):,} reseñas en inglés pseudoetiquetadas por el ensamble docente <strong>{escape(MOTOR.meta.get('ensamble_docente', '7B-9B'))}</strong>. Ninguna etiqueta humana del estándar de oro participó en el entrenamiento ni en la selección de hiperparámetros.</p>
-    <h3>Prueba externa con etiquetas humanas (Oro Oficial N=927)</h3>
+    <p>La plataforma opera con <strong>{escape(info['nombre'])}</strong>, reajustado sobre las {entrenamiento_n:,} reseñas en inglés pseudoetiquetadas por <strong>{escape(ensamble_doc)}</strong>. Ninguna etiqueta humana del estándar de oro participó en el entrenamiento ni en la selección de hiperparámetros.</p>
+    <h3>Prueba externa con etiquetas humanas (Oro Oficial N={oro_n})</h3>
     <div class="metricas-modelo">
       <div class="metrica-modelo"><strong>{m_reaj['exactitud']*100:.2f}%</strong>Exactitud (reajuste)</div>
       <div class="metrica-modelo"><strong>{m_reaj['f1_macro']*100:.2f}%</strong>F1 macro (reajuste)</div>
       <div class="metrica-modelo"><strong>{m_reaj['kappa']:.3f}</strong>Kappa (reajuste)</div>
     </div>
-    <p>Validación cruzada 10 folds (Sweet Spot, Train 100%): Val 10-CV <strong>{cv['val_f1']*100:.2f}%</strong>, Test interno <strong>{cv['test_f1']*100:.2f}%</strong>, Oro 927 medio <strong>{cv['oro927_f1']*100:.2f}%</strong>, brecha Train-Test <strong>+{cv['brecha_tr_te']*100:.2f} pp</strong>.</p>
-    <h3>Modelos vigentes integrados (Sweet Spot, 10 folds)</h3>
+    <p>Validación cruzada 10 folds (Train 100%): Val 10-CV <strong>{cv['val_f1']*100:.2f}%</strong>, Test interno <strong>{cv['test_f1']*100:.2f}%</strong>, Oro {oro_n} medio <strong>{cv['oro927_f1']*100:.2f}%</strong>, brecha Train-Test <strong>{_fmt_brecha(cv.get('brecha_tr_te'))}</strong>.</p>
+    <h3>Modelos vigentes integrados (10 folds)</h3>
     <table class="tabla-modelos">
-      <thead><tr><th>Modelo</th><th>Val 10-CV</th><th>Test (11,437)</th><th>Oro 927</th><th>Brecha Tr-Te</th></tr></thead>
+      <thead><tr><th>Modelo</th><th>Val 10-CV</th><th>Test (11,437)</th><th>Oro {oro_n}</th><th>Brecha Tr-Te</th></tr></thead>
       <tbody>{filas}</tbody>
     </table>
-    <p class="nota-confianza">Prototipo local complementario (semilla {MOTOR.meta.get('semilla', 42)}). No se conecta a Amazon ni usa calificación en estrellas. Evaluación sobre reseñas agrícolas en inglés.</p>
+    <p class="nota-alcance">Prototipo local complementario (semilla {MOTOR.meta.get('semilla', 42)}). No se conecta a Amazon ni usa calificación en estrellas. Evaluación sobre reseñas agrícolas en inglés.</p>
     """
 
 
@@ -510,13 +356,16 @@ def resumen_modelo_breve(modelo_clave=None):
     _, info = MOTOR.info_modelo(modelo_clave)
     m_reaj = info["oro_927_reajuste"]
     cv = info["cv10_sweetspot"]
+    entrenamiento_n = MOTOR.meta.get("entrenamiento_n", 57181)
+    ensamble_doc = MOTOR.meta.get("ensamble_docente", "7B-9B")
+    oro_n = MOTOR.meta.get("oro_927_n", 927)
     return f"""
     <div class="nota-modelo">
       <strong>Modelo activo (v{escape(str(MOTOR.meta.get('version', '5.0')))}): {escape(info['nombre'])}.</strong>
-      Reajustado con 57,181 pseudoetiquetas del ensamble 7B-9B (sin fuga de Oro).
-      Evaluación externa en Oro Oficial (927): <strong>{m_reaj['f1_macro']*100:.2f}% F1 macro</strong> y
-      <strong>{m_reaj['kappa']:.3f} kappa</strong> (Sweet Spot 10-CV: {cv['oro927_f1']*100:.2f}% Oro 927,
-      brecha +{cv['brecha_tr_te']*100:.2f} pp). Las estrellas no intervienen.
+      Reajustado con {entrenamiento_n:,} pseudoetiquetas ({escape(ensamble_doc)}, sin fuga de Oro).
+      Evaluación externa en Oro Oficial ({oro_n}): <strong>{m_reaj['f1_macro']*100:.2f}% F1 macro</strong> y
+      <strong>{m_reaj['kappa']:.3f} kappa</strong> (10-CV: {cv['oro927_f1']*100:.2f}% Oro {oro_n},
+      brecha {_fmt_brecha(cv.get('brecha_tr_te'))}). Las estrellas no intervienen.
     </div>
     """
 
@@ -537,7 +386,7 @@ def clasificar_texto(texto, modelo_clave=None):
     }
     ruta_csv = guardar_csv(filas_exportacion([producto]), "resena")
     etiqueta, reseña, estado = detalle_prediccion(resultado)
-    return etiqueta, reseña, estado, ruta_csv
+    return etiqueta, gr.update(value=reseña, visible=True), estado, ruta_csv
 
 
 def clasificar_html(archivo, modelo_clave=None):
@@ -570,7 +419,7 @@ def clasificar_html(archivo, modelo_clave=None):
 
 
 def comparar_productos(archivos, modelo_clave=None):
-    if isinstance(archivos, str):
+    if isinstance(archivos, (str, Path)):
         archivos = [archivos]
     archivos = [archivo for archivo in (archivos or []) if archivo]
     if not 2 <= len(archivos) <= 5:
@@ -599,17 +448,22 @@ def comparar_productos(archivos, modelo_clave=None):
 
 
 def construir_demo():
-    with gr.Blocks(title="Demo de sentimientos agrícolas") as demo:
+    with gr.Blocks(title="Demo de sentimientos agrícolas", delete_cache=(3600, 3600)) as demo:
         gr.Markdown(
             "# Análisis de sentimiento en reseñas agrícolas\n"
             "Carga una página guardada de Amazon. La demo extrae las reseñas visibles "
             "y las clasifica como Positivo, Neutral o Negativo.",
             elem_classes=["encabezado-demo"],
         )
+        etiqueta_selector = (
+            "Modelo clasificador activo (Sweet Spot 7B-9B)"
+            if MOTOR.es_v5
+            else "Modelo clasificador activo (respaldo clásico v4.0)"
+        )
         selector_modelo = gr.Dropdown(
             choices=MOTOR.opciones_dropdown(),
             value=MOTOR.modelo_defecto,
-            label="Modelo clasificador activo (Sweet Spot 7B-9B)",
+            label=etiqueta_selector,
         )
         nota_modelo_html = gr.HTML(resumen_modelo_breve(MOTOR.modelo_defecto))
 

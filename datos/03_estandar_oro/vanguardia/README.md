@@ -37,4 +37,4 @@ SHA-256 de la corrida activa de GPT-5.6 Sol Medium:
 
 ## Agregar otro modelo
 
-Deja el CSV aquí con el nombre técnico del modelo (por ejemplo, `gemini.csv`) y las mismas columnas. `notebooks/02_evaluacion/comparar_llms_vanguardia.ipynb` lee la carpeta con glob; si el nombre necesita una etiqueta especial, agrégala al mapa de nombres del notebook.
+Deja el CSV aquí con el nombre técnico del modelo (por ejemplo, `gemini.csv`) y las mismas columnas. `notebooks/02_etiquetado_llm/01_comparativa_llms_anotadores.ipynb` documenta la comparativa contra el estándar de oro.

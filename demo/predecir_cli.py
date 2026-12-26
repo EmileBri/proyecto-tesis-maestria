@@ -25,7 +25,7 @@ from motor_v5 import MotorSentimientosV5
 
 
 def _extraer_html(ruta_html: Path) -> list[str]:
-    from app import extraer_resenas_archivo
+    from html_amazon import extraer_resenas_archivo
 
     return [r["texto"] for r in extraer_resenas_archivo(ruta_html)]
 
@@ -89,14 +89,18 @@ def main(argv: list[str] | None = None) -> int:
     if args.texto:
         textos.extend(t.strip() for t in args.texto if t and t.strip())
     if args.html:
-        if not args.html.exists():
-            parser.error(f"No se encontró el archivo HTML: {args.html}")
-        textos.extend(_extraer_html(args.html))
+        try:
+            textos.extend(_extraer_html(args.html))
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
 
     if not textos:
         parser.error("Proporciona al menos --texto, --html o --listar-modelos.")
 
-    clave_usada, info = motor.info_modelo(args.modelo)
+    try:
+        clave_usada, info = motor.info_modelo(args.modelo)
+    except ValueError as exc:
+        parser.error(str(exc))
     resultados = motor.predecir(textos, clave=clave_usada)
 
     if args.salida_json:

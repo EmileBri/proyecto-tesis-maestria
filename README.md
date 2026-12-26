@@ -8,7 +8,7 @@ Licencia: [MIT](LICENSE).
 
 El ensamble docente abierto 7B-9B (`Qwen2.5-7B`, `Llama-3.1-8B` y `Gemma-2-9B`) obtiene `69.70%` de F1 macro en el Estándar de Oro oficial (`n = 927`) y `73.63%` en la muestra balanceada (`n = 492`). Supera por `+9.98 pp` a la regla directa de estrellas (`59.72%`) y empata al mejor modelo comercial evaluado (`73.60%` en `Oro 492`).
 
-Al añadir el título y la ficha técnica del producto al prompt, la exactitud del ensamble docente en `Oro 927` sube de `69.69%` a `72.17%` (`kappa` de `0.525` a `0.554`; unanimidad 3/3 de `74.97%` a `77.35%`). En la réplica de semillas de vegetales (`n = 5,000`), el mismo contexto eleva la unanimidad de `81.68%` a `84.78%` (`McNemar p = 2.13e-8`).
+Al comparar `v1` original sin contexto frente a `v2` depurado con título y ficha técnica del producto (`02_gate_oro927_492_comparativa_ab.csv`), la exactitud del ensamble docente en `Oro 927` sube de `69.69%` a `72.17%` (`kappa` de `0.525` a `0.554`; unanimidad 3/3 de `74.97%` a `77.35%`; `McNemar p = 0.0469`). Aislado dentro de `v2` depurado (`sin contexto` frente a `con contexto`), la exactitud pasa de `70.44%` a `72.17%` (`McNemar p = 0.1949`), mientras el F1 macro varía de `70.79%` a `70.30%`. En la réplica de semillas de vegetales (`n = 5,000`), añadir el contexto eleva la unanimidad de `81.68%` a `84.78%` (`McNemar p = 2.13e-8`).
 
 En destilación, `Fourier FNet 1D (Kc=64)` alcanza `68.18%` de F1 macro en `Oro 927` (`-0.10 pp` frente a `MiniLM-L12`, con `68.28%`), pero infiere `2.17x` más rápido en CPU (`6.85 ms` frente a `14.85 ms` por reseña). En la extensión de operadores espectrales, `Wavelet Haar 1D` (`0` parámetros adicionales en el operador) logra fuga exacta de `0.00000` en posiciones de relleno (`[PAD]`) y `69.45%` en ensamble de 10 pliegues sobre `Oro 927`.
 
@@ -42,7 +42,7 @@ Muchas quejas en reseñas agrícolas dependen de las especificaciones del produc
 
 ### Enmascaramiento previo a la transformada espectral
 
-En secuencias cortas rellenadas a `max_len = 128`, los tokens `[PAD]` sin máscara concentran `74.24%` de la energía espectral. Multiplicar las representaciones ocultas por la máscara de atención antes de calcular `FFT 1D` o `Wavelet Haar 1D` elimina ese ruido y estabiliza el entrenamiento.
+En secuencias cortas rellenadas a `max_len = 128`, una muestra de `200` reseñas reales de desarrollo con `all-MiniLM-L6-v2` congelado concentra `63.29%` de su energía en posiciones `[PAD]` cuando no se aplica máscara previa ([nb1_energia_pad_sin_mascara.csv](resultados/04_espectrales/nb1_energia_pad_sin_mascara.csv)). Multiplicar las representaciones ocultas por la máscara de atención antes de calcular `FFT 1D` o `Wavelet Haar 1D` reduce esa energía espuria a `0.00%` y estabiliza el entrenamiento.
 
 ![Arquitectura del bloque espectral Fourier 1D](resultados/00_figuras/arquitectura_fourier_1d.png)
 
@@ -52,8 +52,8 @@ En secuencias cortas rellenadas a `max_len = 128`, los tokens `[PAD]` sin másca
 
 | Sistema evaluado | F1 Macro Oro 927 | Exactitud Oro 927 | Kappa Oro 927 | F1 Macro Oro 492 | Fuente |
 |---|---:|---:|---:|---:|---|
-| Heurística directa de estrellas | 59.72% | - | - | - | `resultados/07_bloques_detalle/` |
-| Ensamble local ligero (1.5B-4B) | 62.34% | - | - | 68.90% | `resultados/01_estandar_oro/` |
+| Heurística directa de estrellas | 59.72% | 67.85% | 0.4193 | 58.42% | `resultados/06_estadistica/nb2_ic95_bootstrap_oro927_492.csv` |
+| Ensamble local ligero (1.5B-4B) | 62.34% | 62.89% | 0.4453 | 68.93% | `resultados/01_estandar_oro/` y `resultados/06_estadistica/` |
 | Qwen2.5-7B-Instruct (solo texto) | 67.17% | 68.39% | 0.5023 | 72.55% | `resultados/05_pasto_v2/02_gate_oro927_492_comparativa_ab.csv` |
 | Meta-Llama-3.1-8B-Instruct (solo texto) | 67.48% | 66.56% | 0.4844 | 70.45% | `resultados/05_pasto_v2/02_gate_oro927_492_comparativa_ab.csv` |
 | Gemma-2-9B-It (solo texto) | 69.45% | 69.80% | 0.5227 | 72.50% | `resultados/05_pasto_v2/02_gate_oro927_492_comparativa_ab.csv` |
@@ -72,6 +72,8 @@ En secuencias cortas rellenadas a `max_len = 128`, los tokens `[PAD]` sin másca
 | `Fourier FNet 1D (Kc=64, p=0.15)` | 83.78% | 84.20% | +4.41 pp | 68.18% | 71.86% | 79.15% | 6.85 ms |
 | `MiniLM-L12 (p=0.25)` | 85.03% | 85.16% | +3.50 pp | 68.28% | 72.27% | 80.74% | 14.85 ms |
 
+Nota de hardware: las latencias de CPU (`6.85 ms` y `14.85 ms`) corresponden al equipo local de benchmark, mientras que la Fase B espectral en CPU de Colab registró `18.28 ms` para `MiniLM-L6`.
+
 ![Frontera de Pareto: acuerdo humano frente a latencia en CPU](resultados/00_figuras/pareto_latencia_cpu.png)
 
 ### 3. Investigación de variantes espectrales 1D (Fase B, 10 pliegues sobre MiniLM-L6)
@@ -79,15 +81,15 @@ En secuencias cortas rellenadas a `max_len = 128`, los tokens `[PAD]` sin másca
 | Variante espectral | Params extra operador | Val 10-CV | Test interno | Oro 927 media | Oro 927 ensamble 10F | Oro 492 media | Fuga en `[PAD]` (MSE) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `V0: MiniLM-L6 Base` | 0 | 84.14% | 84.46% | 67.81% | 68.64% | 71.69% | Sin dato |
-| `V2: Fourier 1D Re(FFT), Kc=64` | 0 | 83.77% | 84.21% | 68.13% | 68.44% | 71.81% | 0.05685 |
+| `V2: Fourier 1D Re(FFT), Kc=64` | 0 | 83.77% | 84.21% | 68.13% | 68.44% | 71.81% | 0.05685 (ref. FFT k<32) |
 | `V9: Wavelet Haar 1D (sin d1)` | 0 | 84.15% | 84.61% | 68.19% | 69.45% | 71.83% | 0.00000 |
-| `V6: FFT+IFFT Aprendible (Kc=64)` | 49,152 | 84.10% | 84.54% | 68.47% | 69.47% | 72.17% | 0.03316 (ref. DCT-II) |
+| `V6: FFT+IFFT Aprendible (Kc=64)` | 49,152 | 84.10% | 84.54% | 68.47% | 69.47% | 72.17% | Sin dato (ref. DCT-II Kc=64: 0.03316) |
 
 ![Comparativa visual de variantes espectrales 1D](resultados/00_figuras/comparativa_variantes_espectrales.png)
 
 ### 4. Réplicas controladas (`Pasto v2` y `Semillas de Vegetales 125k`)
 
-En `Pasto v2` (`52,683` reseñas depuradas con metadatos de producto) se contrastaron el régimen natural desbalanceado (`v2a`, `37,931` train/pliegue) y el régimen balanceado 1:1:1 (`v2b`, `8,656` train/pliegue). El balanceo `v2b` recupera la clase `Neutral` y la transferencia OOD: `MiniLM-L12` llega a `78.48%` en OOD 3k, `Wavelet Haar 1D` a `72.87%` en `Oro 492` (ensamble) y `FFT+IFFT Aprendible` a `73.06%`.
+En `Pasto v2` (`52,683` reseñas depuradas con metadatos de producto) se contrastaron el régimen natural desbalanceado (`v2a`, `37,931 a 37,932` train/pliegue) y el régimen balanceado 1:1:1 (`v2b`, `8,655 a 8,658` train/pliegue, según el pliegue). El balanceo `v2b` recupera la clase `Neutral` y la transferencia OOD: `MiniLM-L12` llega a `78.48%` en OOD 3k, `Wavelet Haar 1D` a `72.87%` en `Oro 492` (ensamble) y `FFT+IFFT Aprendible` a `73.06%`.
 
 En semillas de vegetales (`125,907` reseñas brutas depuradas a `113,867`, con `14,986` productos) se apartaron `5,000` reseñas estratificadas, traducidas al español con `facebook/nllb-200-distilled-1.3B` y preparadas para 100 formularios ciegos automatizados (`documentos/04_protocolo/formularios_vegetales_apps_script.gs`). Las `108,867` reseñas restantes avanzaron con el ensamble 7B-9B, con `93.40%` de acuerdo directo entre Qwen y Llama y `7,181` desacuerdos resueltos por Gemma-2-9B.
 
@@ -97,7 +99,7 @@ En semillas de vegetales (`125,907` reseñas brutas depuradas a `113,867`, con `
 
 Combinar tres modelos abiertos de 7B a 9B (`Qwen2.5`, `Llama 3.1` y `Gemma 2`) por voto mayoritario sobre logits redujo la varianza respecto al bloque cuantizado de 27B-32B (`64.69%`) y permitió correr las pruebas en Colab GPU sin costo por token.
 
-Añadir la ficha del producto ayuda al docente LLM, pero perjudica al estudiante léxico. En la ablación registrada en `resultados/05_pasto_v2/07_ablation_ctx_clasico_resumen.csv`, concatenar metadatos a la entrada de `TF-IDF + LinearSVC` bajó el F1 en `Oro 927` de `61.75%` a `58.27%` (`v2a`), ya que el vocabulario técnico del catálogo diluye los términos de polaridad.
+Añadir la ficha del producto ayuda al docente LLM, pero perjudica al estudiante léxico. En la ablación controlada de `resultados/05_pasto_v2/07_ablation_ctx_clasico_resumen.csv`, concatenar metadatos a la entrada de `TF-IDF + LinearSVC` bajó el F1 de ensamble en `Oro 927` de `59.72%` a `58.27%` (`-1.45 pp` en `v2a`), ya que el vocabulario técnico del catálogo diluye los términos de polaridad. En `06_tabla_maestra_v1_vs_v2a_vs_v2b.csv`, la corrida independiente sin ficha (`v2a_desbalanceada`) alcanza `61.75%`.
 
 El acuerdo promedio entre anotadores humanos en el estándar de oro es `76.09%`, con la mayoría de los desacuerdos en reseñas mixtas o breves de la clase `Neutral`. Al aplicar predicción selectiva por margen de confianza sobre el `70%` de casos con mayor certeza, la exactitud de `Fourier 1D` sube de `69.47%` a `77.66%`. Los formularios humanos mostraron inglés y español mientras los modelos evalúan solo inglés, y las exclusiones por `[texto original no disponible]` no fueron aleatorias.
 

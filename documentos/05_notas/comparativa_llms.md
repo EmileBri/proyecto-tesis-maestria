@@ -1,5 +1,7 @@
 # Comparativa de LLMs: modelos evaluados y reemplazos (julio 2026)
 
+Nota: este registro corresponde a la evaluación inicial del ensamble local 1.5B-4B (v4.0), sustituido posteriormente por el ensamble abierto 7B-9B (`Qwen2.5-7B`, `Llama-3.1-8B` y `Gemma-2-9B`) documentado en `README.md`.
+
 El desempeño frente al humano proviene de la base consolidada humano-LLM con texto utilizable (`n = 927`). La muestra inicial fue de 999 reseñas y 998 recibieron anotación humana, pero las métricas principales usan los 927 casos que cumplen los criterios de inclusión. Las cifras de modelos nuevos corresponden a benchmarks generales (MMLU, HumanEval), que no predicen el rendimiento en reseñas agrícolas en inglés; cualquier reemplazo requiere validación directa contra el estándar de oro.
 
 ## Modelos iniciales evaluados en local

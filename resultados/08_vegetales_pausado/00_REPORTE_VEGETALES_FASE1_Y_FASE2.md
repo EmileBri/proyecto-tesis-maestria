@@ -1,7 +1,7 @@
 # Reporte de preparación, piloto A/B de contexto y pseudoetiquetado: Semillas de Vegetales (`Seeds - Vegetables`)
 
 Fecha: 7 de diciembre de 2026.  
-Directorio de datos aislado: `datos/06_vegetales_pausado/` (sin modificar el corpus canónico `Seeds - Grasses`).  
+Rama pausada (no modifica el corpus canónico `Seeds - Grasses`).  
 Traducción al español: `facebook/nllb-200-distilled-1.3B`. Precisión en piloto A/B: `T4 NF4-4bit FP16`.
 
 ## 1. Extracción de metadatos y limpieza
@@ -30,7 +30,7 @@ Al incorporar el contexto del producto, `457` de `5,000` reseñas (`9.14%`) camb
 El voto mayoritario `voto_ensamble_7b9b` cubre las `108,867` reseñas restantes sin traslape con el Oro de `5,000`:
 
 - `Qwen2.5-7B` (`108,867/108,867`) y `Llama-3.1-8B` (`108,867/108,867`) en `BF16` nativo coincidieron en `93.40%` (`101,686` casos).
-- `Gemma-2-9B` (`BF16`) resolvió `7,181 / 7,181` (`100%`) de los desacuerdos `Qwen != Llama` y evaluó `36,000` filas adicionales de acuerdo (`97.77%` de coincidencia, proyectando `~91.32%` de unanimidad 3/3 global).
+- `Gemma-2-9B` (`BF16`) resolvió `7,181 / 7,181` (`100%`) de los desacuerdos `Qwen != Llama` y evaluó `46,819` filas adicionales de acuerdo (`54,000` evaluaciones guardadas en el checkpoint local; restan `54,867` filas pendientes si se reactiva la rama).
 - Empates exactos de 3 vías: `281` (`0.26%`).
 
 | Clase asignada | Reseñas | Proporción | Acuerdo directo `Qwen == Llama` |

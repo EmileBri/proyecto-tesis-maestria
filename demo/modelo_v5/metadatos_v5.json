@@ -55,9 +55,9 @@
       "archivo": "minilm_l12_p025.pt",
       "tipo": "transformer",
       "oro_927_reajuste": {
-        "exactitud": 0.7033,
-        "f1_macro": 0.6867,
-        "kappa": 0.522
+        "exactitud": 0.7044,
+        "f1_macro": 0.6878,
+        "kappa": 0.524
       },
       "oro_492_reajuste": {
         "exactitud": 0.7256,

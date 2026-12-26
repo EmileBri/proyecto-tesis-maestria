@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gold Standard — Análisis de Sentimiento en Productos Agrícolas</title>
+    <title>Gold Standard: Análisis de Sentimiento en Productos Agrícolas</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -182,6 +182,9 @@
     </style>
 </head>
 <body>
+<p style="background:#fff3cd;border:1px solid #d6b656;padding:10px 14px;border-radius:6px;margin-bottom:24px;font-size:0.92em;">
+  <strong>Protocolo piloto histórico (v1.0, N=130):</strong> este documento describe el piloto inicial con un anotador principal. Fue reemplazado por el protocolo de triple anotación ciega sobre 999 reseñas (estándar oficial Oro 927) documentado en <code>README.md</code> y en <code>documentos/05_notas/criterio_consolidacion_n927.md</code>.
+</p>
 
 <!-- ══════════════════════════════════════════════
      PORTADA
@@ -198,7 +201,7 @@
 <!-- ══════════════════════════════════════════════
      1. OBJETIVO
 ══════════════════════════════════════════════ -->
-<div class="section-header">1 — Objetivo</div>
+<div class="section-header">1. Objetivo</div>
 
 <div class="info-box">
     <div class="box-title">Objetivo general</div>
@@ -208,7 +211,7 @@
 <!-- ══════════════════════════════════════════════
      2. ESQUEMA DE CLASES
 ══════════════════════════════════════════════ -->
-<div class="section-header">2 — Esquema de Clases</div>
+<div class="section-header">2. Esquema de Clases</div>
 
 <div class="subsection-header">2.1 Definición de clases</div>
 
@@ -238,14 +241,14 @@
 <div class="subsection-header">2.2 Regla de desempate</div>
 
 <div class="rule-box">
-    <div class="rule-title">Regla — Texto prevalece sobre rating numérico</div>
+    <div class="rule-title">Regla: Texto prevalece sobre rating numérico</div>
     <p>Cuando el rating numérico y el texto contradigan (ej. 4 estrellas pero texto negativo), <strong>el texto prevalece</strong>. El rating es contexto, no criterio de decisión.</p>
 </div>
 
 <!-- ══════════════════════════════════════════════
      3. ESTRATEGIA DE MUESTREO
 ══════════════════════════════════════════════ -->
-<div class="section-header">3 — Estrategia de Muestreo</div>
+<div class="section-header">3. Estrategia de Muestreo</div>
 
 <div class="badge-line">
     <span class="badge">Dataset base</span>
@@ -277,7 +280,7 @@
         <tr>
             <td><strong>Total</strong></td>
             <td><strong>130</strong></td>
-            <td>—</td>
+            <td>N/A</td>
             <td>Gold standard completo</td>
         </tr>
     </tbody>
@@ -286,7 +289,7 @@
 <!-- ══════════════════════════════════════════════
      4. PROCESO DE ANOTACIÓN
 ══════════════════════════════════════════════ -->
-<div class="section-header">4 — Proceso de Anotación</div>
+<div class="section-header">4. Proceso de Anotación</div>
 
 <table>
     <thead>
@@ -323,7 +326,7 @@
 <!-- ══════════════════════════════════════════════
      5. MÉTRICAS DE EVALUACIÓN
 ══════════════════════════════════════════════ -->
-<div class="section-header">5 — Métricas de Evaluación</div>
+<div class="section-header">5. Métricas de Evaluación</div>
 
 <div class="badge-line">
     <span class="badge">Aplicadas con el gold standard completo</span>
@@ -338,16 +341,16 @@
     </thead>
     <tbody>
         <tr>
-            <td><strong>Acuerdo LLM–Humano</strong></td>
-            <td>Por modelo individual — porcentaje de concordancia entre la etiqueta del LLM y la etiqueta humana.</td>
+            <td><strong>Acuerdo LLM vs Humano</strong></td>
+            <td>Por modelo individual: porcentaje de concordancia entre la etiqueta del LLM y la etiqueta humana.</td>
         </tr>
         <tr>
             <td><strong>Cohen's Kappa</strong></td>
-            <td>Entre ensamble y anotador humano — mide acuerdo corregido por azar.</td>
+            <td>Entre ensamble y anotador humano: mide acuerdo corregido por azar.</td>
         </tr>
         <tr>
             <td><strong>F1-Macro</strong></td>
-            <td>Del ensamble usando el gold standard como referencia — métrica balanceada entre clases.</td>
+            <td>Del ensamble usando el gold standard como referencia: métrica balanceada entre clases.</td>
         </tr>
         <tr>
             <td><strong>Análisis de errores</strong></td>
@@ -359,7 +362,7 @@
 <!-- ══════════════════════════════════════════════
      6. ARCHIVO GENERADO
 ══════════════════════════════════════════════ -->
-<div class="section-header">6 — Archivo Generado</div>
+<div class="section-header">6. Archivo Generado</div>
 
 <div class="file-box">gold_standard_anotacion_humana.csv</div>
 
