@@ -8,7 +8,7 @@ Este directorio contiene las fuentes LaTeX del artículo derivado de la tesis de
 - `referencias.bib`: base bibliográfica en formato BibTeX.
 - `sn-jnl.cls` y `sn-mathphys-num.bst`: clase y estilo bibliográfico de Springer Nature.
 
-Las figuras consolidadas del proyecto que acompañan la documentación se encuentran en `resultados/figuras/` y las tablas numéricas de soporte en `resultados/`.
+Las figuras consolidadas del proyecto que acompañan la documentación se encuentran en `resultados/00_figuras/` y las tablas numéricas de soporte en `resultados/`.
 
 ## Protocolo experimental documentado
 

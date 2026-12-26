@@ -1,6 +1,6 @@
 # Etiquetas de LLMs de vanguardia
 
-Esta carpeta guarda las predicciones de LLMs comerciales de frontera sobre las 999 reseñas de la muestra estratificada, ejecutadas con el prompt de `documentos/protocolo/prompts/prompt_etiquetado_vanguardia.md`.
+Esta carpeta guarda las predicciones de LLMs comerciales de frontera sobre las 999 reseñas de la muestra estratificada, ejecutadas con el prompt de `documentos/04_protocolo/prompts/prompt_etiquetado_vanguardia.md`.
 
 Sirven como referencia superior para medir qué tan lejos está el ensamble local (`Qwen2.5-1.5b`, `Gemma2-2b` y `Phi4-mini` en Ollama) de un modelo comercial en la misma tarea y bajo el mismo estándar de oro humano.
 
@@ -23,7 +23,7 @@ Columnas tal como las devolvió el LLM, sin tocar: `idx`, `text`, `etiqueta_huma
 
 `etiqueta_humano` **no contiene etiquetas humanas**. Es el nombre que traía la plantilla de anotación y se conservó para no alterar el archivo original. El notebook la renombra al cargarla. `notas_humano` va vacía.
 
-Verificado contra `resultados/estandar_oro/comparacion_estandar_oro.csv`: los 999 `idx` empatan
+Verificado contra `resultados/01_estandar_oro/comparacion_estandar_oro.csv`: los 999 `idx` empatan
 exactamente y el `text` es idéntico. Esto demuestra cobertura de los archivos de
 vanguardia, pero no cambia la base oficial de métricas fijada en n = 927.
 

@@ -16,7 +16,7 @@ En transferencia fuera de dominio (`n = 3,000`, sobre fertilizantes, sustratos y
 
 ## Arquitectura del pipeline
 
-![Flujo metodológico del proyecto](resultados/figuras/metodologia_pipeline.png)
+![Flujo metodológico del proyecto](resultados/00_figuras/metodologia_pipeline.png)
 
 ```mermaid
 flowchart LR
@@ -44,7 +44,7 @@ Muchas quejas en reseñas agrícolas dependen de las especificaciones del produc
 
 En secuencias cortas rellenadas a `max_len = 128`, los tokens `[PAD]` sin máscara concentran `74.24%` de la energía espectral. Multiplicar las representaciones ocultas por la máscara de atención antes de calcular `FFT 1D` o `Wavelet Haar 1D` elimina ese ruido y estabiliza el entrenamiento.
 
-![Arquitectura del bloque espectral Fourier 1D](resultados/figuras/arquitectura_fourier_1d.png)
+![Arquitectura del bloque espectral Fourier 1D](resultados/00_figuras/arquitectura_fourier_1d.png)
 
 ## Resultados experimentales verificados
 
@@ -52,14 +52,14 @@ En secuencias cortas rellenadas a `max_len = 128`, los tokens `[PAD]` sin másca
 
 | Sistema evaluado | F1 Macro Oro 927 | Exactitud Oro 927 | Kappa Oro 927 | F1 Macro Oro 492 | Fuente |
 |---|---:|---:|---:|---:|---|
-| Heurística directa de estrellas | 59.72% | - | - | - | `resultados/bloques/` |
-| Ensamble local ligero (1.5B-4B) | 62.34% | - | - | 68.90% | `resultados/estandar_oro/` |
-| Qwen2.5-7B-Instruct (solo texto) | 67.17% | 68.39% | 0.5023 | 72.55% | `resultados/pasto_v2/02_gate_oro927_492_comparativa_ab.csv` |
-| Meta-Llama-3.1-8B-Instruct (solo texto) | 67.48% | 66.56% | 0.4844 | 70.45% | `resultados/pasto_v2/02_gate_oro927_492_comparativa_ab.csv` |
-| Gemma-2-9B-It (solo texto) | 69.45% | 69.80% | 0.5227 | 72.50% | `resultados/pasto_v2/02_gate_oro927_492_comparativa_ab.csv` |
-| Ensamble 7B-9B v1 (sin contexto) | 69.70% | 69.69% | 0.5252 | 73.63% | `resultados/pasto_v2/02_gate_oro927_492_comparativa_ab.csv` |
-| Ensamble 7B-9B v2 (limpio, sin contexto) | 70.79% | 70.44% | 0.5379 | 74.74% | `resultados/pasto_v2/02_gate_oro927_492_comparativa_ab.csv` |
-| Ensamble 7B-9B v2 (limpio, con contexto) | 70.30% | 72.17% | 0.5541 | 73.23% | `resultados/pasto_v2/02_gate_oro927_492_comparativa_ab.csv` |
+| Heurística directa de estrellas | 59.72% | - | - | - | `resultados/07_bloques_detalle/` |
+| Ensamble local ligero (1.5B-4B) | 62.34% | - | - | 68.90% | `resultados/01_estandar_oro/` |
+| Qwen2.5-7B-Instruct (solo texto) | 67.17% | 68.39% | 0.5023 | 72.55% | `resultados/05_pasto_v2/02_gate_oro927_492_comparativa_ab.csv` |
+| Meta-Llama-3.1-8B-Instruct (solo texto) | 67.48% | 66.56% | 0.4844 | 70.45% | `resultados/05_pasto_v2/02_gate_oro927_492_comparativa_ab.csv` |
+| Gemma-2-9B-It (solo texto) | 69.45% | 69.80% | 0.5227 | 72.50% | `resultados/05_pasto_v2/02_gate_oro927_492_comparativa_ab.csv` |
+| Ensamble 7B-9B v1 (sin contexto) | 69.70% | 69.69% | 0.5252 | 73.63% | `resultados/05_pasto_v2/02_gate_oro927_492_comparativa_ab.csv` |
+| Ensamble 7B-9B v2 (limpio, sin contexto) | 70.79% | 70.44% | 0.5379 | 74.74% | `resultados/05_pasto_v2/02_gate_oro927_492_comparativa_ab.csv` |
+| Ensamble 7B-9B v2 (limpio, con contexto) | 70.30% | 72.17% | 0.5541 | 73.23% | `resultados/05_pasto_v2/02_gate_oro927_492_comparativa_ab.csv` |
 
 ### 2. Modelos destilados: validación 10-CV, estándar de oro humano, OOD y latencia
 
@@ -72,7 +72,7 @@ En secuencias cortas rellenadas a `max_len = 128`, los tokens `[PAD]` sin másca
 | `Fourier FNet 1D (Kc=64, p=0.15)` | 83.78% | 84.20% | +4.41 pp | 68.18% | 71.86% | 79.15% | 6.85 ms |
 | `MiniLM-L12 (p=0.25)` | 85.03% | 85.16% | +3.50 pp | 68.28% | 72.27% | 80.74% | 14.85 ms |
 
-![Frontera de Pareto: acuerdo humano frente a latencia en CPU](resultados/figuras/pareto_latencia_cpu.png)
+![Frontera de Pareto: acuerdo humano frente a latencia en CPU](resultados/00_figuras/pareto_latencia_cpu.png)
 
 ### 3. Investigación de variantes espectrales 1D (Fase B, 10 pliegues sobre MiniLM-L6)
 
@@ -83,21 +83,21 @@ En secuencias cortas rellenadas a `max_len = 128`, los tokens `[PAD]` sin másca
 | `V9: Wavelet Haar 1D (sin d1)` | 0 | 84.15% | 84.61% | 68.19% | 69.45% | 71.83% | 0.00000 |
 | `V6: FFT+IFFT Aprendible (Kc=64)` | 49,152 | 84.10% | 84.54% | 68.47% | 69.47% | 72.17% | 0.03316 (ref. DCT-II) |
 
-![Comparativa visual de variantes espectrales 1D](resultados/figuras/comparativa_variantes_espectrales.png)
+![Comparativa visual de variantes espectrales 1D](resultados/00_figuras/comparativa_variantes_espectrales.png)
 
 ### 4. Réplicas controladas (`Pasto v2` y `Semillas de Vegetales 125k`)
 
 En `Pasto v2` (`52,683` reseñas depuradas con metadatos de producto) se contrastaron el régimen natural desbalanceado (`v2a`, `37,931` train/pliegue) y el régimen balanceado 1:1:1 (`v2b`, `8,656` train/pliegue). El balanceo `v2b` recupera la clase `Neutral` y la transferencia OOD: `MiniLM-L12` llega a `78.48%` en OOD 3k, `Wavelet Haar 1D` a `72.87%` en `Oro 492` (ensamble) y `FFT+IFFT Aprendible` a `73.06%`.
 
-En semillas de vegetales (`125,907` reseñas brutas depuradas a `113,867`, con `14,986` productos) se apartaron `5,000` reseñas estratificadas, traducidas al español con `facebook/nllb-200-distilled-1.3B` y preparadas para 100 formularios ciegos automatizados (`documentos/protocolo/formularios_vegetales_apps_script.gs`). Las `108,867` reseñas restantes avanzaron con el ensamble 7B-9B, con `93.40%` de acuerdo directo entre Qwen y Llama y `7,181` desacuerdos resueltos por Gemma-2-9B.
+En semillas de vegetales (`125,907` reseñas brutas depuradas a `113,867`, con `14,986` productos) se apartaron `5,000` reseñas estratificadas, traducidas al español con `facebook/nllb-200-distilled-1.3B` y preparadas para 100 formularios ciegos automatizados (`documentos/04_protocolo/formularios_vegetales_apps_script.gs`). Las `108,867` reseñas restantes avanzaron con el ensamble 7B-9B, con `93.40%` de acuerdo directo entre Qwen y Llama y `7,181` desacuerdos resueltos por Gemma-2-9B.
 
-![Comparativa Pasto v1 frente a Pasto v2a y v2b](resultados/figuras/comparativa_pasto_v1_vs_v2.png)
+![Comparativa Pasto v1 frente a Pasto v2a y v2b](resultados/00_figuras/comparativa_pasto_v1_vs_v2.png)
 
 ## Decisiones técnicas y limitaciones conocidas
 
 Combinar tres modelos abiertos de 7B a 9B (`Qwen2.5`, `Llama 3.1` y `Gemma 2`) por voto mayoritario sobre logits redujo la varianza respecto al bloque cuantizado de 27B-32B (`64.69%`) y permitió correr las pruebas en Colab GPU sin costo por token.
 
-Añadir la ficha del producto ayuda al docente LLM, pero perjudica al estudiante léxico. En la ablación registrada en `resultados/pasto_v2/07_ablation_ctx_clasico_resumen.csv`, concatenar metadatos a la entrada de `TF-IDF + LinearSVC` bajó el F1 en `Oro 927` de `61.75%` a `58.27%` (`v2a`), ya que el vocabulario técnico del catálogo diluye los términos de polaridad.
+Añadir la ficha del producto ayuda al docente LLM, pero perjudica al estudiante léxico. En la ablación registrada en `resultados/05_pasto_v2/07_ablation_ctx_clasico_resumen.csv`, concatenar metadatos a la entrada de `TF-IDF + LinearSVC` bajó el F1 en `Oro 927` de `61.75%` a `58.27%` (`v2a`), ya que el vocabulario técnico del catálogo diluye los términos de polaridad.
 
 El acuerdo promedio entre anotadores humanos en el estándar de oro es `76.09%`, con la mayoría de los desacuerdos en reseñas mixtas o breves de la clase `Neutral`. Al aplicar predicción selectiva por margen de confianza sobre el `70%` de casos con mayor certeza, la exactitud de `Fourier 1D` sube de `69.47%` a `77.66%`. Los formularios humanos mostraron inglés y español mientras los modelos evalúan solo inglés, y las exclusiones por `[texto original no disponible]` no fueron aleatorias.
 
@@ -152,7 +152,7 @@ python demo/prueba_demo.py
 | `demo/` | Aplicación web Gradio, motor `motor_v5.py`, herramienta CLI, ejemplos HTML y modelo lineal incluido |
 | `datos/` | Fuentes curadas del estándar de oro, metadatos de productos y particiones |
 | `resultados/` | Métricas consolidadas en CSV y JSON, pruebas estadísticas y figuras |
-| `documentos/` | Manuscrito académico LaTeX (`articulo_springer/`), protocolo de anotación, prompts y plantillas Apps Script |
+| `documentos/` | Manuscrito académico LaTeX (`02_articulo_springer/`), protocolo de anotación, prompts y plantillas Apps Script |
 | `tests/` | Pruebas offline de inferencia, CLI, integridad del estándar de oro, operadores espectrales y cuadernos |
 
 Consulta [ESTRUCTURA_PROYECTO.md](ESTRUCTURA_PROYECTO.md) y [notebooks/README.md](notebooks/README.md) para el mapa completo de rutas.

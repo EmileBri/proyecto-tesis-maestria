@@ -1,7 +1,7 @@
 # Reporte de preparación, piloto A/B de contexto y pseudoetiquetado: Semillas de Vegetales (`Seeds - Vegetables`)
 
 Fecha: 7 de diciembre de 2026.  
-Directorio de datos aislado: `datos/vegetales/` (sin modificar el corpus canónico `Seeds - Grasses`).  
+Directorio de datos aislado: `datos/06_vegetales_pausado/` (sin modificar el corpus canónico `Seeds - Grasses`).  
 Traducción al español: `facebook/nllb-200-distilled-1.3B`. Precisión en piloto A/B: `T4 NF4-4bit FP16`.
 
 ## 1. Extracción de metadatos y limpieza
@@ -12,7 +12,7 @@ Tras sanear HTML en `10,594` reseñas (`8.41%`) y retirar textos vacíos (`258`)
 
 ## 2. Estándar de Oro estratificado (`n = 5,000`)
 
-Con semilla `42` se apartaron `5,000` reseñas de `2,738` productos únicos (`1,500` de 1-2 estrellas, `2,000` de 3 estrellas y `1,500` de 4-5 estrellas), completamente aisladas del entrenamiento. Las reseñas se organizaron en 100 lotes ciegos de 50 casos (`15` de 1-2 estrellas, `20` de 3 estrellas y `15` de 4-5 estrellas mezclados) con título y descripción en español, comentario original en inglés, traducción y opciones `Positivo`, `Neutral` y `Negativo`. La generación de formularios se automatizó con `documentos/protocolo/formularios_vegetales_apps_script.gs`.
+Con semilla `42` se apartaron `5,000` reseñas de `2,738` productos únicos (`1,500` de 1-2 estrellas, `2,000` de 3 estrellas y `1,500` de 4-5 estrellas), completamente aisladas del entrenamiento. Las reseñas se organizaron en 100 lotes ciegos de 50 casos (`15` de 1-2 estrellas, `20` de 3 estrellas y `15` de 4-5 estrellas mezclados) con título y descripción en español, comentario original en inglés, traducción y opciones `Positivo`, `Neutral` y `Negativo`. La generación de formularios se automatizó con `documentos/04_protocolo/formularios_vegetales_apps_script.gs`.
 
 ## 3. Piloto A/B de contexto sobre las 5,000 reseñas del Oro
 

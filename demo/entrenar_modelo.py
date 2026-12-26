@@ -24,8 +24,8 @@ def normalizar(serie):
 
 
 def cargar_datos(proyecto):
-    dataset = proyecto / "datos/etiquetados/resenas_llm_local_3clases.json"
-    gold_path = proyecto / "resultados/estandar_oro/estandar_oro_927.csv"
+    dataset = proyecto / "datos/04_pseudoetiquetas_llm/resenas_llm_local_3clases.json"
+    gold_path = proyecto / "resultados/01_estandar_oro/estandar_oro_927.csv"
 
     reseñas = pd.DataFrame(json.loads(dataset.read_text(encoding="utf-8")))
     gold = pd.read_csv(gold_path)
@@ -81,7 +81,7 @@ def entrenar(proyecto, salida):
     }
     ruta_comparacion = (
         proyecto
-        / "resultados/clasificadores/comparacion_clasificadores_representaciones.csv"
+        / "resultados/02_clasicos/comparacion_clasificadores_representaciones.csv"
     )
     comparacion = pd.read_csv(ruta_comparacion)
     mejores = (
@@ -99,7 +99,7 @@ def entrenar(proyecto, salida):
     ].to_dict("records")
     huella_comparacion = hashlib.sha256(ruta_comparacion.read_bytes()).hexdigest()
     ruta_protocolo = (
-        proyecto / "resultados/clasificadores/protocolo_80_20_resumen.csv"
+        proyecto / "resultados/02_clasicos/protocolo_80_20_resumen.csv"
     )
     protocolo = pd.read_csv(ruta_protocolo)
     fila_lr = protocolo.query("Modelo == 'Regresión logística'").iloc[0]
