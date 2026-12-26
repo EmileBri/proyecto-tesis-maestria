@@ -1,7 +1,7 @@
 # Criterio de consolidacion de la evaluacion (n = 927)
 
-**Decision vigente:** 10 de agosto de 2026  
-**Alcance:** evaluacion humano-LLM, comparacion balanceada, modelos de vanguardia y linea base TF-IDF.
+Decision vigente: 10 de agosto de 2026.
+Alcance: evaluacion humano-LLM, comparacion balanceada, modelos de vanguardia y linea base TF-IDF.
 
 ## Conteos oficiales
 
@@ -12,7 +12,7 @@
 | Anotaciones por reseña analizada | 3 | Condicion uniforme de confiabilidad |
 | Votos LLM locales en el CSV intermedio | 931 | Fuente historica de predicciones |
 | Pares humano-LLM antes del control de texto | 930 | Conteo intermedio, no base publicable |
-| Base oficial con texto utilizable | **927** | Metricas principales y TF-IDF |
+| Base oficial con texto utilizable | 927 | Metricas principales y TF-IDF |
 | Muestra balanceada | 492 | 164 por clase, semilla 42 |
 
 La base oficial exige simultaneamente `voto_humano_final`, `voto_ensamble` y
@@ -31,12 +31,12 @@ minimo es 164, por lo que contiene 492 reseñas.
   Dentro de n=927 hay 62 adjudicaciones y cero empates pendientes.
 - La limitacion que debe declararse en el reporte principal es disponer de solo tres
   anotaciones por reseña. La auditoria tecnica de respuestas se conserva por separado
-  en `resultados/estandar_oro/auditoria_seleccion_anotadores.csv` y
-  `resultados/estandar_oro/manifiesto_seleccion_anotadores.json`.
+  en `resultados/01_estandar_oro/auditoria_seleccion_anotadores.csv` y
+  `resultados/01_estandar_oro/manifiesto_seleccion_anotadores.json`.
 
 ## Exclusiones y trazabilidad
 
-Las 999 filas permanecen en `resultados/estandar_oro/comparacion_estandar_oro.csv`.
+Las 999 filas permanecen en `resultados/01_estandar_oro/comparacion_estandar_oro.csv`.
 La cifra 927 se obtiene sin borrar fuentes:
 
 - 68 filas no tienen voto en el CSV local intermedio. Coinciden con formularios donde

@@ -1,16 +1,17 @@
 # Cierre de consolidacion y exploracion adicional
 
-**Actualizacion:** 10 de agosto de 2026  
-**Base oficial:** 927 reseñas  
-**Muestra balanceada:** 492 reseñas, 164 por clase, semilla 42
+Actualizacion: 10 de agosto de 2026.
+Base oficial: 927 reseñas.
+Muestra balanceada: 492 reseñas, 164 por clase, semilla 42.
 
 ## Estado
 
 La cadena oficial quedo ejecutada y validada. El archivo maestro conserva 999 filas,
 pero las metricas usan solo los 927 casos con voto humano final, voto del ensamble
-local y texto utilizable. El script `codigo/analisis/cerrar_consolidacion.py` comprobo
-los conteos, la pertenencia de la muestra balanceada, los hashes de artefactos y genero
-5,000 remuestreos para la exploracion estadistica.
+local y texto utilizable. La verificacion de consolidacion (integrada hoy en
+`notebooks/01_datos_y_estandar_oro/03_consolidacion_estandar_oro_927_y_492.ipynb`)
+comprobo los conteos, la pertenencia de la muestra balanceada, los hashes de artefactos
+y genero 5,000 remuestreos para la exploracion estadistica.
 
 ## Confiabilidad humana
 
@@ -72,7 +73,8 @@ cero, ni justifican por si solas cambiar la arquitectura del sistema.
 
 En los 386 casos oficiales con unanimidad, Gemma alcanzo 0.764 de acuerdo y el ensamble
 0.728. En los 541 no unanimes, los acuerdos bajaron a 0.582 y 0.558. Esto confirma que
-parte del error medido proviene de ambiguedad del lenguaje y no solo del modelo.
+parte del error medido proviene tanto de la ambiguedad del lenguaje como de las
+limitaciones del modelo.
 
 Las 68 filas sin voto LLM local coinciden con formularios sin ingles visible. Ninguna
 de las 70 filas sin ingles visible pertenece a n=927. Ademas, tres pares humano-LLM
@@ -81,14 +83,14 @@ del ingles y limita el alcance de las conclusiones.
 
 ## Artefactos vigentes
 
-- `resultados/estandar_oro/estandar_oro_927.csv`
-- `resultados/estandar_oro/muestra_balanceada.csv`
-- `resultados/consolidacion/manifiesto_consolidacion.json`
-- `resultados/exploracion/metricas_intervalos_ic95.csv`
-- `resultados/exploracion/comparaciones_pareadas.csv`
-- `resultados/exploracion/desempeno_subgrupos.csv`
-- `resultados/exploracion/solapamiento_errores.csv`
-- `resultados/exploracion/auditoria_seleccion_999.csv`
-- `resultados/exploracion/resumen_exploracion.json`
+- `resultados/01_estandar_oro/estandar_oro_927.csv`
+- `resultados/01_estandar_oro/muestra_balanceada.csv`
+- `resultados/01_estandar_oro/consolidacion/manifiesto_consolidacion.json`
+- `resultados/01_estandar_oro/exploracion/metricas_intervalos_ic95.csv`
+- `resultados/01_estandar_oro/exploracion/comparaciones_pareadas.csv`
+- `resultados/01_estandar_oro/exploracion/desempeno_subgrupos.csv`
+- `resultados/01_estandar_oro/exploracion/solapamiento_errores.csv`
+- `resultados/01_estandar_oro/exploracion/auditoria_seleccion_999.csv`
+- `resultados/01_estandar_oro/exploracion/resumen_exploracion.json`
 
 Nota: la conservación del digest exacto de los modelos locales queda documentada como trazabilidad complementaria y no altera las métricas recalculadas.

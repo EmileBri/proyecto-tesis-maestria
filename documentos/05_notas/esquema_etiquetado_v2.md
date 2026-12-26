@@ -57,4 +57,4 @@ En el diagnóstico preliminar los errores más frecuentes del ensamble fueron `N
 
 ## Alcance respecto al reporte principal
 
-El esquema v2.0 no invalida las métricas previas calculadas con v1.0 en `notebooks/02_evaluacion/evaluar_llms_locales.ipynb`. Sirve como protocolo formal para las rondas posteriores de anotación y para la adjudicación de empates.
+El esquema v2.0 no invalida las métricas previas calculadas con v1.0 en `notebooks/01_datos_y_estandar_oro/03_consolidacion_estandar_oro_927_y_492.ipynb`. Sirve como protocolo formal para las rondas posteriores de anotación y para la adjudicación de empates.
